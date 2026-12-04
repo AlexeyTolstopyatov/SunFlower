@@ -9,7 +9,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class YesNoDialogViewModel : DialogViewModel
 {

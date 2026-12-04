@@ -11,10 +11,10 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
-using SunFlower.Client.Service;
-using SunFlower.Client.ViewModel.Dock;
+using Sunflower.Client.Service;
+using Sunflower.Client.ViewModel.Dock;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class DockWorkspaceViewModel
 {

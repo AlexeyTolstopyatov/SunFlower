@@ -18,11 +18,15 @@ type FlowerTarget =
     /// This characteristic means the plugin specifies
     /// on the text/code analysis
     ///
-    /// For example: disassembler for target CPU architecture
+    /// Example: disassembler for target CPU architecture
     | Code = 1
-    /// This characteristic means that plugin runs target
-    /// by itself and works with process, instead of file
-    | Process = 2
+    /// This characteristic means that the plugin is specified on statistics
+    /// All [Seed]-annotated properties are build in the single MessagePack file
+    /// and result will be saved on the disk.
+    ///
+    /// Example: Flow Control Graph
+    | Graph = 2
+    
 
 /// <summary>
 /// This attribute is the main for sunflower plugins

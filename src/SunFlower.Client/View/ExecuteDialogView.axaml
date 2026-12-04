@@ -2,11 +2,11 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="clr-namespace:SunFlower.Client.ViewModel"
-             xmlns:m="clr-namespace:SunFlower.Client.Model"
+             xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
+             xmlns:m="clr-namespace:Sunflower.Client.Model"
              mc:Ignorable="d"
              d:DesignWidth="520" d:DesignHeight="400"
-             x:Class="SunFlower.Client.View.ExecuteDialogView"
+             x:Class="Sunflower.Client.View.ExecuteDialogView"
              x:DataType="{x:Type vm:ExecuteDialogViewModel}">
     <UserControl.Resources>
         <SolidColorBrush

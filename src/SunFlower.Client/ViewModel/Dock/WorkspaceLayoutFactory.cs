@@ -10,7 +10,7 @@ using Dock.Model.Core;
 using Dock.Model.Mvvm;
 using Dock.Model.Mvvm.Controls;
 
-namespace SunFlower.Client.ViewModel.Dock;
+namespace Sunflower.Client.ViewModel.Dock;
 
 public class WorkspaceLayoutFactory : Factory
 {

@@ -10,7 +10,7 @@ Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Sunflower.Kernel", "src\Sun
 EndProject
 Project("{F2A71F9B-5D33-465A-A702-920D77279786}") = "Sunflower.Dasm", "src\Sunflower.Dasm\Sunflower.Dasm.fsproj", "{B2FC414B-D213-4975-8E01-5510156DA8C1}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SunFlower.Client", "src\SunFlower.Client\SunFlower.Client.csproj", "{F17BC0C3-E246-425F-863A-2AA128B4EBB7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sunflower.Client", "src\Sunflower.Client\Sunflower.Client.csproj", "{F17BC0C3-E246-425F-863A-2AA128B4EBB7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -11,7 +11,7 @@ using Avalonia.Controls.Templates;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace SunFlower.Client.View;
+namespace Sunflower.Client.View;
 
 public class ViewLocator : IDataTemplate
 {

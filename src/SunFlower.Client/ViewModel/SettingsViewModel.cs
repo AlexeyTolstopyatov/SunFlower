@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SunFlower.Client.Model;
-using SunFlower.Client.Service;
+using Sunflower.Client.Model;
+using Sunflower.Client.Service;
 using TextMateSharp.Grammars;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class SettingsViewModel : ObservableObject
 {

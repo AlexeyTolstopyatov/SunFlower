@@ -10,10 +10,11 @@
 using System;
 using System.Threading.Tasks;
 
-namespace SunFlower.Client.Model;
+namespace Sunflower.Client.Model;
 
 public sealed class CommandPaletteItem
 {
+    public string Parameter { get; init; } = string.Empty;
     public string Name { get; init; } = string.Empty;
     public string? Description { get; init; }
     public string? Hotkey { get; init; }

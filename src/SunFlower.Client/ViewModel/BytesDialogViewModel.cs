@@ -22,7 +22,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using SunFlower.Abstractions;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public sealed partial class BytesDialogViewModel : DialogViewModel
 {

@@ -6,7 +6,7 @@ using System;
 using System.IO;
 using System.Linq;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class ContentDetectionResult
 {
@@ -24,7 +24,8 @@ public enum ContentSubType
     Text,
     PlainText,
     Binary,
-    Image
+    Image,
+    Graph
 }
 
 public static class ContentTypeDetector
@@ -43,6 +44,17 @@ public static class ContentTypeDetector
 
         var ext = Path.GetExtension(filePath).ToLowerInvariant();
         var result = new ContentDetectionResult();
+
+        if (ext == ".fgr")
+        {
+            result.IsBinary = true;
+            result.IsText = false;
+            result.SubType = ContentSubType.Graph;
+            result.Description = "Flower Graph";
+            result.MimeType = "application/x-msgpack";
+            return result;
+        }
+
         // Fast check
         if (IsTextExtension(ext))
         {

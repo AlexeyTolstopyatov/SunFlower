@@ -11,7 +11,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using SunFlower.Kernel.Readers;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class WorkspaceService(PluginService pluginService, ProjectService projectService)
 {

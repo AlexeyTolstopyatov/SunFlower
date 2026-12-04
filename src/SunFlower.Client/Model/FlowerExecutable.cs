@@ -6,10 +6,10 @@
 // @creator: atolstopyatov2017@vk.com
 
 using System.Threading.Tasks;
-using SunFlower.Client.Service;
+using Sunflower.Client.Service;
 using SunFlower.Kernel.Services;
 
-namespace SunFlower.Client.Model;
+namespace Sunflower.Client.Model;
 
 public sealed class FlowerExecutable(PluginAnalysisService analysis) : IFlowerExecutable
 {

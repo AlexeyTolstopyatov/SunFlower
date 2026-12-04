@@ -6,11 +6,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SunFlower.Client.Model;
-using SunFlower.Client.Service;
+using Sunflower.Client.Model;
+using Sunflower.Client.Service;
 using SunFlower.Kernel.Services;
 
-namespace SunFlower.Client.ViewModel.Dock;
+namespace Sunflower.Client.ViewModel.Dock;
 
 public partial class ExplorerDocumentViewModel : FileDocument
 {

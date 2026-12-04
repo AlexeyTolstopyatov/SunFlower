@@ -7,7 +7,7 @@
 
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class ProjectFileViewModel : ObservableObject
 {

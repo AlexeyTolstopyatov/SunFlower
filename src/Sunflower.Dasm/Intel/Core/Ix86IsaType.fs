@@ -1,22 +1,22 @@
 ﻿namespace Sunflower.Dasm.Intel.Core
 
-type CpuArchitectureType =
+type Ix86IsaType =
     | I8086
     | I186
     | I286
     | I386
-    | I486
+    | I686
     | IPentium
     | AMD64
 
-module CpuArchitectureType =
+module Ix86IsaType =
     /// True for 32-bit flat addressing
     /// (i386+ excluding extended architecture modification).
     [<CompiledName "Use32">]
     let use32 mode =
         match mode with
         | I386
-        | I486
+        | I686
         | IPentium -> true
         | _ -> false
 
@@ -34,7 +34,7 @@ module CpuArchitectureType =
         match mode with
         | I286
         | I386
-        | I486
+        | I686
         | IPentium
         | AMD64 -> true
         | _ -> false
@@ -44,7 +44,7 @@ module CpuArchitectureType =
     let has66Prefix mode =
         match mode with
         | I386
-        | I486
+        | I686
         | IPentium
         | AMD64 -> true
         | _ -> false
@@ -54,7 +54,7 @@ module CpuArchitectureType =
     let has67Prefix mode =
         match mode with
         | I386
-        | I486
+        | I686
         | IPentium
         | AMD64 -> true
         | _ -> false
@@ -66,3 +66,17 @@ module CpuArchitectureType =
         elif use32 mode then 0xFFFFFFFFL
         else 0xFFFFL
 
+    /// Default operand size in bytes (without OPSIZE/REX.W overrides).
+    /// Real / 16-bit protected modes -> 2; 32-bit protected and long mode -> 4.
+    [<CompiledName "DefaultOperandSize">]
+    let defaultOperandSize mode =
+        if use64 mode || use32 mode then 4 else 2
+
+    /// Default address size in bits (without ADSIZE override).
+    /// Real / 16-bit protected modes -> 2; 32-bit protected -> 4; long mode -> 8.
+    [<CompiledName "DefaultAddressSize">]
+    let defaultAddressSize mode =
+        match mode with
+        | AMD64 -> 8
+        | I386 | I686 | IPentium -> 4
+        | _ -> 2

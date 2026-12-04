@@ -9,10 +9,10 @@
 using System;
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
-using SunFlower.Client.Service;
+using Sunflower.Client.Service;
 using SunFlower.Kernel.Services;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class PluginViewModel : ObservableObject
 {

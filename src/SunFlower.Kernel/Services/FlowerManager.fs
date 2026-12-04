@@ -14,6 +14,7 @@ open SunFlower.Kernel
 open SunFlower.Abstractions
 open Microsoft.FSharp.Collections
 open SunFlower.Kernel.Writers
+open Sunflower.Abstractions
 
 //
 // CoffeeLake 2025-*
@@ -32,7 +33,6 @@ type public FlowerData =
     member public me.Kind = me.kind
     member public me.Version = me.version
     member public me.Extension = me.extension
-
     /// <summary>
     /// Enumerate all properties/fields of [Flower] object which have a [Seed] metadata
     /// If given language entry is a public field or property instance, which has a [Seed]
@@ -62,6 +62,37 @@ type public FlowerData =
                                 
         }
         |> Seq.toList
+    /// <summary>
+    /// Emits a *.fgr (Flower Graph) MessagePack file with graph details
+    /// </summary>
+    /// <param name="sourcePath"></param>
+    [<CompiledName "RenderBinary">]
+    member me.renderBinary(sourcePath: string) : byte[] =
+        let buildGraphDocument (sourcePath: string) : FlowerGraphContainer option =
+            me.enumerateFlowerSeeds ()
+            |> List.tryPick (fun (name, _, instance) ->
+                match instance with
+                | :? FlowerGraph as graph ->
+                    Some { source = sourcePath
+                           title = if String.IsNullOrWhiteSpace(name) then me.instance.Name else name
+                           stamp = DateTime.UtcNow.ToString("yyyy-MM-dd")
+                           graph = graph }
+                | _ -> None)
+        try
+            match buildGraphDocument sourcePath with
+            | Some doc ->
+                let resolver = MessagePack.Resolvers.CompositeResolver.Create(
+                    MessagePack.FSharp.FSharpResolver.Instance,
+                    MessagePack.Resolvers.ContractlessStandardResolver.Instance
+                )
+                let options = MessagePack.MessagePackSerializerOptions.Standard.WithResolver(resolver)
+                MessagePack.MessagePackSerializer.Serialize(doc, options)
+            | None ->
+                me.onRenderError $"Graph Render Error: {me.instance.Name} has no [Seed] of type FlowerGraph"
+                [||]
+        with ex ->
+            me.onRenderError $"**Graph Render Error:** {ex.Message}"
+            [||]
 
     /// <summary>
     /// The most painful function. Skip the entry or make a special (empty) tag 
@@ -80,7 +111,6 @@ type public FlowerData =
                 with
                 | Some i -> i.GetGenericArguments()[0]
                 | None -> typeof<obj>
-
         /// If "dynamic created" object presents an array, then
         /// me.render() method must know "is this object empty?" because of
         /// empty tables are "shitting?" in the file report
@@ -93,7 +123,7 @@ type public FlowerData =
             match t with
             | :? System.Collections.ICollection as c -> c.Count = 0
             | :? System.Collections.IEnumerable as e -> e |> Seq.cast<obj> |> Seq.length = 0
-            | _ -> UnreachableException $"You, {t.GetType().FullName}! You aren't iterable!" |> raise
+            | _ -> UnreachableException $"Hey, {t.GetType().FullName}! You aren't iterable!" |> raise
         /// Compares object with just-activated empty object 
         /// If comparison successful then [Seed] entry skips and name marks as empty
         /// (or no result :D)
@@ -164,7 +194,7 @@ type public FlowerData =
             match t.GetType().IsArray with
             | true -> fromEnumerableDynamic t
             | false -> fromDynamic t
-            
+        
         let presentDynamic (name: string, description: string, t: obj) =
             try
                 if t.GetType().IsArray && isEnumerableDynamicEmpty t then
@@ -203,8 +233,8 @@ type public FlowerData =
         try
             match me.kind with
             | FlowerTarget.Data -> me.enumerateFlowerSeeds () |> Seq.iter presentDynamic
-            | FlowerTarget.Code
-            | FlowerTarget.Process -> me.enumerateFlowerSeeds () |> Seq.iter presentText
+            | FlowerTarget.Code -> me.enumerateFlowerSeeds () |> Seq.iter presentText
+            | FlowerTarget.Graph -> ArgumentException "Call renderBinary(appliedPath) to use it" |> raise
             | _ -> NotSupportedException "Sorry, given flower target not supported in this version" |> raise
         with ex ->
             me.onRenderError $"**Render Error:** {ex.Message}"
@@ -251,7 +281,7 @@ type FlowerManager() =
                 return ()
 
             let! assemblies =
-                Directory.GetFiles(pluginsPath, "*.dll")
+                Directory.EnumerateFiles(pluginsPath, "*.dll", SearchOption.AllDirectories)
                 |> Seq.map (fun path ->
                     task {
                         try

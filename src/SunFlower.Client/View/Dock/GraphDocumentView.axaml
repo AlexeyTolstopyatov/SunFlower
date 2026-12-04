@@ -1,0 +1,133 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:gc="clr-namespace:AvaloniaGraphControl;assembly=AvaloniaGraphControl"
+             xmlns:graph="clr-namespace:Sunflower.Client.ViewModel.Dock.Graph"
+             xmlns:dock="clr-namespace:Sunflower.Client.ViewModel.Dock"
+             xmlns:agc="clr-namespace:Microsoft.Msagl.Drawing;assembly=AutomaticGraphLayout.Drawing"
+             mc:Ignorable="d"
+             d:DesignWidth="800" d:DesignHeight="450"
+             x:DataType="{x:Type dock:GraphDocumentViewModel}"
+             x:Class="Sunflower.Client.View.Dock.GraphDocumentView">
+    <ScrollViewer>
+        <ZoomBorder
+            PanButton="Left">
+            <gc:GraphPanel
+                Background="{DynamicResource RegionBrush}"
+                Graph="{CompiledBinding Graph}"
+                LayoutMethod="SugiyamaScheme">
+                <gc:GraphPanel.DataTemplates>
+                    <!-- -->
+                    <!-- <DataTemplate -->
+                    <!--     DataType="{x:Type graph:NodeViewModel}"> -->
+                    <!--     <gc:TextSticker -->
+                    <!--         BorderForeground="{DynamicResource PrimaryTextBrush}" -->
+                    <!--         FontFamily="Consolas" -->
+                    <!--         TextForeground="{DynamicResource SecondaryTextBrush}" -->
+                    <!--         Text="{Binding Title}" -->
+                    <!--         Shape="Rectangle" -->
+                    <!--         Padding="20,10" /> -->
+                    <!-- </DataTemplate> -->
+                    
+                    <!-- <DataTemplate -->
+                    <!--     DataType="{x:Type graph:InstructionBlockNodeViewModel}"> -->
+                    <!--     <gc:TextSticker -->
+                    <!--         BorderForeground="{DynamicResource PrimaryTextBrush}" -->
+                    <!--         FontFamily="Consolas" -->
+                    <!--         TextForeground="{DynamicResource SecondaryTextBrush}" -->
+                    <!--         Text="{Binding Title}" -->
+                    <!--         Shape="Ellipse" -->
+                    <!--         Padding="20,10"> -->
+                    <!--          -->
+                    <!--     </gc:TextSticker> -->
+                    <!-- </DataTemplate> -->
+
+                    <DataTemplate DataType="{x:Type graph:InstructionBlockNodeViewModel}">
+                        <Border 
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            Padding="8" 
+                            BorderThickness="1" 
+                            CornerRadius="4"
+                            Background="{DynamicResource RegionBrush}">
+                            <StackPanel 
+                                Spacing="2">
+                                <TextBlock 
+                                    Text="{Binding Title}" />
+                                <ItemsControl 
+                                    ItemsSource="{Binding Lines}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid ColumnDefinitions="Auto,*">
+                                                <SelectableTextBlock 
+                                                    Text="{Binding Address}" 
+                                                    FontFamily="Consolas" 
+                                                    Foreground="{DynamicResource SecondaryTextBrush}" 
+                                                    Margin="0,0,5,0"/>
+                                                <SelectableTextBlock
+                                                    Grid.Column="1" 
+                                                    Text="{Binding Content}" 
+                                                    FontFamily="Consolas"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                    
+                    <DataTemplate
+                        DataType="{x:Type graph:InformationBlockNodeViewModel}">
+                        <Border 
+                            VerticalAlignment="Stretch"
+                            HorizontalAlignment="Stretch"
+                            Padding="8" 
+                            BorderThickness="1" 
+                            CornerRadius="4">
+                            <StackPanel 
+                                Spacing="2">
+                                <TextBlock>
+                                    <Run Text="{Binding Title}"/>
+                                    <LineBreak/>
+                                    <Run 
+                                        Foreground="{DynamicResource SecondaryTextBrush}"
+                                        Text="{Binding Subtitle}"/>
+                                    <LineBreak/>
+                                </TextBlock>
+                                <ItemsControl 
+                                    ItemsSource="{Binding Badges}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <TextBlock
+                                                Text="{Binding .}"></TextBlock>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                    
+                    <DataTemplate 
+                        DataType="{x:Type graph:SubGraphViewModel}">
+                        <gc:TextSticker 
+                            BorderForeground="{DynamicResource PrimaryTextBrush}"
+                            FontFamily="Consolas"
+                            TextForeground="{DynamicResource PrimaryTextBrush}"
+                            Text="{Binding Title}"
+                            Shape="RoundedRectangle"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch" />
+                    </DataTemplate>
+                    
+                    <DataTemplate
+                        DataType="{x:Type agc:Edge}">
+                        
+                        <gc:Connection
+                            Brush="{DynamicResource PrimaryTextBrush}"/>
+                    </DataTemplate>
+                </gc:GraphPanel.DataTemplates>
+            </gc:GraphPanel>
+        </ZoomBorder>
+    </ScrollViewer>
+</UserControl>

@@ -21,11 +21,11 @@ MODRM_PREFIXES = set("EGMNPQRUVWCDS")
 #   CALLF 0x000100f0    # object:offset 9A .. .. .. ..
 
 MNEMONIC_OVERRIDES = {
-    "JMP-near": "JMP",
-    "JMP-short": "JMP",
-    "JMP-far": "JMPF",
-    "CALLF": "CALLF",
-    "RETN": "RET",
+    "JMP-near": "JMP NEAR",
+    "JMP-short": "JMP SHORT",
+    "JMP-far": "JMP FAR",
+    "CALLF": "CALL FAR",
+    "RETN": "RETN",
     "CBW/CWDE/CDQE": "CWDE",
     "CWD/CDQ/CQO": "CDQ",
     "IRET/D/Q": "IRETQ",

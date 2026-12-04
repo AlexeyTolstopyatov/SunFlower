@@ -14,12 +14,12 @@ using Avalonia.Media;
 using AvaloniaEdit.Document;
 using AvaloniaHex.Document;
 using Dock.Model.Controls;
-using SunFlower.Client.Model;
-using SunFlower.Client.Service;
-using SunFlower.Client.ViewModel.Dock;
+using Sunflower.Client.Model;
+using Sunflower.Client.Service;
+using Sunflower.Client.ViewModel.Dock;
 using SunFlower.Kernel.Services;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public sealed class WorkspaceHost : IWorkspaceHost
 {
@@ -48,6 +48,18 @@ public sealed class WorkspaceHost : IWorkspaceHost
     }
 
     public event EventHandler? OpenedDocumentsChanged;
+    
+    public Task JumpToOffsetAsync(ulong offset)
+    {
+        var hexDoc = _contentDock.VisibleDockables?
+            .OfType<HexDocumentViewModel>()
+            .FirstOrDefault(d => d is { IsActive: true });
+
+        if (hexDoc is not null)
+            hexDoc.JumpToOffset(offset, isRelative: false);
+
+        return Task.CompletedTask;
+    }
 
     public Task OpenAsync(string filePath, bool isPermanent)
     {
@@ -56,6 +68,7 @@ public sealed class WorkspaceHost : IWorkspaceHost
         {
             ContentSubType.Markdown => OpenMarkdownAsync(filePath, isPermanent),
             ContentSubType.Text or ContentSubType.PlainText => OpenTextAsync(filePath, isPermanent),
+            ContentSubType.Graph => OpenGraphAsync(filePath, isPermanent),
             _ => OpenHexAsync(filePath, isPermanent)
         };
     }
@@ -139,6 +152,35 @@ public sealed class WorkspaceHost : IWorkspaceHost
 
                 doc.Content = await File.ReadAllTextAsync(filePath);
             });
+
+    /// <summary>
+    /// Opens a GraphDocumentViewModel tab in the document dock
+    /// </summary>
+    private Task OpenGraphAsync(string filePath, bool isPermanent = false)
+    {
+        var existing = _contentDock.VisibleDockables?
+            .OfType<GraphDocumentViewModel>()
+            .FirstOrDefault(d => string.Equals(d.FilePath, filePath, StringComparison.Ordinal));
+
+        if (existing is not null)
+        {
+            _contentDock.ActiveDockable = existing;
+            return Task.CompletedTask;
+        }
+
+        var doc = new GraphDocumentViewModel(filePath, this)
+        {
+            Id = Guid.NewGuid().ToString(),
+            FilePath = filePath,
+            CanFloat = false,
+            Title = Path.GetFileName(filePath),
+            CanClose = !isPermanent,
+            CanDrag = !isPermanent,
+        };
+
+        _contentDock.AddDocument(doc);
+        return Task.CompletedTask;
+    }
 
     private async Task<T> GetOrCreateAsync<T>(
         string filePath, string suffix, Func<T, Task> populate)

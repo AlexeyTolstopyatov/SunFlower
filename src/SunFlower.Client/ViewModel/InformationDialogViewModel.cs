@@ -6,7 +6,7 @@
 // @local_machine: atvlg
 // @creator: atolstopyatov2017@vk.com
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public class InformationDialogViewModel : DialogViewModel
 {

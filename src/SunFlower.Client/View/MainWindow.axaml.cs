@@ -1,7 +1,7 @@
 using Avalonia.Controls;
-using SunFlower.Client.ViewModel;
+using Sunflower.Client.ViewModel;
 
-namespace SunFlower.Client.View;
+namespace Sunflower.Client.View;
 
 public partial class MainWindow : Window
 {

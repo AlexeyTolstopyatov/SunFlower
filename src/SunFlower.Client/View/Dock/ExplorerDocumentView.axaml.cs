@@ -7,7 +7,7 @@
 
 using Avalonia.Controls;
 
-namespace SunFlower.Client.View.Dock;
+namespace Sunflower.Client.View.Dock;
 
 public partial class ExplorerDocumentView : UserControl
 {

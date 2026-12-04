@@ -9,7 +9,7 @@ using Avalonia.Media;
 using AvaloniaEdit.Document;
 using CommunityToolkit.Mvvm.ComponentModel;
 
-namespace SunFlower.Client.ViewModel.Dock;
+namespace Sunflower.Client.ViewModel.Dock;
 
 public partial class TextDocumentViewModel : FileDocument
 {

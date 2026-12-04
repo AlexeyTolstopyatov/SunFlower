@@ -1,7 +1,7 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:vm="clr-namespace:SunFlower.Client.ViewModel"
-             x:Class="SunFlower.Client.View.DisassemblerDialogView"
+             xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
+             x:Class="Sunflower.Client.View.DisassemblerDialogView"
              x:DataType="{x:Type vm:DisassemblerDialogViewModel}">
     <StackPanel Spacing="10">
         <!-- Title -->

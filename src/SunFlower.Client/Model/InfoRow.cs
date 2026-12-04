@@ -5,7 +5,7 @@
 // @local_machine: atvlg
 // @creator: atolstopyatov2017@vk.com
 
-namespace SunFlower.Client.Model;
+namespace Sunflower.Client.Model;
 
 public sealed class InfoRow
 {

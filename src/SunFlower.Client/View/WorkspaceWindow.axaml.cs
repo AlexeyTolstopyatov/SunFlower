@@ -11,10 +11,10 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Styling;
-using SunFlower.Client.Service;
-using SunFlower.Client.ViewModel;
+using Sunflower.Client.Service;
+using Sunflower.Client.ViewModel;
 
-namespace SunFlower.Client.View;
+namespace Sunflower.Client.View;
 
 public partial class WorkspaceWindow : Window
 {

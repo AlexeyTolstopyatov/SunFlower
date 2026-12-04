@@ -9,11 +9,11 @@ using System;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SunFlower.Client.Service;
+using Sunflower.Client.Service;
 using Sunflower.Dasm;
 using Sunflower.Dasm.Intel.Core;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class DisassemblerDialogViewModel : DialogViewModel
 {
@@ -25,16 +25,16 @@ public partial class DisassemblerDialogViewModel : DialogViewModel
 
     [ObservableProperty] private bool _isDisassemblyInProgress;
 
-    [ObservableProperty] private CpuModeType _selectedArchitecture;
+    [ObservableProperty] private IsaType _selectedArchitecture;
 
     public DisassemblerDialogViewModel(byte[]? bytes, int? startOffset, DisassemblingService disassemblingService,
-        CpuModeType? initialArchitecture = null)
+        IsaType? initialArchitecture = null)
     {
         _disassemblingService = disassemblingService;
 
         // ActivateAsync properties
-        AvailableArchitectures = Enum.GetValues(typeof(CpuModeType));
-        SelectedArchitecture = initialArchitecture ?? CpuModeType.Amd64;
+        AvailableArchitectures = Enum.GetValues(typeof(IsaType));
+        SelectedArchitecture = initialArchitecture ?? IsaType.Amd64;
 
         // Store input bytes
         InputBytes = bytes;

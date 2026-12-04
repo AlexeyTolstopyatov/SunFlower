@@ -10,9 +10,9 @@
 // @creator: atolstopyatov2017@vk.com
 
 using CommunityToolkit.Mvvm.ComponentModel;
-using SunFlower.Client.Service;
+using Sunflower.Client.Service;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public class DialogViewModel : ObservableObject
 {

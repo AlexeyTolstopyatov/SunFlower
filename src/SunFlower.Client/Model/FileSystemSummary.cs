@@ -7,7 +7,7 @@
 
 using System;
 
-namespace SunFlower.Client.Model;
+namespace Sunflower.Client.Model;
 
 public sealed class FileSystemSummary
 {

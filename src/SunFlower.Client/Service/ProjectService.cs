@@ -27,7 +27,7 @@ using System.Text;
 using System.Threading.Tasks;
 using SunFlower.Kernel.Services;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 /// <summary>
 ///     Represents an opened project state.

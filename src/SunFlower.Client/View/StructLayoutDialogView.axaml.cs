@@ -9,7 +9,7 @@
 
 using Avalonia.Controls;
 
-namespace SunFlower.Client.View;
+namespace Sunflower.Client.View;
 
 public partial class StructLayoutDialogView : UserControl
 {

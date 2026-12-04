@@ -10,7 +10,7 @@ using System.IO;
 using Sunflower.Dasm;
 using Sunflower.Dasm.Intel.Core;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 
 public class DisassemblingService(WorkspaceService workspaceService)
@@ -21,7 +21,7 @@ public class DisassemblingService(WorkspaceService workspaceService)
     ///     Disassemble a byte range, starting at the given offset.
     /// </summary>
     public string DisassembleRange(byte[] bytes, int startOffset,
-        CpuModeType arch = CpuModeType.I286)
+        IsaType arch = IsaType.I286)
     {
         if (bytes.Length == 0)
             return "; (empty range)";

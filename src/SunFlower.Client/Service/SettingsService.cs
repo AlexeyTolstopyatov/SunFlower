@@ -10,9 +10,9 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
-using SunFlower.Client.Model;
+using Sunflower.Client.Model;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class SettingsService
 {

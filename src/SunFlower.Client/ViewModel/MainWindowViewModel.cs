@@ -13,10 +13,10 @@ using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SunFlower.Client.Service;
+using Sunflower.Client.Service;
 using TextMateSharp.Grammars;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class MainWindowViewModel : ObservableObject
 {

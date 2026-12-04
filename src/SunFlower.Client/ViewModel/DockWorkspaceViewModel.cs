@@ -16,11 +16,11 @@ using CommunityToolkit.Mvvm.Input;
 using Dock.Model.Controls;
 using Dock.Model.Core;
 using Dock.Model.Mvvm.Controls;
-using SunFlower.Client.Model;
-using SunFlower.Client.Service;
-using SunFlower.Client.ViewModel.Dock;
+using Sunflower.Client.Model;
+using Sunflower.Client.Service;
+using Sunflower.Client.ViewModel.Dock;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class DockWorkspaceViewModel : ObservableObject
 {
@@ -74,8 +74,8 @@ public partial class DockWorkspaceViewModel : ObservableObject
         Explorer.OpenSelectedFileCommand.NotifyCanExecuteChanged();
     }
 
-    public IWorkspaceHost Host { get; }
-    public ExplorerDocumentViewModel Explorer { get; }
+    private IWorkspaceHost Host { get; }
+    private ExplorerDocumentViewModel Explorer { get; }
 
     public void SetDialogService(DialogService d)
     {
@@ -107,14 +107,16 @@ public partial class DockWorkspaceViewModel : ObservableObject
         {
             items.Add(new CommandPaletteItem
             {
-                Name = "[Project] Save Project As...",
+                Parameter = "Project",
+                Name = "Save Project As...",
                 Description = "Save the current project",
                 Action = PaletteSaveProjectAsync
             });
 
             items.Add(new CommandPaletteItem
             {
-                Name = "[Project] Import",
+                Parameter = "Project",
+                Name = "Import",
                 Description = "Import an external file into the current project",
                 Action = PaletteImportFileAsync
             });
@@ -123,13 +125,15 @@ public partial class DockWorkspaceViewModel : ObservableObject
             {
                 items.Add(new CommandPaletteItem
                 {
-                    Name = $"[File] Export \"{selectedFile.FileName}\"",
+                    Parameter = "File",
+                    Name = $"Export \"{selectedFile.FileName}\"",
                     Description = "Export the selected file from the project to an external location",
                     Action = async () => await PaletteExportFileAsync(selectedFile)
                 });
                 items.Add(new CommandPaletteItem
                 {
-                    Name = $"[File] Rename \"{selectedFile.FileName}\"",
+                    Parameter = "File",
+                    Name = $"Rename \"{selectedFile.FileName}\"",
                     Description = "Call save dialog and move current file back with new name",
                     Action = PaletteRenameAsync
                 });
@@ -137,7 +141,8 @@ public partial class DockWorkspaceViewModel : ObservableObject
 
             items.Add(new CommandPaletteItem
             {
-                Name = "[Project] File Information",
+                Parameter = "Project",
+                Name = "File Information",
                 Description = Explorer.SelectedFile is { } sf
                     ? $"Show details for '{sf.FileName}'"
                     : NoFileSelectedMessage,
@@ -150,7 +155,8 @@ public partial class DockWorkspaceViewModel : ObservableObject
         {
             items.Add(new CommandPaletteItem
             {
-                Name = "[Hex] Jump At...",
+                Parameter = "Hex",
+                Name = "Jump At...",
                 Description = "Jump to a specific byte offset in the Hex editor",
                 Action = async () => await PaletteJumpAtASync(hexDoc)
             });
@@ -160,28 +166,32 @@ public partial class DockWorkspaceViewModel : ObservableObject
             {
                 items.Add(new CommandPaletteItem
                 {
-                    Name = "[$Hex] Save Selection",
+                    Parameter = "$Hex",
+                    Name = "Save Selection",
                     Description = $"Save [{selectedBytes.Length} selected bytes] as a new project file",
                     Action = async () => await PaletteSaveSelectionAsync(hexDoc, selectedBytes)
                 });
 
                 items.Add(new CommandPaletteItem
                 {
-                    Name = "[$Hex] Struct Layout...",
+                    Parameter = "$Hex",
+                    Name = "Struct Layout...",
                     Description = $"Reinterpret [{selectedBytes.Length} bytes] as a packed struct",
                     Action = async () => await PaletteStructLayoutAsync(hexDoc, selectedBytes)
                 });
 
                 items.Add(new CommandPaletteItem
                 {
-                    Name = "[$Hex] Disassemble Selection...",
+                    Parameter = "$Hex",
+                    Name = "Disassemble Selection...",
                     Description = $"Disassemble [{selectedBytes.Length} selected bytes]",
                     Action = async () => await PaletteDisassembleSelectionAsync(hexDoc, selectedBytes)
                 });
 
                 items.Add(new CommandPaletteItem
                 {
-                    Name = "[$Hex] Bytes Converter...",
+                    Parameter = "$Hex",
+                    Name = "Bytes Converter...",
                     Description = $"Convert [{selectedBytes.Length} selected bytes] to text/integers",
                     Action = async () => await PaletteBytesConverterAsync(hexDoc, selectedBytes)
                 });
@@ -193,7 +203,8 @@ public partial class DockWorkspaceViewModel : ObservableObject
             items.AddRange(_pluginService.FlowerCollection
                 .Select(f => new CommandPaletteItem
                 {
-                    Name = $"[File|Plug] {f.Instance.Name}",
+                    Parameter = "File+$Flower",
+                    Name = $"{f.Instance.Name}",
                     Description = $"Run {f.Instance.Name} on {file.FileName}",
                     Action = async () =>
                     {
@@ -210,7 +221,6 @@ public partial class DockWorkspaceViewModel : ObservableObject
         await _dialogService.ShowDialogAsync<ExecuteDialogViewModel, object?>(vm);
     }
     
-
     private static T? FindDock<T>(IDock? dock, string id) where T : class, IDockable
     {
         if (dock is T match && string.Equals(dock.Id, id, StringComparison.Ordinal))

@@ -8,7 +8,7 @@
 using Dock.Model.Controls;
 using Document = Dock.Model.Mvvm.Controls.Document;
 
-namespace SunFlower.Client.ViewModel.Dock;
+namespace Sunflower.Client.ViewModel.Dock;
 
 public abstract class FileDocument : Document, IDocument
 {

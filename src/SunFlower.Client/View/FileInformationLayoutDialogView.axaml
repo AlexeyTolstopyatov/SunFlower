@@ -2,9 +2,9 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vm="clr-namespace:SunFlower.Client.ViewModel"
+             xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
              mc:Ignorable="d" d:DesignWidth="450"
-             x:Class="SunFlower.Client.View.FileInformationLayoutDialogView"
+             x:Class="Sunflower.Client.View.FileInformationLayoutDialogView"
              x:DataType="{x:Type vm:FileInformationLayoutDialogViewModel}">
     <StackPanel
         Spacing="5">

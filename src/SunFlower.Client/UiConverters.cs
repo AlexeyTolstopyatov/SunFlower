@@ -9,9 +9,9 @@ using System;
 using Avalonia.Data.Converters;
 using Avalonia.Styling;
 using CommunityToolkit.Mvvm.ComponentModel;
-using SunFlower.Client.Model;
+using Sunflower.Client.Model;
 
-namespace SunFlower.Client;
+namespace Sunflower.Client;
 
 public static class UiConverters
 {

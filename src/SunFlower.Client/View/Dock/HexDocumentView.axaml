@@ -4,11 +4,11 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:hex="clr-namespace:AvaloniaHex;assembly=AvaloniaHex"
              xmlns:hexr="clr-namespace:AvaloniaHex.Rendering;assembly=AvaloniaHex"
-             xmlns:dock="clr-namespace:SunFlower.Client.ViewModel.Dock"
+             xmlns:dock="clr-namespace:Sunflower.Client.ViewModel.Dock"
              mc:Ignorable="d"
              d:DesignWidth="400"
              d:DesignHeight="300"
-             x:Class="SunFlower.Client.View.Dock.HexDocumentView"
+             x:Class="Sunflower.Client.View.Dock.HexDocumentView"
              x:DataType="{x:Type dock:HexDocumentViewModel}">
     <hex:HexEditor
         x:Name="Editor"

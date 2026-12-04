@@ -68,17 +68,21 @@
   {
     "Opcode": "06",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "PUSH",
+    "Operands": [
+      "ES"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
     "Opcode": "07",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "POP",
+    "Operands": [
+      "ES"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
@@ -150,9 +154,11 @@
   {
     "Opcode": "0E",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "PUSH",
+    "Operands": [
+      "CS"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
@@ -232,17 +238,21 @@
   {
     "Opcode": "16",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "PUSH",
+    "Operands": [
+      "SS"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
     "Opcode": "17",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "POP",
+    "Operands": [
+      "SS"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
@@ -314,17 +324,21 @@
   {
     "Opcode": "1E",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "PUSH",
+    "Operands": [
+      "DS"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
     "Opcode": "1F",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "POP",
+    "Operands": [
+      "DS"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
@@ -396,15 +410,17 @@
   {
     "Opcode": "26",
     "Reg": null,
-    "Mnemonic": "SEG=ES",
-    "Operands": [],
+    "Mnemonic": "SEG",
+    "Operands": [
+      "ES"
+    ],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "27",
     "Reg": null,
-    "Mnemonic": "#UD",
+    "Mnemonic": "DAA",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -478,15 +494,17 @@
   {
     "Opcode": "2E",
     "Reg": null,
-    "Mnemonic": "SEG=CS",
-    "Operands": [],
+    "Mnemonic": "SEG",
+    "Operands": [
+      "CS"
+    ],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "2F",
     "Reg": null,
-    "Mnemonic": "#UD",
+    "Mnemonic": "DAS",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -560,15 +578,17 @@
   {
     "Opcode": "36",
     "Reg": null,
-    "Mnemonic": "SEG=SS",
-    "Operands": [],
+    "Mnemonic": "SEG",
+    "Operands": [
+      "SS"
+    ],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "37",
     "Reg": null,
-    "Mnemonic": "#UD",
+    "Mnemonic": "AAA",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -642,15 +662,17 @@
   {
     "Opcode": "3E",
     "Reg": null,
-    "Mnemonic": "SEG=DS",
-    "Operands": [],
+    "Mnemonic": "SEG",
+    "Operands": [
+      "DS"
+    ],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "3F",
     "Reg": null,
-    "Mnemonic": "#UD",
+    "Mnemonic": "AAS",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -658,128 +680,160 @@
   {
     "Opcode": "40",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "INC",
+    "Operands": [
+      "eAX"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "41",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "INC",
+    "Operands": [
+      "eCX"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "42",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "INC",
+    "Operands": [
+      "eDX"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "43",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "INC",
+    "Operands": [
+      "eBX"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "44",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "INC",
+    "Operands": [
+      "eSP"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "45",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "INC",
+    "Operands": [
+      "eBP"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "46",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "INC",
+    "Operands": [
+      "eSI"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "47",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "INC",
+    "Operands": [
+      "eDI"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "48",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "DEC",
+    "Operands": [
+      "eAX"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "49",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "DEC",
+    "Operands": [
+      "eCX"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "4A",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "DEC",
+    "Operands": [
+      "eDX"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "4B",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "DEC",
+    "Operands": [
+      "eBX"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "4C",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "DEC",
+    "Operands": [
+      "eSP"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "4D",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "DEC",
+    "Operands": [
+      "eBP"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "4E",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "DEC",
+    "Operands": [
+      "eSI"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "4F",
     "Reg": null,
-    "Mnemonic": "REX",
-    "Operands": [],
+    "Mnemonic": "DEC",
+    "Operands": [
+      "eDI"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
@@ -788,7 +842,7 @@
     "Reg": null,
     "Mnemonic": "PUSH",
     "Operands": [
-      "rAX/r8"
+      "rAX"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -798,7 +852,7 @@
     "Reg": null,
     "Mnemonic": "PUSH",
     "Operands": [
-      "rCX/r9"
+      "rCX"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -808,7 +862,7 @@
     "Reg": null,
     "Mnemonic": "PUSH",
     "Operands": [
-      "rDX/r10"
+      "rDX"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -818,7 +872,7 @@
     "Reg": null,
     "Mnemonic": "PUSH",
     "Operands": [
-      "rBX/r11"
+      "rBX"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -828,7 +882,7 @@
     "Reg": null,
     "Mnemonic": "PUSH",
     "Operands": [
-      "rSP/r12"
+      "rSP"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -838,7 +892,7 @@
     "Reg": null,
     "Mnemonic": "PUSH",
     "Operands": [
-      "rBP/r13"
+      "rBP"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -848,7 +902,7 @@
     "Reg": null,
     "Mnemonic": "PUSH",
     "Operands": [
-      "rSI/r14"
+      "rSI"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -858,7 +912,7 @@
     "Reg": null,
     "Mnemonic": "PUSH",
     "Operands": [
-      "rDI/r15"
+      "rDI"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -868,7 +922,7 @@
     "Reg": null,
     "Mnemonic": "POP",
     "Operands": [
-      "rAX/r8"
+      "rAX"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -878,7 +932,7 @@
     "Reg": null,
     "Mnemonic": "POP",
     "Operands": [
-      "rCX/r9"
+      "rCX"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -888,7 +942,7 @@
     "Reg": null,
     "Mnemonic": "POP",
     "Operands": [
-      "rDX/r10"
+      "rDX"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -898,7 +952,7 @@
     "Reg": null,
     "Mnemonic": "POP",
     "Operands": [
-      "rBX/r11"
+      "rBX"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -908,7 +962,7 @@
     "Reg": null,
     "Mnemonic": "POP",
     "Operands": [
-      "rSP/r12"
+      "rSP"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -918,7 +972,7 @@
     "Reg": null,
     "Mnemonic": "POP",
     "Operands": [
-      "rBP/r13"
+      "rBP"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -928,7 +982,7 @@
     "Reg": null,
     "Mnemonic": "POP",
     "Operands": [
-      "rSI/r14"
+      "rSI"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -938,7 +992,7 @@
     "Reg": null,
     "Mnemonic": "POP",
     "Operands": [
-      "rDI/r15"
+      "rDI"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -946,7 +1000,7 @@
   {
     "Opcode": "60",
     "Reg": null,
-    "Mnemonic": "#UD",
+    "Mnemonic": "PUSHA",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -954,7 +1008,7 @@
   {
     "Opcode": "61",
     "Reg": null,
-    "Mnemonic": "#UD",
+    "Mnemonic": "POPA",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -962,18 +1016,21 @@
   {
     "Opcode": "62",
     "Reg": null,
-    "Mnemonic": "EVEX",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "BOUND",
+    "Operands": [
+      "Gv",
+      "Ma"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
     "Opcode": "63",
     "Reg": null,
-    "Mnemonic": "MOVSXD",
+    "Mnemonic": "ARPL",
     "Operands": [
-      "Gv",
-      "Ev"
+      "Ew",
+      "Gw"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -981,18 +1038,22 @@
   {
     "Opcode": "64",
     "Reg": null,
-    "Mnemonic": "SEG=FS",
-    "Operands": [],
+    "Mnemonic": "SEG",
+    "Operands": [
+      "FS"
+    ],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "65",
     "Reg": null,
-    "Mnemonic": "SEG=GS",
-    "Operands": [],
+    "Mnemonic": "SEG",
+    "Operands": [
+      "GS"
+    ],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "66",
@@ -1000,7 +1061,7 @@
     "Mnemonic": "Operand-Size",
     "Operands": [],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "67",
@@ -1008,7 +1069,7 @@
     "Mnemonic": "Address-Size",
     "Operands": [],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "68",
@@ -1261,11 +1322,8 @@
   {
     "Opcode": "80",
     "Reg": null,
-    "Mnemonic": "Grp1",
-    "Operands": [
-      "Eb",
-      "Ib"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -1360,11 +1418,8 @@
   {
     "Opcode": "81",
     "Reg": null,
-    "Mnemonic": "Grp1",
-    "Operands": [
-      "Ev",
-      "Iz"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -1459,19 +1514,104 @@
   {
     "Opcode": "82",
     "Reg": null,
-    "Mnemonic": "#UD",
+    "Mnemonic": "",
     "Operands": [],
-    "ModRM": false,
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "82/0",
+    "Reg": 0,
+    "Mnemonic": "ADD",
+    "Operands": [
+      "Eb",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "82/1",
+    "Reg": 1,
+    "Mnemonic": "OR",
+    "Operands": [
+      "Eb",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "82/2",
+    "Reg": 2,
+    "Mnemonic": "ADC",
+    "Operands": [
+      "Eb",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "82/3",
+    "Reg": 3,
+    "Mnemonic": "SBB",
+    "Operands": [
+      "Eb",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "82/4",
+    "Reg": 4,
+    "Mnemonic": "AND",
+    "Operands": [
+      "Eb",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "82/5",
+    "Reg": 5,
+    "Mnemonic": "SUB",
+    "Operands": [
+      "Eb",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "82/6",
+    "Reg": 6,
+    "Mnemonic": "XOR",
+    "Operands": [
+      "Eb",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "82/7",
+    "Reg": 7,
+    "Mnemonic": "CMP",
+    "Operands": [
+      "Eb",
+      "Ib"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
     "Opcode": "83",
     "Reg": null,
-    "Mnemonic": "Grp1",
-    "Operands": [
-      "Ev",
-      "Ib"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -1687,7 +1827,7 @@
   {
     "Opcode": "8F",
     "Reg": null,
-    "Mnemonic": "Grp1A",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -1713,7 +1853,7 @@
     "Reg": null,
     "Mnemonic": "XCHG",
     "Operands": [
-      "rCX/r9",
+      "rCX",
       "rAX"
     ],
     "ModRM": false,
@@ -1724,7 +1864,7 @@
     "Reg": null,
     "Mnemonic": "XCHG",
     "Operands": [
-      "rDX/r10",
+      "rDX",
       "rAX"
     ],
     "ModRM": false,
@@ -1735,7 +1875,7 @@
     "Reg": null,
     "Mnemonic": "XCHG",
     "Operands": [
-      "rBX/r11",
+      "rBX",
       "rAX"
     ],
     "ModRM": false,
@@ -1746,7 +1886,7 @@
     "Reg": null,
     "Mnemonic": "XCHG",
     "Operands": [
-      "rSP/r12",
+      "rSP",
       "rAX"
     ],
     "ModRM": false,
@@ -1757,7 +1897,7 @@
     "Reg": null,
     "Mnemonic": "XCHG",
     "Operands": [
-      "rBP/r13",
+      "rBP",
       "rAX"
     ],
     "ModRM": false,
@@ -1768,7 +1908,7 @@
     "Reg": null,
     "Mnemonic": "XCHG",
     "Operands": [
-      "rSI/r14",
+      "rSI",
       "rAX"
     ],
     "ModRM": false,
@@ -1779,7 +1919,7 @@
     "Reg": null,
     "Mnemonic": "XCHG",
     "Operands": [
-      "rDI/r15",
+      "rDI",
       "rAX"
     ],
     "ModRM": false,
@@ -1804,8 +1944,10 @@
   {
     "Opcode": "9A",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
+    "Mnemonic": "CALL FAR",
+    "Operands": [
+      "Ap"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
@@ -1820,7 +1962,7 @@
   {
     "Opcode": "9C",
     "Reg": null,
-    "Mnemonic": "PUSHFQ",
+    "Mnemonic": "PUSHFD",
     "Operands": [
       "Fv"
     ],
@@ -1830,7 +1972,7 @@
   {
     "Opcode": "9D",
     "Reg": null,
-    "Mnemonic": "POPFQ",
+    "Mnemonic": "POPFD",
     "Operands": [
       "Fv"
     ],
@@ -1867,9 +2009,10 @@
   {
     "Opcode": "A1",
     "Reg": null,
-    "Mnemonic": "JMPABS",
+    "Mnemonic": "MOV",
     "Operands": [
-      "O"
+      "rAX",
+      "Ov"
     ],
     "ModRM": false,
     "IsPrefix": false
@@ -2033,10 +2176,10 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "AL/R8L",
+      "AL",
       "Ib"
     ],
-    "ModRM": true,
+    "ModRM": false,
     "IsPrefix": false
   },
   {
@@ -2044,7 +2187,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "CL/R9L",
+      "CL",
       "Ib"
     ],
     "ModRM": true,
@@ -2055,7 +2198,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "DL/R10L",
+      "DL",
       "Ib"
     ],
     "ModRM": true,
@@ -2066,10 +2209,10 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "BL/R11L",
+      "BL",
       "Ib"
     ],
-    "ModRM": true,
+    "ModRM": false,
     "IsPrefix": false
   },
   {
@@ -2077,10 +2220,10 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "AH/R12L",
+      "AH",
       "Ib"
     ],
-    "ModRM": true,
+    "ModRM": false,
     "IsPrefix": false
   },
   {
@@ -2088,7 +2231,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "CH/R13L",
+      "CH",
       "Ib"
     ],
     "ModRM": true,
@@ -2099,7 +2242,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "DH/R14L",
+      "DH",
       "Ib"
     ],
     "ModRM": true,
@@ -2110,10 +2253,10 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "BH/R15L",
+      "BH",
       "Ib"
     ],
-    "ModRM": true,
+    "ModRM": false,
     "IsPrefix": false
   },
   {
@@ -2121,7 +2264,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "rAX/r8",
+      "rAX",
       "Iv"
     ],
     "ModRM": false,
@@ -2132,7 +2275,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "rCX/r9",
+      "rCX",
       "Iv"
     ],
     "ModRM": false,
@@ -2143,7 +2286,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "rDX/r10",
+      "rDX",
       "Iv"
     ],
     "ModRM": false,
@@ -2154,7 +2297,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "rBX/r11",
+      "rBX",
       "Iv"
     ],
     "ModRM": false,
@@ -2165,7 +2308,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "rSP/r12",
+      "rSP",
       "Iv"
     ],
     "ModRM": false,
@@ -2176,7 +2319,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "rBP/r13",
+      "rBP",
       "Iv"
     ],
     "ModRM": false,
@@ -2187,7 +2330,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "rSI/r14",
+      "rSI",
       "Iv"
     ],
     "ModRM": false,
@@ -2198,7 +2341,7 @@
     "Reg": null,
     "Mnemonic": "MOV",
     "Operands": [
-      "rDI/r15",
+      "rDI",
       "Iv"
     ],
     "ModRM": false,
@@ -2207,11 +2350,8 @@
   {
     "Opcode": "C0",
     "Reg": null,
-    "Mnemonic": "Grp2",
-    "Operands": [
-      "Eb",
-      "Ib"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -2295,11 +2435,8 @@
   {
     "Opcode": "C1",
     "Reg": null,
-    "Mnemonic": "Grp2",
-    "Operands": [
-      "Ev",
-      "Ib"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -2383,7 +2520,7 @@
   {
     "Opcode": "C2",
     "Reg": null,
-    "Mnemonic": "RET",
+    "Mnemonic": "RETN",
     "Operands": [
       "Iw"
     ],
@@ -2393,7 +2530,7 @@
   {
     "Opcode": "C3",
     "Reg": null,
-    "Mnemonic": "RET",
+    "Mnemonic": "RETN",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -2401,27 +2538,30 @@
   {
     "Opcode": "C4",
     "Reg": null,
-    "Mnemonic": "VEX+2byte",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "LES",
+    "Operands": [
+      "Gz",
+      "Mp"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
     "Opcode": "C5",
     "Reg": null,
-    "Mnemonic": "VEX+1byte",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "LDS",
+    "Operands": [
+      "Gz",
+      "Mp"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
     "Opcode": "C6",
     "Reg": null,
-    "Mnemonic": "Grp11A",
-    "Operands": [
-      "Eb",
-      "Ib"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -2437,7 +2577,7 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "C6/7",
+    "Opcode": "C6:F8",
     "Reg": 7,
     "Mnemonic": "XABORT",
     "Operands": [
@@ -2449,11 +2589,8 @@
   {
     "Opcode": "C7",
     "Reg": null,
-    "Mnemonic": "Grp11B",
-    "Operands": [
-      "Ev",
-      "Iz"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -2469,7 +2606,7 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "C7/7",
+    "Opcode": "C7:F8",
     "Reg": 7,
     "Mnemonic": "XBEGIN",
     "Operands": [
@@ -2536,7 +2673,7 @@
   {
     "Opcode": "CE",
     "Reg": null,
-    "Mnemonic": "#UD",
+    "Mnemonic": "INTO",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -2544,7 +2681,7 @@
   {
     "Opcode": "CF",
     "Reg": null,
-    "Mnemonic": "IRETQ",
+    "Mnemonic": "IRETD",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -2552,11 +2689,8 @@
   {
     "Opcode": "D0",
     "Reg": null,
-    "Mnemonic": "Grp2",
-    "Operands": [
-      "Eb",
-      "1"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -2640,11 +2774,8 @@
   {
     "Opcode": "D1",
     "Reg": null,
-    "Mnemonic": "Grp2",
-    "Operands": [
-      "Ev",
-      "1"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -2728,11 +2859,8 @@
   {
     "Opcode": "D2",
     "Reg": null,
-    "Mnemonic": "Grp2",
-    "Operands": [
-      "Eb",
-      "CL"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -2816,11 +2944,8 @@
   {
     "Opcode": "D3",
     "Reg": null,
-    "Mnemonic": "Grp2",
-    "Operands": [
-      "Ev",
-      "CL"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -2904,15 +3029,27 @@
   {
     "Opcode": "D4",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
+    "Mnemonic": "AAM",
+    "Operands": [
+      "Ib"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "D5",
     "Reg": null,
-    "Mnemonic": "REX",
+    "Mnemonic": "AAD",
+    "Operands": [
+      "Ib"
+    ],
+    "ModRM": false,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "D6",
+    "Reg": null,
+    "Mnemonic": "SALC",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -3086,7 +3223,7 @@
   {
     "Opcode": "E9",
     "Reg": null,
-    "Mnemonic": "JMP",
+    "Mnemonic": "JMP NEAR",
     "Operands": [
       "Jz"
     ],
@@ -3096,15 +3233,17 @@
   {
     "Opcode": "EA",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
+    "Mnemonic": "JMP FAR",
+    "Operands": [
+      "Ap"
+    ],
     "ModRM": false,
     "IsPrefix": false
   },
   {
     "Opcode": "EB",
     "Reg": null,
-    "Mnemonic": "JMP",
+    "Mnemonic": "JMP SHORT",
     "Operands": [
       "Jb"
     ],
@@ -3161,7 +3300,7 @@
     "Mnemonic": "LOCK",
     "Operands": [],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "F2",
@@ -3169,7 +3308,7 @@
     "Mnemonic": "REPNE",
     "Operands": [],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "F3",
@@ -3177,7 +3316,7 @@
     "Mnemonic": "REP",
     "Operands": [],
     "ModRM": false,
-    "IsPrefix": false
+    "IsPrefix": true
   },
   {
     "Opcode": "F4",
@@ -3198,10 +3337,8 @@
   {
     "Opcode": "F6",
     "Reg": null,
-    "Mnemonic": "Grp3_1",
-    "Operands": [
-      "Eb"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -3294,10 +3431,8 @@
   {
     "Opcode": "F7",
     "Reg": null,
-    "Mnemonic": "Grp3_2",
-    "Operands": [
-      "Ev"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -3438,7 +3573,7 @@
   {
     "Opcode": "FE",
     "Reg": null,
-    "Mnemonic": "Grp4",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -3466,7 +3601,7 @@
   {
     "Opcode": "FF",
     "Reg": null,
-    "Mnemonic": "Grp5",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -3494,7 +3629,7 @@
   {
     "Opcode": "FF/2",
     "Reg": 2,
-    "Mnemonic": "CALLN",
+    "Mnemonic": "CALL NEAR",
     "Operands": [
       "Ev"
     ],
@@ -3504,7 +3639,7 @@
   {
     "Opcode": "FF/3",
     "Reg": 3,
-    "Mnemonic": "CALLF",
+    "Mnemonic": "CALL FAR",
     "Operands": [
       "Ep"
     ],
@@ -3514,7 +3649,7 @@
   {
     "Opcode": "FF/4",
     "Reg": 4,
-    "Mnemonic": "JMPN",
+    "Mnemonic": "JMP NEAR",
     "Operands": [
       "Ev"
     ],
@@ -3544,7 +3679,7 @@
   {
     "Opcode": "0F00",
     "Reg": null,
-    "Mnemonic": "Grp6",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -3610,7 +3745,7 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F00/6",
+    "Opcode": "F2:0F00/6",
     "Reg": 6,
     "Mnemonic": "LKGS",
     "Operands": [
@@ -3622,7 +3757,7 @@
   {
     "Opcode": "0F01",
     "Reg": null,
-    "Mnemonic": "Grp7",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -3638,6 +3773,86 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "0F01:C1",
+    "Reg": 0,
+    "Mnemonic": "VMCALL",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:C2",
+    "Reg": 0,
+    "Mnemonic": "VMLAUNCH",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:C3",
+    "Reg": 0,
+    "Mnemonic": "VMRESUME",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:C4",
+    "Reg": 0,
+    "Mnemonic": "VMXOFF",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:C5",
+    "Reg": 0,
+    "Mnemonic": "PCONFIG",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:C0",
+    "Reg": 0,
+    "Mnemonic": "ENCLV",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:C6",
+    "Reg": 0,
+    "Mnemonic": "WRMSRNS",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F01:C6",
+    "Reg": 0,
+    "Mnemonic": "RDMSRLIST",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01:C6",
+    "Reg": 0,
+    "Mnemonic": "WRMSRLIST",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:C7",
+    "Reg": 0,
+    "Mnemonic": "PBNDKB",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F01/1",
     "Reg": 1,
     "Mnemonic": "SIDT",
@@ -3648,12 +3863,116 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "0F01:C8",
+    "Reg": 1,
+    "Mnemonic": "MONITOR",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:C9",
+    "Reg": 1,
+    "Mnemonic": "MWAIT",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:CA",
+    "Reg": 1,
+    "Mnemonic": "CLAC",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:CB",
+    "Reg": 1,
+    "Mnemonic": "STAC",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:CF",
+    "Reg": 1,
+    "Mnemonic": "ENCLS",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01:CA",
+    "Reg": 1,
+    "Mnemonic": "ERETU",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F01:CA",
+    "Reg": 1,
+    "Mnemonic": "ERETS",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F01/2",
     "Reg": 2,
     "Mnemonic": "LGDT",
     "Operands": [
       "Ms"
     ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:D0",
+    "Reg": 2,
+    "Mnemonic": "XGETBV",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:D1",
+    "Reg": 2,
+    "Mnemonic": "XSETBV",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:D4",
+    "Reg": 2,
+    "Mnemonic": "VMFUNC",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:D5",
+    "Reg": 2,
+    "Mnemonic": "XEND",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:D6",
+    "Reg": 2,
+    "Mnemonic": "XTEST",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:D7",
+    "Reg": 2,
+    "Mnemonic": "ENCLU",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -3678,9 +3997,99 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F01/5",
+    "Opcode": "0F01:EE",
     "Reg": 5,
     "Mnemonic": "rdpkru",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:EF",
+    "Reg": 5,
+    "Mnemonic": "wrpkru",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01:EA",
+    "Reg": 5,
+    "Mnemonic": "SAVEPREVSSP",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01/5",
+    "Reg": 5,
+    "Mnemonic": "RSTORSSP",
+    "Operands": [
+      "Mq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01:E8",
+    "Reg": 5,
+    "Mnemonic": "SETSSBSY",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01:EE",
+    "Reg": 5,
+    "Mnemonic": "CLUI",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:E8",
+    "Reg": 5,
+    "Mnemonic": "SERIALIZE",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01:EF",
+    "Reg": 5,
+    "Mnemonic": "STUI",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01:ED",
+    "Reg": 5,
+    "Mnemonic": "TESTUI",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F01:EC",
+    "Reg": 5,
+    "Mnemonic": "UIRET",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F01:E8",
+    "Reg": 5,
+    "Mnemonic": "XRESLDTRK",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F01:E9",
+    "Reg": 5,
+    "Mnemonic": "XSUSLDTRK",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -3698,7 +4107,17 @@
   {
     "Opcode": "0F01/7",
     "Reg": 7,
-    "Mnemonic": "SWAPGS",
+    "Mnemonic": "INVLPG",
+    "Operands": [
+      "Mb"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F01:F9",
+    "Reg": 7,
+    "Mnemonic": "RDTSCP",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -3726,25 +4145,9 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F05",
-    "Reg": null,
-    "Mnemonic": "SYSCALL",
-    "Operands": [],
-    "ModRM": false,
-    "IsPrefix": false
-  },
-  {
     "Opcode": "0F06",
     "Reg": null,
     "Mnemonic": "CLTS",
-    "Operands": [],
-    "ModRM": false,
-    "IsPrefix": false
-  },
-  {
-    "Opcode": "0F07",
-    "Reg": null,
-    "Mnemonic": "SYSRET",
     "Operands": [],
     "ModRM": false,
     "IsPrefix": false
@@ -3766,6 +4169,14 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "F3:0F09",
+    "Reg": null,
+    "Mnemonic": "WBNOINVD",
+    "Operands": [],
+    "ModRM": false,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F0B",
     "Reg": null,
     "Mnemonic": "UD2",
@@ -3776,7 +4187,7 @@
   {
     "Opcode": "0F0D",
     "Reg": null,
-    "Mnemonic": "GrpP",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -3829,6 +4240,17 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F10",
+    "Reg": null,
+    "Mnemonic": "vmovupd",
+    "Operands": [
+      "Vpd",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F11",
     "Reg": null,
     "Mnemonic": "vmovups",
@@ -3840,7 +4262,18 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F12",
+    "Opcode": "66:0F11",
+    "Reg": null,
+    "Mnemonic": "vmovupd",
+    "Operands": [
+      "Wpd",
+      "Vpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F12",
     "Reg": null,
     "Mnemonic": "vmovsldup",
     "Operands": [
@@ -3851,17 +4284,32 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F13",
+    "Opcode": "F2:0F12",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "vmovddup",
+    "Operands": [
+      "Vx",
+      "Wx"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
     "Opcode": "0F14",
     "Reg": null,
     "Mnemonic": "vunpcklps",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F14",
+    "Reg": null,
+    "Mnemonic": "vunpcklpd",
     "Operands": [
       "Vx",
       "Hx",
@@ -3883,7 +4331,19 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F16",
+    "Opcode": "66:0F15",
+    "Reg": null,
+    "Mnemonic": "vunpckhpd",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F16",
     "Reg": null,
     "Mnemonic": "vmovshdup",
     "Operands": [
@@ -3894,17 +4354,9 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F17",
-    "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
-    "IsPrefix": false
-  },
-  {
     "Opcode": "0F18",
     "Reg": null,
-    "Mnemonic": "Grp16",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -3970,31 +4422,9 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F1A",
-    "Reg": null,
-    "Mnemonic": "BNDLDX",
-    "Operands": [
-      "Gv",
-      "Ev"
-    ],
-    "ModRM": true,
-    "IsPrefix": false
-  },
-  {
-    "Opcode": "0F1B",
-    "Reg": null,
-    "Mnemonic": "BNDSTX",
-    "Operands": [
-      "Ev",
-      "Gv"
-    ],
-    "ModRM": true,
-    "IsPrefix": false
-  },
-  {
     "Opcode": "0F1C",
     "Reg": null,
-    "Mnemonic": "Grp20",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -4012,13 +4442,13 @@
   {
     "Opcode": "0F1E",
     "Reg": null,
-    "Mnemonic": "Grp21",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
   {
-    "Opcode": "0F1E/1",
+    "Opcode": "F3:0F1E/1",
     "Reg": 1,
     "Mnemonic": "RDSSPD",
     "Operands": [
@@ -4028,9 +4458,17 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F1E/7",
+    "Opcode": "F3:0F1E:FA",
     "Reg": 7,
     "Mnemonic": "ENDBR64",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F1E:FB",
+    "Reg": 7,
+    "Mnemonic": "ENDBR32",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -4101,6 +4539,17 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F28",
+    "Reg": null,
+    "Mnemonic": "vmovapd",
+    "Operands": [
+      "Vpd",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F29",
     "Reg": null,
     "Mnemonic": "vmovaps",
@@ -4112,11 +4561,33 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F29",
+    "Reg": null,
+    "Mnemonic": "vmovapd",
+    "Operands": [
+      "Wpd",
+      "Vpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F2A",
     "Reg": null,
     "Mnemonic": "cvtpi2ps",
     "Operands": [
       "Vps",
+      "Qpi"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F2A",
+    "Reg": null,
+    "Mnemonic": "cvtpi2pd",
+    "Operands": [
+      "Vpd",
       "Qpi"
     ],
     "ModRM": true,
@@ -4134,12 +4605,34 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F2B",
+    "Reg": null,
+    "Mnemonic": "vmovntpd",
+    "Operands": [
+      "Mpd",
+      "Vpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F2C",
     "Reg": null,
     "Mnemonic": "cvttps2pi",
     "Operands": [
       "Ppi",
       "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F2C",
+    "Reg": null,
+    "Mnemonic": "cvttpd2pi",
+    "Operands": [
+      "Ppi",
+      "Wpd"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4156,19 +4649,14 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F2E",
+    "Opcode": "66:0F2D",
     "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
-    "IsPrefix": false
-  },
-  {
-    "Opcode": "0F2F",
-    "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
+    "Mnemonic": "cvtpd2pi",
+    "Operands": [
+      "Qpi",
+      "Wpd"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   },
   {
@@ -4228,6 +4716,22 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "0F38",
+    "Reg": null,
+    "Mnemonic": "0F38",
+    "Operands": [],
+    "ModRM": false,
+    "IsPrefix": true
+  },
+  {
+    "Opcode": "0F3A",
+    "Reg": null,
+    "Mnemonic": "0F3A",
+    "Operands": [],
+    "ModRM": false,
+    "IsPrefix": true
+  },
+  {
     "Opcode": "0F40",
     "Reg": null,
     "Mnemonic": "CMOVO",
@@ -4250,12 +4754,36 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F41",
+    "Reg": null,
+    "Mnemonic": "kandb",
+    "Operands": [
+      "Vk",
+      "Hk",
+      "Uk"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F42",
     "Reg": null,
     "Mnemonic": "CMOVB",
     "Operands": [
       "Gv",
       "Ev"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F42",
+    "Reg": null,
+    "Mnemonic": "kandnb",
+    "Operands": [
+      "Vk",
+      "Hk",
+      "Uk"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4283,12 +4811,35 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F44",
+    "Reg": null,
+    "Mnemonic": "knotb",
+    "Operands": [
+      "Vk",
+      "Uk"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F45",
     "Reg": null,
     "Mnemonic": "CMOVNE",
     "Operands": [
       "Gv",
       "Ev"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F45",
+    "Reg": null,
+    "Mnemonic": "korb",
+    "Operands": [
+      "Vk",
+      "Hk",
+      "Uk"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4305,12 +4856,36 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F46",
+    "Reg": null,
+    "Mnemonic": "kxnorb",
+    "Operands": [
+      "Vk",
+      "Hk",
+      "Uk"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F47",
     "Reg": null,
     "Mnemonic": "CMOVA",
     "Operands": [
       "Gv",
       "Ev"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F47",
+    "Reg": null,
+    "Mnemonic": "kxorb",
+    "Operands": [
+      "Vk",
+      "Hk",
+      "Uk"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4349,12 +4924,36 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F4A",
+    "Reg": null,
+    "Mnemonic": "kaddb",
+    "Operands": [
+      "Vk",
+      "Hk",
+      "Uk"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F4B",
     "Reg": null,
     "Mnemonic": "CMOVNP",
     "Operands": [
       "Gv",
       "Ev"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F4B",
+    "Reg": null,
+    "Mnemonic": "kunpckbw",
+    "Operands": [
+      "Vk",
+      "Hk",
+      "Uk"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4415,12 +5014,34 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F50",
+    "Reg": null,
+    "Mnemonic": "vmovmskpd",
+    "Operands": [
+      "Gy",
+      "Upd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F51",
     "Reg": null,
     "Mnemonic": "vsqrtps",
     "Operands": [
       "Vps",
       "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F51",
+    "Reg": null,
+    "Mnemonic": "vsqrtpd",
+    "Operands": [
+      "Vpd",
+      "Wpd"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4460,6 +5081,18 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F54",
+    "Reg": null,
+    "Mnemonic": "vandpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F55",
     "Reg": null,
     "Mnemonic": "vandnps",
@@ -4467,6 +5100,18 @@
       "Vps",
       "Hps",
       "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F55",
+    "Reg": null,
+    "Mnemonic": "vandnpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4484,6 +5129,18 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F56",
+    "Reg": null,
+    "Mnemonic": "vorpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F57",
     "Reg": null,
     "Mnemonic": "vxorps",
@@ -4491,6 +5148,18 @@
       "Vps",
       "Hps",
       "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F57",
+    "Reg": null,
+    "Mnemonic": "vxorpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4508,6 +5177,18 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F58",
+    "Reg": null,
+    "Mnemonic": "vaddpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F59",
     "Reg": null,
     "Mnemonic": "vmulps",
@@ -4515,6 +5196,18 @@
       "Vps",
       "Hps",
       "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F59",
+    "Reg": null,
+    "Mnemonic": "vmulpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4531,12 +5224,45 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F5A",
+    "Reg": null,
+    "Mnemonic": "vcvtpd2ps",
+    "Operands": [
+      "Vps",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F5B",
     "Reg": null,
     "Mnemonic": "vcvtdq2ps",
     "Operands": [
       "Vps",
       "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F5B",
+    "Reg": null,
+    "Mnemonic": "vcvtps2dq",
+    "Operands": [
+      "Vdq",
+      "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F5B",
+    "Reg": null,
+    "Mnemonic": "vcvttps2dq",
+    "Operands": [
+      "Vdq",
+      "Wps"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4554,6 +5280,18 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F5C",
+    "Reg": null,
+    "Mnemonic": "vsubpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F5D",
     "Reg": null,
     "Mnemonic": "vminps",
@@ -4561,6 +5299,18 @@
       "Vps",
       "Hps",
       "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F5D",
+    "Reg": null,
+    "Mnemonic": "vminpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4578,6 +5328,18 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F5E",
+    "Reg": null,
+    "Mnemonic": "vdivpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F5F",
     "Reg": null,
     "Mnemonic": "vmaxps",
@@ -4585,6 +5347,18 @@
       "Vps",
       "Hps",
       "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F5F",
+    "Reg": null,
+    "Mnemonic": "vmaxpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -4722,22 +5496,6 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F6C",
-    "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
-    "IsPrefix": false
-  },
-  {
-    "Opcode": "0F6D",
-    "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
-    "IsPrefix": false
-  },
-  {
     "Opcode": "0F6E",
     "Reg": null,
     "Mnemonic": "movd",
@@ -4760,6 +5518,28 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F6F",
+    "Reg": null,
+    "Mnemonic": "vmovdqa",
+    "Operands": [
+      "Vx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F6F",
+    "Reg": null,
+    "Mnemonic": "vmovdqu",
+    "Operands": [
+      "Vx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F70",
     "Reg": null,
     "Mnemonic": "pshufw",
@@ -4774,7 +5554,7 @@
   {
     "Opcode": "0F71",
     "Reg": null,
-    "Mnemonic": "Grp12",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -4815,7 +5595,7 @@
   {
     "Opcode": "0F72",
     "Reg": null,
-    "Mnemonic": "Grp13",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -4856,7 +5636,7 @@
   {
     "Opcode": "0F73",
     "Reg": null,
-    "Mnemonic": "Grp14",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -4947,23 +5727,7 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F7A",
-    "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
-    "IsPrefix": false
-  },
-  {
-    "Opcode": "0F7B",
-    "Reg": null,
-    "Mnemonic": "#UD",
-    "Operands": [],
-    "ModRM": false,
-    "IsPrefix": false
-  },
-  {
-    "Opcode": "0F7C",
+    "Opcode": "66:0F7C",
     "Reg": null,
     "Mnemonic": "vhaddpd",
     "Operands": [
@@ -4975,13 +5739,37 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0F7D",
+    "Opcode": "F2:0F7C",
+    "Reg": null,
+    "Mnemonic": "vhaddps",
+    "Operands": [
+      "Vps",
+      "Hps",
+      "Wps"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F7D",
     "Reg": null,
     "Mnemonic": "vhsubpd",
     "Operands": [
       "Vpd",
       "Hpd",
       "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F7D",
+    "Reg": null,
+    "Mnemonic": "vhsubps",
+    "Operands": [
+      "Vps",
+      "Hps",
+      "Wps"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -5004,6 +5792,28 @@
     "Operands": [
       "Qq",
       "Pq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F7F",
+    "Reg": null,
+    "Mnemonic": "vmovdqa",
+    "Operands": [
+      "Wx",
+      "Vx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F7F",
+    "Reg": null,
+    "Mnemonic": "vmovdqu",
+    "Operands": [
+      "Wx",
+      "Vx"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -5179,11 +5989,33 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F90",
+    "Reg": null,
+    "Mnemonic": "kmovb",
+    "Operands": [
+      "Vk",
+      "Wk"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F91",
     "Reg": null,
     "Mnemonic": "SETNO",
     "Operands": [
       "Eb"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F91",
+    "Reg": null,
+    "Mnemonic": "kmovb",
+    "Operands": [
+      "Mv",
+      "Vk"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -5199,11 +6031,55 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F92",
+    "Reg": null,
+    "Mnemonic": "kmovb",
+    "Operands": [
+      "Vk",
+      "Rv"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F92",
+    "Reg": null,
+    "Mnemonic": "kmovq",
+    "Operands": [
+      "Vk",
+      "Rv"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F93",
     "Reg": null,
     "Mnemonic": "SETAE",
     "Operands": [
       "Eb"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F93",
+    "Reg": null,
+    "Mnemonic": "kmovb",
+    "Operands": [
+      "Gv",
+      "Uk"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F93",
+    "Reg": null,
+    "Mnemonic": "kmovq",
+    "Operands": [
+      "Gv",
+      "Uk"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -5259,11 +6135,33 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0F98",
+    "Reg": null,
+    "Mnemonic": "kortestb",
+    "Operands": [
+      "Vk",
+      "Uk"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0F99",
     "Reg": null,
     "Mnemonic": "SETNS",
     "Operands": [
       "Eb"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F99",
+    "Reg": null,
+    "Mnemonic": "ktestb",
+    "Operands": [
+      "Vk",
+      "Uk"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -5394,7 +6292,7 @@
   {
     "Opcode": "0FA6",
     "Reg": null,
-    "Mnemonic": "GrpPDLK",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -5426,7 +6324,7 @@
   {
     "Opcode": "0FA7",
     "Reg": null,
-    "Mnemonic": "GrpRNG",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -5537,7 +6435,7 @@
   {
     "Opcode": "0FAE",
     "Reg": null,
-    "Mnemonic": "Grp15",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -5551,6 +6449,16 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "F3:0FAE/0",
+    "Reg": 0,
+    "Mnemonic": "RDFSBASE",
+    "Operands": [
+      "Ry"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0FAE/1",
     "Reg": 1,
     "Mnemonic": "fxstor",
@@ -5559,7 +6467,17 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0FAE/2",
+    "Opcode": "F3:0FAE/1",
+    "Reg": 1,
+    "Mnemonic": "RDGSBASE",
+    "Operands": [
+      "Ry"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0FAE/2",
     "Reg": 2,
     "Mnemonic": "WRFSBASE",
     "Operands": [
@@ -5569,7 +6487,7 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0FAE/3",
+    "Opcode": "F3:0FAE/3",
     "Reg": 3,
     "Mnemonic": "WRGSBASE",
     "Operands": [
@@ -5587,10 +6505,30 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "F3:0FAE/4",
+    "Reg": 4,
+    "Mnemonic": "ptwrite",
+    "Operands": [
+      "Ey"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0FAE/5",
     "Reg": 5,
     "Mnemonic": "XRSTOR",
     "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0FAE/5",
+    "Reg": 5,
+    "Mnemonic": "INCSSPD",
+    "Operands": [
+      "Ry"
+    ],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -5603,9 +6541,45 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0FAE/6",
+    "Reg": 6,
+    "Mnemonic": "clwb",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0FAE/6",
+    "Reg": 6,
+    "Mnemonic": "UMONITOR",
+    "Operands": [
+      "Rv"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0FAE/6",
+    "Reg": 6,
+    "Mnemonic": "UMWAIT",
+    "Operands": [
+      "Rd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0FAE/7",
     "Reg": 7,
     "Mnemonic": "clflush",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0FAE/7",
+    "Reg": 7,
+    "Mnemonic": "clflushopt",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -5718,9 +6692,20 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "F3:0FB8",
+    "Reg": null,
+    "Mnemonic": "POPCNT",
+    "Operands": [
+      "Gv",
+      "Ev"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0FB9",
     "Reg": null,
-    "Mnemonic": "Grp10",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -5792,11 +6777,8 @@
   {
     "Opcode": "0FBA",
     "Reg": null,
-    "Mnemonic": "Grp8",
-    "Operands": [
-      "Ev",
-      "Ib"
-    ],
+    "Mnemonic": "",
+    "Operands": [],
     "ModRM": true,
     "IsPrefix": false
   },
@@ -5867,9 +6849,31 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "F3:0FBC",
+    "Reg": null,
+    "Mnemonic": "TZCNT",
+    "Operands": [
+      "Gv",
+      "Ev"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0FBD",
     "Reg": null,
     "Mnemonic": "BSR",
+    "Operands": [
+      "Gv",
+      "Ev"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0FBD",
+    "Reg": null,
+    "Mnemonic": "LZCNT",
     "Operands": [
       "Gv",
       "Ev"
@@ -5935,6 +6939,19 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0FC2",
+    "Reg": null,
+    "Mnemonic": "vcmppd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0FC3",
     "Reg": null,
     "Mnemonic": "movnti",
@@ -5983,9 +7000,22 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0FC6",
+    "Reg": null,
+    "Mnemonic": "vshufpd",
+    "Operands": [
+      "Vpd",
+      "Hpd",
+      "Wpd",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0FC7",
     "Reg": null,
-    "Mnemonic": "Grp9",
+    "Mnemonic": "",
     "Operands": [],
     "ModRM": true,
     "IsPrefix": false
@@ -6035,7 +7065,37 @@
     "IsPrefix": false
   },
   {
+    "Opcode": "66:0FC7/6",
+    "Reg": 6,
+    "Mnemonic": "VMCLEAR",
+    "Operands": [
+      "Mq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0FC7/6",
+    "Reg": 6,
+    "Mnemonic": "VMXON",
+    "Operands": [
+      "Mq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
     "Opcode": "0FC7/7",
+    "Reg": 7,
+    "Mnemonic": "VMPTRST",
+    "Operands": [
+      "Mq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0FC7/7",
     "Reg": 7,
     "Mnemonic": "VMPTRST",
     "Operands": [
@@ -6125,13 +7185,25 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0FD0",
+    "Opcode": "66:0FD0",
     "Reg": null,
     "Mnemonic": "vaddsubpd",
     "Operands": [
       "Vpd",
       "Hpd",
       "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0FD0",
+    "Reg": null,
+    "Mnemonic": "vaddsubps",
+    "Operands": [
+      "Vps",
+      "Hps",
+      "Wps"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -6192,12 +7264,23 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0FD6",
+    "Opcode": "F3:0FD6",
     "Reg": null,
     "Mnemonic": "movq2dq",
     "Operands": [
       "Vdq",
       "Nq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0FD6",
+    "Reg": null,
+    "Mnemonic": "movdq2q",
+    "Operands": [
+      "Pq",
+      "Uq"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -6368,9 +7451,31 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0FE6",
+    "Opcode": "66:0FE6",
     "Reg": null,
     "Mnemonic": "vcvttpd2dq",
+    "Operands": [
+      "Vx",
+      "Wpd"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0FE6",
+    "Reg": null,
+    "Mnemonic": "vcvtdq2pd",
+    "Operands": [
+      "Vx",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0FE6",
+    "Reg": null,
+    "Mnemonic": "vcvtpd2dq",
     "Operands": [
       "Vx",
       "Wpd"
@@ -6385,6 +7490,17 @@
     "Operands": [
       "Mq",
       "Pq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0FE7",
+    "Reg": null,
+    "Mnemonic": "vmovntdq",
+    "Operands": [
+      "Mx",
+      "Vx"
     ],
     "ModRM": true,
     "IsPrefix": false
@@ -6478,7 +7594,7 @@
     "IsPrefix": false
   },
   {
-    "Opcode": "0FF0",
+    "Opcode": "F2:0FF0",
     "Reg": null,
     "Mnemonic": "vlddqu",
     "Operands": [
@@ -6648,6 +7764,889 @@
     "Mnemonic": "UD0",
     "Operands": [],
     "ModRM": false,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3800",
+    "Reg": null,
+    "Mnemonic": "pshufb",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3801",
+    "Reg": null,
+    "Mnemonic": "phaddw",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3802",
+    "Reg": null,
+    "Mnemonic": "phaddd",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3803",
+    "Reg": null,
+    "Mnemonic": "phaddsw",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3804",
+    "Reg": null,
+    "Mnemonic": "pmaddubsw",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3805",
+    "Reg": null,
+    "Mnemonic": "phsubw",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3806",
+    "Reg": null,
+    "Mnemonic": "phsubd",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3807",
+    "Reg": null,
+    "Mnemonic": "phsubsw",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3808",
+    "Reg": null,
+    "Mnemonic": "psignb",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3809",
+    "Reg": null,
+    "Mnemonic": "psignw",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F380A",
+    "Reg": null,
+    "Mnemonic": "psignd",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F380B",
+    "Reg": null,
+    "Mnemonic": "pmulhrsw",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3810",
+    "Reg": null,
+    "Mnemonic": "pblendvb",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3814",
+    "Reg": null,
+    "Mnemonic": "blendvps",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3815",
+    "Reg": null,
+    "Mnemonic": "blendvpd",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3817",
+    "Reg": null,
+    "Mnemonic": "vptest",
+    "Operands": [
+      "Vx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F381C",
+    "Reg": null,
+    "Mnemonic": "pabsb",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F381D",
+    "Reg": null,
+    "Mnemonic": "pabsw",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F381E",
+    "Reg": null,
+    "Mnemonic": "pabsd",
+    "Operands": [
+      "Pq",
+      "Qq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3850",
+    "Reg": null,
+    "Mnemonic": "vpdpbusd",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3851",
+    "Reg": null,
+    "Mnemonic": "vpdpbusds",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3852",
+    "Reg": null,
+    "Mnemonic": "vpdpwssd",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3853",
+    "Reg": null,
+    "Mnemonic": "vpdpwssds",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F3872",
+    "Reg": null,
+    "Mnemonic": "vcvtneps2bf16",
+    "Operands": [
+      "Vx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3880",
+    "Reg": null,
+    "Mnemonic": "INVEPT",
+    "Operands": [
+      "Gy",
+      "Mdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3881",
+    "Reg": null,
+    "Mnemonic": "INVVPID",
+    "Operands": [
+      "Gy",
+      "Mdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3882",
+    "Reg": null,
+    "Mnemonic": "INVPCID",
+    "Operands": [
+      "Gy",
+      "Mdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38B4",
+    "Reg": null,
+    "Mnemonic": "vpmadd52luq",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38B5",
+    "Reg": null,
+    "Mnemonic": "vpmadd52huq",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38C6",
+    "Reg": null,
+    "Mnemonic": "",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38C7",
+    "Reg": null,
+    "Mnemonic": "",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38C8",
+    "Reg": null,
+    "Mnemonic": "sha1nexte",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38C9",
+    "Reg": null,
+    "Mnemonic": "sha1msg1",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38CA",
+    "Reg": null,
+    "Mnemonic": "sha1msg2",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38CB",
+    "Reg": null,
+    "Mnemonic": "sha256rnds2",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38CC",
+    "Reg": null,
+    "Mnemonic": "sha256msg1",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38CD",
+    "Reg": null,
+    "Mnemonic": "sha256msg2",
+    "Operands": [
+      "Vdq",
+      "Wdq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38CF",
+    "Reg": null,
+    "Mnemonic": "vgf2p8mulb",
+    "Operands": [
+      "Vx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38D8",
+    "Reg": null,
+    "Mnemonic": "AESENCWIDE128KL",
+    "Operands": [
+      "Qpi"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38DC",
+    "Reg": null,
+    "Mnemonic": "vaesenc",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38DC",
+    "Reg": null,
+    "Mnemonic": "LOADIWKEY",
+    "Operands": [
+      "Vx",
+      "Hx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38DD",
+    "Reg": null,
+    "Mnemonic": "vaesenclast",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38DD",
+    "Reg": null,
+    "Mnemonic": "AESDEC128KL",
+    "Operands": [
+      "Vpd",
+      "Qpi"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38DE",
+    "Reg": null,
+    "Mnemonic": "vaesdec",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38DE",
+    "Reg": null,
+    "Mnemonic": "AESENC256KL",
+    "Operands": [
+      "Vpd",
+      "Qpi"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38DF",
+    "Reg": null,
+    "Mnemonic": "vaesdeclast",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38DF",
+    "Reg": null,
+    "Mnemonic": "AESDEC256KL",
+    "Operands": [
+      "Vpd",
+      "Qpi"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38F0",
+    "Reg": null,
+    "Mnemonic": "MOVBE",
+    "Operands": [
+      "Gy",
+      "My"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38F0",
+    "Reg": null,
+    "Mnemonic": "MOVBE",
+    "Operands": [
+      "Gw",
+      "Mw"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F38F0",
+    "Reg": null,
+    "Mnemonic": "CRC32",
+    "Operands": [
+      "Gd",
+      "Eb"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38F1",
+    "Reg": null,
+    "Mnemonic": "MOVBE",
+    "Operands": [
+      "My",
+      "Gy"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38F1",
+    "Reg": null,
+    "Mnemonic": "MOVBE",
+    "Operands": [
+      "Mw",
+      "Gw"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F38F1",
+    "Reg": null,
+    "Mnemonic": "CRC32",
+    "Operands": [
+      "Gd",
+      "Ey"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38F3",
+    "Reg": null,
+    "Mnemonic": "",
+    "Operands": [],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38F5",
+    "Reg": null,
+    "Mnemonic": "WRUSSD",
+    "Operands": [
+      "My",
+      "Gy"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38F6",
+    "Reg": null,
+    "Mnemonic": "ADCX",
+    "Operands": [
+      "Gy",
+      "Ey"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38F6",
+    "Reg": null,
+    "Mnemonic": "ADOX",
+    "Operands": [
+      "Gy",
+      "Ey"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38F6",
+    "Reg": null,
+    "Mnemonic": "WRSSD",
+    "Operands": [
+      "My",
+      "Gy"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38F8",
+    "Reg": null,
+    "Mnemonic": "MOVDIR64B",
+    "Operands": [
+      "Gv",
+      "Mdqq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F38F8",
+    "Reg": null,
+    "Mnemonic": "ENQCMD",
+    "Operands": [
+      "Gv",
+      "Mdqq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38F8",
+    "Reg": null,
+    "Mnemonic": "ENQCMDS",
+    "Operands": [
+      "Gv",
+      "Mdqq"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38F9",
+    "Reg": null,
+    "Mnemonic": "MOVDIRI",
+    "Operands": [
+      "My",
+      "Gy"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38FA",
+    "Reg": null,
+    "Mnemonic": "ENCODEKEY128",
+    "Operands": [
+      "Ew",
+      "Ew"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38FB",
+    "Reg": null,
+    "Mnemonic": "ENCODEKEY256",
+    "Operands": [
+      "Ew",
+      "Ew"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F38FC",
+    "Reg": null,
+    "Mnemonic": "AADD",
+    "Operands": [
+      "My",
+      "Gy"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F38FC",
+    "Reg": null,
+    "Mnemonic": "AAND",
+    "Operands": [
+      "My",
+      "Gy"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F2:0F38FC",
+    "Reg": null,
+    "Mnemonic": "AOR",
+    "Operands": [
+      "My",
+      "Gy"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F38FC",
+    "Reg": null,
+    "Mnemonic": "AXOR",
+    "Operands": [
+      "My",
+      "Gy"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3A08",
+    "Reg": null,
+    "Mnemonic": "vroundps",
+    "Operands": [
+      "Vx",
+      "Wx",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3A09",
+    "Reg": null,
+    "Mnemonic": "vroundpd",
+    "Operands": [
+      "Vx",
+      "Wx",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3A0C",
+    "Reg": null,
+    "Mnemonic": "vblendps",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3A0D",
+    "Reg": null,
+    "Mnemonic": "vblendpd",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3A0F",
+    "Reg": null,
+    "Mnemonic": "palignr",
+    "Operands": [
+      "Pq",
+      "Qq",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3A40",
+    "Reg": null,
+    "Mnemonic": "vdpps",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3A44",
+    "Reg": null,
+    "Mnemonic": "vpclmulqdq",
+    "Operands": [
+      "Vx",
+      "Hx",
+      "Wx",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "0F3ACC",
+    "Reg": null,
+    "Mnemonic": "sha1rnds4",
+    "Operands": [
+      "Vdq",
+      "Wdq",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3ACE",
+    "Reg": null,
+    "Mnemonic": "vgf2p8affineqb",
+    "Operands": [
+      "Vx",
+      "Wx",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "66:0F3ACF",
+    "Reg": null,
+    "Mnemonic": "vgf2p8affineinvqb",
+    "Operands": [
+      "Vx",
+      "Wx",
+      "Ib"
+    ],
+    "ModRM": true,
+    "IsPrefix": false
+  },
+  {
+    "Opcode": "F3:0F3AF0",
+    "Reg": null,
+    "Mnemonic": "HRESET",
+    "Operands": [
+      "Gv",
+      "Ib"
+    ],
+    "ModRM": true,
     "IsPrefix": false
   }
 ]

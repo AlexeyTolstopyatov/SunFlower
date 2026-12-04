@@ -7,7 +7,7 @@
 
 using System.Collections.Generic;
 
-namespace SunFlower.Client.Model;
+namespace Sunflower.Client.Model;
 
 public sealed class StringsSummary
 {

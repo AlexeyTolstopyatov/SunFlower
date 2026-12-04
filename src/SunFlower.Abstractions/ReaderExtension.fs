@@ -6,7 +6,7 @@ namespace SunFlower.Abstractions
 open System.IO
 open System.Runtime.InteropServices
 
-type BinaryReaderExtension = 
+type BinaryReaderExtension() = 
     /// <summary>
     /// Reads custom "by-value" type using ready binary reader instance.
     /// Same with all <c>BinaryReader::Read...()</c> methods, moves reader and stream position 

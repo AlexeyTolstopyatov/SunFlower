@@ -8,10 +8,10 @@
 
 using System;
 using Avalonia.Styling;
-using SunFlower.Client.Model;
+using Sunflower.Client.Model;
 using TextMateSharp.Grammars;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class ThemeService
 {

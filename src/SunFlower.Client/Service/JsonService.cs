@@ -13,7 +13,7 @@ using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class JsonService<T>
 {

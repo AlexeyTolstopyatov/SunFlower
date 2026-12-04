@@ -1,14 +1,14 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:dock="clr-namespace:SunFlower.Client.ViewModel.Dock"
-             xmlns:vm="clr-namespace:SunFlower.Client.ViewModel"
+             xmlns:dock="clr-namespace:Sunflower.Client.ViewModel.Dock"
+             xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
              d:DesignHeight="500"
              d:DesignWidth="200"
              x:Name="Root" 
-             x:Class="SunFlower.Client.View.Dock.ExplorerDocumentView"
+             x:Class="Sunflower.Client.View.Dock.ExplorerDocumentView"
              x:DataType="dock:ExplorerDocumentViewModel">
     <Border
         BorderBrush="{DynamicResource DockTabHoverBrush}"

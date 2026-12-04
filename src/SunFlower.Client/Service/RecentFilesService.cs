@@ -10,7 +10,7 @@ using System.IO;
 using System.Threading.Tasks;
 using SunFlower.Kernel.Readers;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class RecentFilesService
 {

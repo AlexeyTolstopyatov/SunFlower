@@ -8,9 +8,9 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using SunFlower.Client.ViewModel;
+using Sunflower.Client.ViewModel;
 
-namespace SunFlower.Client.View;
+namespace Sunflower.Client.View;
 
 public partial class ExecuteDialogView : UserControl
 {

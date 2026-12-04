@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SunFlower.Client.ViewModel.Dock;
+using Sunflower.Client.ViewModel.Dock;
 
-namespace SunFlower.Client.View.Dock;
+namespace Sunflower.Client.View.Dock;
 
 public partial class HexDocumentView : UserControl
 {

@@ -7,7 +7,7 @@ using Avalonia.Interactivity;
 using AvaloniaEdit.TextMate;
 using TextMateSharp.Grammars;
 
-namespace SunFlower.Client.View.Dock;
+namespace Sunflower.Client.View.Dock;
 
 public partial class TextDocumentView : UserControl
 {

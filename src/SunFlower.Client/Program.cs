@@ -1,7 +1,7 @@
 ﻿using System;
 using Avalonia;
 
-namespace SunFlower.Client;
+namespace Sunflower.Client;
 
 internal class Program
 {

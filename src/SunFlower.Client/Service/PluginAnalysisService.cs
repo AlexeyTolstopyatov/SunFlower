@@ -10,24 +10,16 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using SunFlower.Abstractions;
 using SunFlower.Kernel.Services;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class PluginContentView
 {
-    public string Name { get; set; } = string.Empty;
-    public string FileName { get; set; } = string.Empty;
     public string FilePath { get; set; } = string.Empty;
-    public string Kind { get; set; } = "Data";
-    public object? RawContent { get; set; }
     public bool HasError { get; set; }
     public string? ErrorMessage { get; set; }
-    public string ContentType { get; set; } = "Text";
-    public bool IsBinary { get; set; }
-    public bool IsMarkdown { get; set; }
-    public bool IsAssembly { get; set; }
-    public long FileSize { get; set; }
 }
 
 public class PluginAnalysisService(WorkspaceService workspaceService)
@@ -53,25 +45,55 @@ public class PluginAnalysisService(WorkspaceService workspaceService)
 
         var workingDir = project.WorkingDirectory;
         var pluginName = flowerData.Instance.Name;
-        var kind = $"{flowerData.Kind}";
+        
         var ext = string.IsNullOrEmpty(flowerData.Extension)
-            ? ".md"
+            ? ".bin"
             : $".{flowerData.Extension.TrimStart('.')}";
 
         var appliedPath = targetPath ?? project.OriginalBinaryPath ?? workspaceService.CurrentFilePath;
         if (string.IsNullOrEmpty(appliedPath))
             throw new InvalidOperationException("No target file is available to analyze.");
-
-        Exception? error = null;
+        
+        Exception? exc = null;
         try
         {
             await flowerData.Instance.CreateAsync(appliedPath);
         }
         catch (Exception e)
         {
-            error = e;
+            exc = e;
         }
 
+        if (flowerData.Kind == FlowerTarget.Graph)
+        {
+            // TODO: Graph render must handles in the render method 
+            // Move into kernel!Services::FlowerData::render()
+            byte[]? bytes = null;
+            try
+            {
+                // give an original binary for what the graph binary is expected
+                bytes = flowerData.RenderBinary(appliedPath);
+                
+                var targetName = Path.GetFileNameWithoutExtension(appliedPath);
+                var safeName = $"{EraseInvalidCharacters(targetName)}_{EraseInvalidCharacters(pluginName)}{ext}";
+                var emitPath = Path.Combine(workingDir, safeName);
+                
+                await File.WriteAllBytesAsync(emitPath, bytes);
+                project.IsDirty = true;
+
+                return new PluginContentView
+                {
+                    FilePath = emitPath,
+                    HasError = exc is not null,
+                    ErrorMessage = exc?.Message
+                };
+            }
+            catch
+            {
+                Console.WriteLine($"[{nameof(AnalyzeAndSaveAsync)}]: Transitioning to the next handler...");
+            }
+        }
+        // If graph isn't handled correct, the next chain handle it safe
         string renderResult;
         try
         {
@@ -82,8 +104,8 @@ public class PluginAnalysisService(WorkspaceService workspaceService)
             renderResult = $"# {pluginName}\n\n**Render Error:** {renderEx.Message}\n\n```\n{renderEx}\n```";
         }
 
-        var content = error is not null
-            ? $"# {pluginName}\n\n**Error:** {error.Message}\n\n```\n{error}\n```"
+        var content = exc is not null
+            ? $"# {pluginName}\n\n**Error:** {exc.Message}\n\n```\n{exc}\n```"
             : renderResult;
 
         // Write content to a file named after the analyzed target,
@@ -97,61 +119,9 @@ public class PluginAnalysisService(WorkspaceService workspaceService)
 
         return new PluginContentView
         {
-            Name = $"{targetBaseName}_{pluginName}",
-            FileName = safeFileName,
             FilePath = filePath,
-            ContentType = kind == "Text" ? "Text" : "Markdown",
-            Kind = kind,
-            RawContent = content,
-            HasError = error is not null,
-            ErrorMessage = error?.Message, // null reference?
-            IsBinary = false,
-            IsAssembly = kind == "Text",
-            IsMarkdown = kind != "Text",
-            FileSize = content.Length
-        };
-    }
-
-    public static async Task<PluginContentView?> LoadFromFileAsync(string filePath)
-    {
-        if (!File.Exists(filePath))
-            return null;
-
-        var fileName = Path.GetFileName(filePath);
-        var name = Path.GetFileNameWithoutExtension(fileName);
-
-        var detection = ContentTypeDetector.Detect(filePath);
-
-        if (detection.IsBinary)
-        {
-            var fileInfo = new FileInfo(filePath);
-            return new PluginContentView
-            {
-                Name = name,
-                FileName = fileName,
-                FilePath = filePath,
-                ContentType = detection.Description,
-                Kind = "Binary",
-                IsBinary = true,
-                IsAssembly = false,
-                IsMarkdown = false,
-                FileSize = fileInfo.Length
-            };
-        }
-
-        var content = await File.ReadAllTextAsync(filePath);
-        return new PluginContentView
-        {
-            Name = name,
-            FileName = fileName,
-            FilePath = filePath,
-            ContentType = detection.Description,
-            Kind = detection.SubType == ContentSubType.Text ? "Text" : "Data",
-            RawContent = content,
-            IsBinary = false,
-            IsAssembly = detection.SubType == ContentSubType.Text,
-            IsMarkdown = detection.SubType == ContentSubType.Markdown,
-            FileSize = content.Length
+            HasError = exc is not null,
+            ErrorMessage = exc?.Message, // null reference?
         };
     }
 

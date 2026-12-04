@@ -6,7 +6,6 @@
 // @creator: atolstopyatov2017@vk.com
 
 
-using SunFlower.Client.Model;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -18,9 +17,10 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Sunflower.Client.Model;
 using SunFlower.Kernel.Readers;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class FileInformationLayoutDialogViewModel(string path) : DialogViewModel
 {

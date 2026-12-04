@@ -9,7 +9,7 @@ using System;
 using System.Threading.Tasks;
 using SunFlower.Kernel.Services;
 
-namespace SunFlower.Client.Model;
+namespace Sunflower.Client.Model;
 
 public interface IWorkspaceHost
 {
@@ -27,4 +27,6 @@ public interface IWorkspaceHost
 
     /// <summary> that working set is changed </summary>
     event EventHandler? OpenedDocumentsChanged;
+
+    Task JumpToOffsetAsync(ulong offset);
 }

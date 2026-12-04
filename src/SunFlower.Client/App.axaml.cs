@@ -4,11 +4,12 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using SunFlower.Client.Service;
-using SunFlower.Client.View;
-using SunFlower.Client.ViewModel;
+using Sunflower.Abstractions;
+using Sunflower.Client.Service;
+using Sunflower.Client.View;
+using Sunflower.Client.ViewModel;
 
-namespace SunFlower.Client;
+namespace Sunflower.Client;
 
 public class App : Application
 {
@@ -76,6 +77,8 @@ public class App : Application
         try
         {
             await mainViewModel.InitializeAsync();
+            
+             
         }
         catch (Exception ex)
         {
@@ -85,7 +88,7 @@ public class App : Application
 
     /// <summary>
     ///     Necessary files which stores in the root already is recent files collection
-    ///     This is a little but important file
+    ///     This is a little but important file 
     /// </summary>
     /// <returns></returns>
     private static bool IsFileSystemSecured(out string reason)

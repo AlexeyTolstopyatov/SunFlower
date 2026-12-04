@@ -13,7 +13,7 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using SunFlower.Kernel.Services;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class PluginService
 {

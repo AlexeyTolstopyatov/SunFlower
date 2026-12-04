@@ -9,10 +9,10 @@
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
-using SunFlower.Client.View;
-using SunFlower.Client.ViewModel;
+using Sunflower.Client.View;
+using Sunflower.Client.ViewModel;
 
-namespace SunFlower.Client.Service;
+namespace Sunflower.Client.Service;
 
 public class DialogService(Window mainWindow)
 {

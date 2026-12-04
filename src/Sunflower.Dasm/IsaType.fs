@@ -1,9 +1,9 @@
 ﻿namespace Sunflower.Dasm
 
-/// 
+///
 /// Possible Decoder API which Sunflower.Dasm assembly presents
-/// 
-type CpuModeType =
+///
+type IsaType =
     | I186 = 0
     | I286 = 2
     | I286Protected = 3

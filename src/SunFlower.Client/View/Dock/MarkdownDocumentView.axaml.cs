@@ -9,7 +9,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 
-namespace SunFlower.Client.View.Dock;
+namespace Sunflower.Client.View.Dock;
 
 public partial class MarkdownDocumentView : UserControl
 {

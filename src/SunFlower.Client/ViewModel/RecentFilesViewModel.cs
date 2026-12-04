@@ -8,10 +8,10 @@ using System.Collections.ObjectModel;
 using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SunFlower.Client.Service;
+using Sunflower.Client.Service;
 using SunFlower.Kernel.Readers;
 
-namespace SunFlower.Client.ViewModel;
+namespace Sunflower.Client.ViewModel;
 
 public partial class RecentFilesViewModel : ObservableObject
 {

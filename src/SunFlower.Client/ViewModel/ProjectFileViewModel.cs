@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The ProjectFileViewModel.cs represents <what?>
 // 
@@ -11,6 +11,6 @@ namespace Sunflower.Client.ViewModel;
 
 public partial class ProjectFileViewModel : ObservableObject
 {
-    [ObservableProperty] private string _fileName;
-    [ObservableProperty] private string _fullPath;
+    [ObservableProperty] private string _fileName = string.Empty;
+    [ObservableProperty] private string _fullPath = string.Empty;
 }

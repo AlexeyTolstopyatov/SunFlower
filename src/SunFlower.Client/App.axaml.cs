@@ -15,8 +15,6 @@ public class App : Application
 {
     public static PluginService PluginService { get; } = new();
     private static RecentFilesService RecentFilesService { get; } = new();
-    private static ProjectService ProjectService { get; } = new();
-    private static WorkspaceService WorkspaceService { get; } = new(PluginService, ProjectService);
     private static SettingsService SettingsService { get; } = new();
     private static WindowService WindowService { get; } = new(SettingsService);
     public static ThemeService ThemeService { get; private set; } = new();
@@ -43,8 +41,6 @@ public class App : Application
         var mainViewModel = new MainWindowViewModel(
             PluginService,
             RecentFilesService,
-            WorkspaceService,
-            ProjectService,
             WindowService,
             SettingsService,
             ThemeService

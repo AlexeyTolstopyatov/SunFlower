@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The FlowerExecutable.cs represents extension of workspace host
 // 
@@ -13,8 +13,8 @@ namespace Sunflower.Client.Model;
 
 public sealed class FlowerExecutable(PluginAnalysisService analysis) : IFlowerExecutable
 {
-    public Task<PluginContentView> ExecuteFlowerAsync(FlowerData flower, string filePath)
+    public Task<PluginContentView> ExecuteFlowerAsync(FlowerData flower, string filePath, object[]? values = null)
     {
-        return analysis.AnalyzeAndSaveAsync(flower, filePath);
+        return analysis.AnalyzeAndSaveAsync(flower, filePath, values);
     }
 }

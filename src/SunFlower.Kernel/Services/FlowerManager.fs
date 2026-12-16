@@ -1,4 +1,4 @@
-﻿namespace SunFlower.Kernel.Services
+namespace SunFlower.Kernel.Services
 
 open System
 open System.Collections.Concurrent
@@ -21,18 +21,202 @@ open Sunflower.Abstractions
 // This code licensed under MIT. Please see GitHub repo documentation.
 // @creator: atolstopyatov2017@vk.com
 //
+//   *** coffeelake last words *** 
+// I know and I regret about that nobody can use plugins based on just string input parameter.
+// This is a worst decision which I need to fix. Now testable decision is a Sunflower Executable service
+// which accepts [anytype] argument slice and provides metadata for each entry point parameter.
+//
+// The previous template entry point
+//          CreateAsync(string path) => Task.CompletedTask;
+//
+// Transforms into something like this:
+//          CreateAsync([Hint("Program Image Bytes")] byte[] imageBytes, [Hint("Extern Debug Source")] byte[]? debugBytes)
+//              => Task.CompletedTask;
+//
+// Where parameter count value is variable. One strict limit what I have - upcast bounds.
+// Sunflower Executive service looks into FlowerData struct, extracts FlowerData.meta field
+// and builds table about selected flower extension:
+// Example what I have:
+//
+//          PEDumpFlower -> | "Program Image Bytes" | System.Byte[] |           |
+//                          | "Extern Debug Source" | System.Byte[] | Optional  |
+//                                  |
+//                                  +-----------------> [ D:\WindowsSDK\kernelbase.pdb ][Browse]
+//
+// User has a dialog which contains PEDumpFlower table and textboxes "[ ............. ][Browse]" 
+// where it can put anytype (object) which translates into current parameter type. Very fragile...
+// Then after user decision kernel async calls IFlower instance entry point with given activated params.
+//
+//
+// Next kernel process described in repository docs and never mutated.
+/// <summary>
+/// Immutable description of one entry-point parameter, computed once at activation.
+/// The runtime value is resolved per-run against a FlowerContext.
+/// </summary>
+type public FlowerParameter =
+    { name: string
+      description: string
+      valueType: Type
+      sourceKey: string option
+      isOptional: bool }
+
+    member public me.Name = me.name
+    member public me.Description = me.description
+    member public me.ValueType = me.valueType
+    member public me.SourceKey = me.sourceKey
+    member public me.IsOptional = me.isOptional
+
+/// <summary>
+/// Internal reflection helpers: entry-point discovery and context-based argument binding.
+/// </summary>
+module internal FlowerBinding =
+    /// <summary>
+    /// Finds the flower entry point: the public instance method named "CreateAsync".
+    /// Prefers the overload with the most parameters (the declarative, multi-input form)
+    /// and falls back to the single string overload used by older single-path plugins.
+    /// </summary>
+    let getEntryMethodInfo (t: Type) : MethodInfo =
+        t.GetMethods(BindingFlags.Public ||| BindingFlags.Instance)
+        |> Array.filter (fun m -> m.Name = "CreateAsync" && not m.IsSpecialName)
+        |> Array.sortByDescending (fun m -> m.GetParameters().Length)
+        |> Array.tryHead
+        |> Option.defaultWith (fun () -> invalidOp $"No 'CreateAsync' entry point on type {t.FullName}")
+
+    /// <summary>
+    /// True when a C# NullableAttribute marks a reference as nullable (byte value 2).
+    /// NullableAttribute has two ctors: NullableAttribute(byte) for a flat reference,
+    /// and NullableAttribute(byte[]) for nested/element annotations.
+    /// </summary>
+    let private nullableAttrHasNullable (a: CustomAttributeData) : bool =
+        a.ConstructorArguments
+        |> Seq.tryHead
+        |> Option.map (fun arg ->
+            match arg.Value with
+            | :? byte as b -> b = 2uy
+            | :? System.Collections.ObjectModel.ReadOnlyCollection<CustomAttributeTypedArgument> as items ->
+                items |> Seq.exists (fun x -> match x.Value with :? byte as b -> b = 2uy | _ -> false)
+            | _ -> false)
+        |> Option.defaultValue false
+
+    /// <summary>
+    /// True when the parameter is nullable: a Nullable value type (int?, bool?) or a
+    /// reference type annotated nullable via C# 8+ (byte[]?, string?). Reference
+    /// nullability is carried by the compiler-generated NullableAttribute, not the type.
+    /// </summary>
+    let private isNullableParameter (p: ParameterInfo) : bool =
+        Nullable.GetUnderlyingType(p.ParameterType) <> null
+        || p.GetCustomAttributesData()
+           |> Seq.exists (fun a ->
+               a.AttributeType.FullName = "System.Runtime.CompilerServices.NullableAttribute"
+               && nullableAttrHasNullable a)
+
+    /// <summary>
+    /// Builds the immutable parameter descriptors from the discovered entry method.
+    /// </summary>
+    let buildParameters (method: MethodInfo) : FlowerParameter[] =
+        method.GetParameters()
+        |> Array.map (fun p ->
+            let input = p.GetCustomAttribute<FlowerInputAttribute>()
+            let hint = p.GetCustomAttribute<HintAttribute>()
+            let sourceKey =
+                if isNull input || String.IsNullOrWhiteSpace input.Source then None
+                else Some input.Source
+
+            // Optional = nullable (int?/byte[]?/string?) or an explicit default or [FlowerInput(optional: true)].
+            let isOptional =
+                p.IsOptional
+                || p.HasDefaultValue
+                || isNullableParameter p
+                || (not (isNull input) && input.Optional)
+
+            let description =
+                if not (isNull hint) then hint.Description
+                elif not (isNull input) && not (isNull input.Description) then input.Description
+                else String.Empty
+
+            { name = p.Name
+              description = description
+              valueType = p.ParameterType
+              sourceKey = sourceKey
+              isOptional = isOptional })
+
+    /// <summary>
+    /// Adapts a bound source value to the parameter type. Currently supports the
+    /// file-path to bytes coercion; every other mismatch is an explicit error.
+    /// </summary>
+    let private adapt (p: FlowerParameter) (src: FlowerSource) : obj =
+        if p.valueType.IsInstanceOfType src.Value then src.Value
+        elif p.valueType = typeof<byte[]> && src.Kind = FlowerSourceKind.File then
+            File.ReadAllBytes(src.Value :?> string) :> obj
+        else
+            invalidOp $"Cannot bind source '{src.Key}' ({src.Kind}) to parameter '{p.name}' of type {p.valueType.FullName}"
+
+    /// <summary>
+    /// Tries to bind one parameter to a value. Returns None when no source matches
+    /// and the parameter is not optional. Priority: explicit override,
+    /// then [FlowerInput(source=...)] slot, then active source, then a unique
+    /// type match, then the optional default.
+    /// </summary>
+    let tryResolve (ctx: FlowerContext) (overrides: Map<string, obj>) (p: FlowerParameter) : obj option =
+        match overrides.TryFind p.name with
+        | Some v -> Some v
+        | None ->
+            let preferred =
+                match p.sourceKey with
+                | Some key -> ctx.Sources.TryFind key
+                | None ->
+                    match ctx.ActiveSource with
+                    | Some key -> ctx.Sources.TryFind key
+                    | None -> None
+
+            match preferred with
+            | Some src -> Some(adapt p src)
+            | None ->
+                let byType =
+                    ctx.Sources
+                    |> Map.toSeq
+                    |> Seq.map snd
+                    |> Seq.filter (fun s -> p.valueType.IsAssignableFrom s.ValueType)
+                    |> Seq.toList
+
+                match byType with
+                | [ s ] -> Some s.Value
+                | [] when p.isOptional -> Some null
+                | _ -> None
+
+    /// <summary>
+    /// Resolves a parameter or throws with a descriptive message. Used at invoke time.
+    /// </summary>
+    let resolve (ctx: FlowerContext) (overrides: Map<string, obj>) (p: FlowerParameter) : obj =
+        match tryResolve ctx overrides p with
+        | Some v -> v
+        | None -> invalidOp $"No source available for parameter '{p.name}'"
 
 type public FlowerData =
     { instance: IFlower
       kind: FlowerTarget
       version: Version
       extension: string
-      onRenderError: string -> unit }
+      onRenderError: string -> unit
+      parameters: FlowerParameter[] }
 
     member public me.Instance = me.instance
     member public me.Kind = me.kind
     member public me.Version = me.version
     member public me.Extension = me.extension
+    member public me.Parameters = me.parameters
+    /// <summary>
+    /// Returns the parameters that have no concrete value in the given context:
+    /// required ones (must be collected) and optional ones (may be left blank).
+    /// The client uses this to decide whether an input dialog is required.
+    /// </summary>
+    [<CompiledName "GetUnresolvedParameters">]
+    member me.getUnresolvedParameters(ctx: FlowerContext) : FlowerParameter[] =
+        me.parameters
+        |> Array.filter (fun p ->
+            match FlowerBinding.tryResolve ctx Map.empty p with
+            | None -> true            // required, no source
+            | Some v -> isNull v)     // optional, resolved to null
     /// <summary>
     /// Enumerate all properties/fields of [Flower] object which have a [Seed] metadata
     /// If given language entry is a public field or property instance, which has a [Seed]
@@ -66,8 +250,8 @@ type public FlowerData =
     /// Emits a *.fgr (Flower Graph) MessagePack file with graph details
     /// </summary>
     /// <param name="sourcePath"></param>
-    [<CompiledName "RenderBinary">]
-    member me.renderBinary(sourcePath: string) : byte[] =
+    [<CompiledName "RenderFlowerGraphBinary">]
+    member me.renderFlowerGraphBinary(sourcePath: string) : byte[] =
         let buildGraphDocument (sourcePath: string) : FlowerGraphContainer option =
             me.enumerateFlowerSeeds ()
             |> List.tryPick (fun (name, _, instance) ->
@@ -107,7 +291,7 @@ type public FlowerData =
                 match
                     t.GetInterfaces()
                     |> Seq.tryFind (fun i ->
-                        i.IsGenericType && i.GetGenericTypeDefinition() = typedefof<IEnumerable<_>>)
+                        i.IsGenericType && i.GetGenericTypeDefinition() = typedefof<System.Collections.IEnumerable>)
                 with
                 | Some i -> i.GetGenericArguments()[0]
                 | None -> typeof<obj>
@@ -153,9 +337,9 @@ type public FlowerData =
                         |> builder.AppendLine
                         |> ignore 
             with ex ->
-                me.onRenderError $"### Render Error (text)"
+                me.onRenderError "### Render Error (text)"
                 me.onRenderError $"**{ex.GetType().Name}:** {ex.Message}"
-                $"### Render Error (text)"
+                "### Render Error (text)"
                     |> builder.AppendLine
                     |> ignore
                 $"**{ex.GetType().Name}:** {ex.Message}"
@@ -324,12 +508,19 @@ type FlowerManager() =
 
                             let version =
                                 Version(contract.MajorVersion, contract.MinorVersion, contract.BuildVersion)
+                            
+                            let entry =
+                                FlowerBinding.getEntryMethodInfo (instance.GetType())
 
+                            let parameters =
+                                FlowerBinding.buildParameters entry
+                            
                             Some
                                 { instance = instance
                                   kind = kindAttr.Target
                                   version = version
                                   extension = kindAttr.Extension
+                                  parameters = parameters
                                   onRenderError = send }
                         with ex ->
                             send $"Activation Error: {t.Name}: {ex.Message}"
@@ -357,64 +548,78 @@ type FlowerManager() =
         messages.Clear()
 
     /// <summary>
-    /// Updates <see cref="Seeds"/> collection
-    /// by targeting file
+    /// Resolves the entry-point arguments against the context and invokes the
+    /// flower's CreateAsync reflectively. Errors are captured into the kernel
+    /// message log and never crash the whole run.
     /// </summary>
-    /// <param name="filePath">targeting file</param>
-    [<CompiledName "InitializeAllAsync">]
-    member this.initializeAllAsync(filePath: string) =
+    member private this.invokeAsync(fd: FlowerData, ctx: FlowerContext, overrides: Map<string, obj>) =
+        task {
+            try
+                let entry = FlowerBinding.getEntryMethodInfo (fd.instance.GetType())
+                let args = fd.parameters |> Array.map (FlowerBinding.resolve ctx overrides)
+                let result = entry.Invoke(fd.instance, args)
+
+                match result with
+                | :? Task as t -> do! t
+                | _ -> ()
+            with ex ->
+                send $"Flower Error: {fd.instance.Name}: {ex.Message}"
+        }
+
+    /// <summary>
+    /// Runs every loaded flower against an explicit context.
+    /// </summary>
+    [<CompiledName "InitializeAllWithContextAsync">]
+    member this.initializeAllWithContextAsync(ctx: FlowerContext) =
         task {
             let compatible = flowers |> Seq.toList
 
             if compatible.IsEmpty then
                 send "Load Error: No such flowers!"
                 return ()
-            // Future: limit it using Parallel.ForEach
+
             let tasks: Task<unit>[] =
                 compatible
-                |> Seq.map (fun fd ->
-                    task {
-                        try
-                            do! fd.instance.CreateAsync(filePath)
-                        with ex ->
-                            //fd.IsInitialized <- false
-                            //fd.Error <- Some ex.Message
-                            send $"Flower Error: {fd.instance.Name}: {ex.Message}"
-                    })
+                |> Seq.map (fun fd -> this.invokeAsync(fd, ctx, Map.empty))
                 |> Seq.toArray
 
-            let! _ = Task.WhenAll(tasks) // not do! because got [unit] array instead of unit
+            let! _ = Task.WhenAll(tasks)
 
             return ()
         }
 
     /// <summary>
-    /// Recalls plugin by which matches by IFlower.Name property.
-    /// results of it will be rewritten. (= updated).
+    /// Recalls a single plugin by name against an explicit context.
     /// </summary>
-    /// <param name="name"></param>
-    /// <param name="filePath"></param>
-    [<CompiledName "InitializeAsync">]
-    member this.initializeAsync(name: string, filePath: string) =
+    [<CompiledName "CallWithContextAsync">]
+    member this.callWithContextAsync(name: string, ctx: FlowerContext) =
         task {
-            let compatible =
-                flowers
-                    .Where(fun s -> s.instance.Name = name)
-                    .Select(Some)
-                    .FirstOrDefault(None)
-
-            match compatible with
-            | None ->
-                send "Load Error: Name mismatch!"
-                return ()
-            | Some c ->
-                try
-                    do! c.instance.CreateAsync(filePath)
-                with e ->
-                    send $"Flower Error: {e}"
-                    return ()
+            match flowers |> Seq.tryFind (fun s -> s.instance.Name = name) with
+            | None -> send "Load Error: Name mismatch!"
+            | Some c -> do! this.invokeAsync(c, ctx, Map.empty)
         }
 
+    /// <summary>
+    /// Runs a single named flower with explicit positional argument values,
+    /// bound against an explicit context. This is the seam the client input
+    /// dialog will bind to.
+    /// </summary>
+    [<CompiledName "CallWithArgsAsync">]
+    member this.callWithArgsAsync(name: string, ctx: FlowerContext, values: obj[]) =
+        task {
+            match flowers |> Seq.tryFind (fun s -> s.instance.Name = name) with
+            | None -> send "Load Error: Name mismatch!"
+            | Some c ->
+                let overrides =
+                    c.parameters
+                    |> Array.mapi (fun i p ->
+                        let v = if i < values.Length then values[i] else null
+                        p.name, v)
+                    |> Array.filter (fun (_, v) -> not (isNull v))
+                    |> Map.ofArray
+
+                do! this.invokeAsync(c, ctx, overrides)
+        }
     /// <summary>
     /// Makes temporary instance for manager
     /// </summary>

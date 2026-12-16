@@ -18,6 +18,7 @@ using Dock.Model.Core;
 using Dock.Model.Mvvm.Controls;
 using Sunflower.Client.Model;
 using Sunflower.Client.Service;
+using SunFlower.Kernel.Services;
 using Sunflower.Client.ViewModel.Dock;
 
 namespace Sunflower.Client.ViewModel;
@@ -121,6 +122,14 @@ public partial class DockWorkspaceViewModel : ObservableObject
                 Action = PaletteImportFileAsync
             });
 
+            items.Add(new CommandPaletteItem
+            {
+                Parameter = "Project",
+                Name = "Attach Source...",
+                Description = "Attach an external file as a context source (e.g. a debug database)",
+                Action = PaletteAttachSourceAsync
+            });
+
             if (Explorer.SelectedFile is { } selectedFile)
             {
                 items.Add(new CommandPaletteItem
@@ -208,7 +217,7 @@ public partial class DockWorkspaceViewModel : ObservableObject
                     Description = $"Run {f.Instance.Name} on {file.FileName}",
                     Action = async () =>
                     {
-                        await Host.ExecuteFlowerAsync(f, file.FullPath);
+                        await RunFlowerAsync(f, file.FullPath);
                         await Explorer.RefreshAsync();
                     }
                 }));
@@ -221,6 +230,33 @@ public partial class DockWorkspaceViewModel : ObservableObject
         await _dialogService.ShowDialogAsync<ExecuteDialogViewModel, object?>(vm);
     }
     
+    private async Task RunFlowerAsync(FlowerData flower, string path)
+    {
+        var context = _workspaceService.BuildContext(path);
+        var unresolved = flower.GetUnresolvedParameters(context);
+
+        object[]? values = null;
+        
+        if (unresolved.Length > 0)
+        {
+            var vm = new PluginInvokeDialogViewModel(flower, unresolved, ThisWindow);
+            values = await _dialogService.ShowDialogAsync<PluginInvokeDialogViewModel, object[]?>(vm);
+            if (values is null)
+                return; // cancelled
+        }
+
+        IsBusy = true;
+        BusyText = $"Running {flower.Instance.Name}...";
+        try
+        {
+            await Host.ExecuteFlowerAsync(flower, path, values);
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
     private static T? FindDock<T>(IDock? dock, string id) where T : class, IDockable
     {
         if (dock is T match && string.Equals(dock.Id, id, StringComparison.Ordinal))

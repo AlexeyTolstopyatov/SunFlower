@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The WorkspaceHost.cs represents <what?>
 // 
@@ -73,12 +73,12 @@ public sealed class WorkspaceHost : IWorkspaceHost
         };
     }
 
-    public async Task ExecuteFlowerAsync(FlowerData flower, string filePath)
+    public async Task ExecuteFlowerAsync(FlowerData flower, string filePath, object[]? values = null)
     {
         PluginContentView result;
         try
         {
-            result = await _fe.ExecuteFlowerAsync(flower, filePath);
+            result = await _fe.ExecuteFlowerAsync(flower, filePath, values);
         }
         catch (Exception ex)
         {

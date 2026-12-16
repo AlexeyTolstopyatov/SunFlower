@@ -1,4 +1,4 @@
-﻿//
+//
 // CoffeeLake (C) 2026-*
 // 
 // ProjectService manages SunFlower project files.
@@ -20,10 +20,12 @@
 //
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
+using System.Text.Json;
 using System.Threading.Tasks;
 using SunFlower.Kernel.Services;
 
@@ -64,6 +66,12 @@ public class ProjectInfo
     ///     Stored inside .flowerproj to avoid a punch-method discovery.
     /// </summary>
     public string? OriginalFileName { get; set; }
+
+    /// <summary>
+    ///     Attached context sources: role -> file name inside the working directory.
+    ///     E.g. { "debug" -> "__src_debug.pdb" }. Persisted inside the .flowerproj.
+    /// </summary>
+    public Dictionary<string, string> Sources { get; set; } = new();
 }
 
 public class ProjectService
@@ -72,6 +80,8 @@ public class ProjectService
     ///     Matches FlowerObjectHeader layout
     /// </summary>
     private const int HeaderSize = 40;
+
+    private const string SourcesManifestFileName = "__sources.json";
 
     private static readonly byte[] MagicBytes = "FLOWERED"u8.ToArray();
 
@@ -203,6 +213,28 @@ public class ProjectService
         ZipFile.ExtractToDirectory(zipPath, tempDirectory, true);
         File.Delete(zipPath);
 
+        // Restore attached context sources from the manifest, then drop the
+        // transient manifest file so it never shows up in the project explorer.
+        var sources = new Dictionary<string, string>();
+        var manifestPath = Path.Combine(tempDirectory, SourcesManifestFileName);
+        if (File.Exists(manifestPath))
+        {
+            try
+            {
+                var dict = JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(manifestPath));
+                if (dict is not null)
+                    foreach (var kv in dict)
+                        if (File.Exists(Path.Combine(tempDirectory, kv.Value)))
+                            sources[kv.Key] = kv.Value;
+            }
+            catch
+            {
+                // Best-effort: a malformed manifest must not block project open.
+            }
+
+            try { File.Delete(manifestPath); } catch { /* best-effort */ }
+        }
+
         // Locate the original binary by exact file name from header
         string? originalBinary = null;
 
@@ -239,7 +271,8 @@ public class ProjectService
             WorkingDirectory = tempDirectory,
             IsDirty = false,
             OriginalBinaryPath = originalBinary,
-            OriginalFileName = originalFileName ?? Path.GetFileName(originalBinary)
+            OriginalFileName = originalFileName ?? Path.GetFileName(originalBinary),
+            Sources = sources
         };
 
         return CurrentProject;
@@ -296,6 +329,32 @@ public class ProjectService
 
         File.Copy(sourcePath, destPath, false);
         CurrentProject.IsDirty = true;
+    }
+
+    /// <summary>
+    ///     Copies an external file into the project as a named context source.
+    ///     Overwrites any previous source registered under the same role.
+    /// </summary>
+    public string AttachSource(string role, string externalPath)
+    {
+        if (CurrentProject == null)
+            throw new InvalidOperationException("No project is open.");
+
+        if (string.IsNullOrWhiteSpace(role))
+            throw new ArgumentException("Role cannot be empty.", nameof(role));
+
+        if (!File.Exists(externalPath))
+            throw new FileNotFoundException("Source file not found.", externalPath);
+
+        var extension = Path.GetExtension(externalPath);
+        var fileName = $"__src_{role}{extension}";
+        var destPath = Path.Combine(CurrentProject.WorkingDirectory, fileName);
+
+        File.Copy(externalPath, destPath, true); // overwrite a previous source with the same role
+
+        CurrentProject.Sources[role] = fileName;
+        CurrentProject.IsDirty = true;
+        return destPath;
     }
 
     /// <summary>
@@ -430,7 +489,16 @@ public class ProjectService
 
         try
         {
+            // Persist the attached sources manifest inside the ZIP body. It is
+            // written transiently and removed right after zipping so it never
+            // lingers in the live working directory.
+            var manifestPath = Path.Combine(CurrentProject.WorkingDirectory, SourcesManifestFileName);
+            await File.WriteAllTextAsync(manifestPath, JsonSerializer.Serialize(CurrentProject.Sources));
+
             ZipFile.CreateFromDirectory(CurrentProject.WorkingDirectory, zipPath);
+
+            if (File.Exists(manifestPath))
+                File.Delete(manifestPath);
 
             var zipBytes = await File.ReadAllBytesAsync(zipPath);
 
@@ -467,11 +535,22 @@ public class ProjectService
         }
         finally
         {
-            // Always clean up the temporary ZIP file
+            // Always clean up the temporary ZIP file and the transient manifest.
             if (File.Exists(zipPath))
                 try
                 {
                     File.Delete(zipPath);
+                }
+                catch
+                {
+                    // Best-effort cleanup
+                }
+
+            var manifestPath = Path.Combine(CurrentProject.WorkingDirectory, SourcesManifestFileName);
+            if (File.Exists(manifestPath))
+                try
+                {
+                    File.Delete(manifestPath);
                 }
                 catch
                 {

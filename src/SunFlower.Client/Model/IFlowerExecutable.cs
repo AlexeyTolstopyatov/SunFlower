@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The IFlowerExecutable.cs represents possible extension for workspaces
 // 
@@ -13,5 +13,5 @@ namespace Sunflower.Client.Model;
 
 public interface IFlowerExecutable
 {
-    Task<PluginContentView> ExecuteFlowerAsync(FlowerData flower, string filePath);
+    Task<PluginContentView> ExecuteFlowerAsync(FlowerData flower, string filePath, object[]? values = null);
 }

@@ -11,6 +11,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using SunFlower.Abstractions;
 using SunFlower.Kernel.Services;
 
 namespace Sunflower.Client.Service;
@@ -83,9 +84,8 @@ public class PluginService
     }
 
     /// <summary>
-    ///     AnalyzeAsync a file with all loaded plugins. Returns results.
+    ///     Runs all plugins (or a single named one) against a single-file context.
     ///     Does NOT reinitialize plugins — uses cached instances.
-    ///     For unknown flower - recalls all flowers in collection
     /// </summary>
     public async Task AnalyzeAsync(string filePath, [Optional] string? flowerName)
     {
@@ -95,11 +95,44 @@ public class PluginService
         if (!File.Exists(filePath))
             throw new FileNotFoundException("Target file not found.", filePath);
 
-        // await Task.Run(() => _manager.InitializeAllAsync(filePath));
+        var context = BuildSingleFileContext(filePath);
+
         if (flowerName is null)
-            await Task.Run(() => _manager.InitializeAllAsync(filePath));
+            await _manager.InitializeAllWithContextAsync(context);
         else
-            await Task.Run(() => _manager.InitializeAsync(flowerName, filePath));
+            await _manager.CallWithContextAsync(flowerName, context);
+    }
+
+    /// <summary>
+    ///     Runs a single flower against an explicit context. The kernel resolves the
+    ///     flower's declared parameters against the context and invokes its entry point.
+    /// </summary>
+    public async Task RunAsync(FlowerData flower, FlowerContext context)
+    {
+        await _manager.CallWithContextAsync(flower.Instance.Name, context);
+    }
+
+    /// <summary>
+    ///     Runs a single flower with explicit positional argument values against a context.
+    ///     This is the seam the client input dialog binds to.
+    /// </summary>
+    public async Task RunAsync(FlowerData flower, FlowerContext context, object[] values)
+    {
+        await _manager.CallWithArgsAsync(flower.Instance.Name, context, values);
+    }
+
+    /// <summary>
+    ///     Runs every loaded flower against an explicit context.
+    /// </summary>
+    public async Task RunAllAsync(FlowerContext context)
+    {
+        await _manager.InitializeAllWithContextAsync(context);
+    }
+
+    private static FlowerContext BuildSingleFileContext(string path)
+    {
+        var source = new FlowerSource("image", path, FlowerSourceKind.File, path, typeof(string));
+        return FlowerContext.Create(new[] { source }, "image");
     }
 
     /// <summary>

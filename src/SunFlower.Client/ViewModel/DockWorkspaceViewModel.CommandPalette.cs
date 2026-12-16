@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The DockWorkspaceViewModel.CommandPalette.cs represents part for all
 // Palette-prefix named command bindings of docking workspace. 
@@ -95,6 +95,35 @@ public partial class DockWorkspaceViewModel
         catch (Exception ex)
         {
             await Console.Error.WriteLineAsync($"[Palette] Import file failed: {ex}");
+        }
+    }
+
+    private async Task PaletteAttachSourceAsync()
+    {
+        if (_workspaceService.CurrentProject == null || ThisWindow is null) return;
+        var storage = TopLevel.GetTopLevel(ThisWindow)?.StorageProvider;
+        if (storage is null) return;
+
+        try
+        {
+            var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
+            {
+                Title = "Attach source (e.g. debug database)",
+                AllowMultiple = false
+            });
+
+            if (files.Count == 0) return;
+
+            var sourcePath = files[0].TryGetLocalPath();
+            if (string.IsNullOrEmpty(sourcePath)) return;
+
+            _workspaceService.AttachSource("debug", sourcePath);
+
+            await Explorer.RefreshAsync();
+        }
+        catch (Exception ex)
+        {
+            await Console.Error.WriteLineAsync($"[Palette] Attach source failed: {ex}");
         }
     }
 

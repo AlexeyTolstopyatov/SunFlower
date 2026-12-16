@@ -4,67 +4,107 @@
 
 ### Abstract
 
-Since the great Sunflower 5.0 release the plugin model contains breaking changes.
-While the release was being tested and used for various purposes, 
-the concept of a user workspace was rethought and rebuilt entirely from scratch. 
-It is a significant, experiment to position this alongside the workspace paradigms 
-found in such industry titans as IDA Pro or Ghidra.
+Since Sunflower 5.0 the plugin model is **data-oriented**. A plugin ("flower") no
+longer hard-codes a single file path as its input. Instead it **declares** which
+data it needs, and the kernel **resolves** those inputs from the current workspace
+context — falling back to an input dialog only when something is missing.
 
-For now the concept of user workspace mostly focuses on file/process model layout.
+The workspace context is a named, typed set of data sources: the opened image
+(`image`), an attached debug database (`debug`), a hex selection, and so on.
+This replaces the old single-path `CreateAsync(string path)` model.
 
 ## Getting started
 
-Same with all .NET asssemblies and projects, all plugins what connects 
-with SunFlower client are uses basic definitions
-what declared in the `SunFlower.Abstractions` namespace.
+1. Create a class library project and reference `SunFlower.Abstractions.dll`.
+2. Enable nullable reference types so `byte[]?`/`string?` parameters are
+   recognised as optional:
 
-I'm counting that you've made a project ("Class Library" solution) already and added 
-reference to `SunFlower.Abstractions.dll`.
+   ```xml
+   <PropertyGroup>
+     <Nullable>enable</Nullable>
+   </PropertyGroup>
+   ```
 
-1. Create a class called with a "Flower" postfix and implement an `IFlower` plugin interface 
-2. Define a calling convention (set `[FlowerContract]` version attribute with 5 major version)
+3. Create a class, implement `IFlower` (only `Name` is required), and mark it
+   with `[Flower]` and `[FlowerVersionContract(5, 0, 0)]`.
+4. Declare a `public Task CreateAsync(...)` entry point whose parameters are the
+   declared inputs, annotated with `[FlowerInput]`.
+5. Mark the result fields/properties with `[Seed]`.
 
-### Client Presentation Modes
+## Plugin contract
 
-Depending on what you want to show, the sunflower client will generate markdown book
-or just makes a single file with raw output, e.g. assembler pseudo code output
-The breaking concept of sunflower was a present a formatted report or a little book
-about researching program, not only a program text.
-
-That's why the `[Flower]` attribute tells which mode will used after 
-main plugin function was executed.
-
-### New plugin code listing
-
-Now here it is a simple code listing 
+A flower is:
 
 ```csharp
-using SunFlower.Abstractions;
 using System.Threading.Tasks;
+using SunFlower.Abstractions;
 
-[Flower(ResultType.Data)]
-[FlowerContract(5, 0, 0)]
-public class MyFirstGrownFlower : IFlower {
-    
-    [Seed(
-        name: "File size",
-        description: "..."
-    )]
-    public string InitialMessage { get; }
+[Flower(FlowerTarget.Data)]
+[FlowerVersionContract(5, 0, 0)]
+public class PeWithDebugFlower : IFlower
+{
+    [Seed(name: "Sections", description: "PE sections")]
+    public ImageSectionHeader[] Sections { get; private set; } = [];
 
-    // IFlower members implementation starts 
-    public Task Main(string path) => Task.Run(() => {
-        InitialMessage = $"{new FileInfo(path).Length / 0x400}KiB";
+    [Seed(name: "Debug entries", description: "From the attached debug database")]
+    public DebugEntry[] DebugEntries { get; private set; } = [];
+
+    public Task CreateAsync(
+        [FlowerInput(source: "image")] byte[] image,
+        [FlowerInput(source: "debug")] byte[]? debug) => Task.Run(() =>
+    {
+        // image — bytes of the opened image.
+        // debug — bytes of the attached debug database, or null if none.
     });
-    public string Name => "It shows in command palette/menu";
-    // IFlower members implementation ends
-} 
+
+    public string Name => "PE + Debug";
+}
 ```
 
-This should be fairly straightforward to understand. 
-All fields and properties marked with `[Seed]` will be captured and processed by the loader.
+- **`IFlower` is a marker** — it only requires `Name`. The entry point is
+  discovered by reflection as any public instance method named `CreateAsync` that
+  returns a `Task`; its signature is free-form (no stub methods).
+- **`[Flower(FlowerTarget.X)]`** — presentation mode (`Data`, `Code`, `Graph`) and
+  optionally the result file extension, e.g. `[Flower(FlowerTarget.Data, "md")]`.
+- **`[FlowerVersionContract(5, 0, 0)]`** — must match the kernel major version.
+- **`[Seed(name, description)]`** — marks an output property/field.
+- **`[FlowerInput(source, optional, description)]`** — declares an input binding.
 
-## Results Decorators | `FlowerReport` and `FlowerReflection`
+## Entry-point parameters
+
+Each parameter is resolved against the workspace context, in this order:
+
+1. an explicit value from the input dialog;
+2. the context slot named by `[FlowerInput(source: "...")]`;
+3. the active source (`image`);
+4. a unique source whose type matches the parameter type;
+5. `null` when the parameter is optional.
+
+### Supported parameter types
+
+| .NET type | Dialog input |
+|-----------|--------------|
+| `string`  | text / file path |
+| `byte[]`  | file picker ("Browse") |
+| `bool`    | `true` / `false` |
+| `byte`, `sbyte`, `short`, `ushort`, `int`, `uint`, `long`, `ulong` | integer, decimal or `0x`-hex |
+| `float`, `double`, `decimal` | number |
+
+### Optional parameters
+
+A parameter is optional when it is **nullable**:
+
+- `int?`, `bool?` — nullable value types (always detected);
+- `byte[]?`, `string?` — nullable reference types (requires `<Nullable>enable</Nullable>`).
+
+Optional parameters that cannot be resolved become `null` — **no exception is thrown**.
+They are still offered in the input dialog so the user can fill them in; leaving
+them blank means `null`.
+
+A **required** parameter (no `?`) that cannot be resolved opens the input dialog and
+must be filled before the plugin runs.
+
+## Results decorators | `FlowerReport` and `FlowerReflection`
 
 For better view of given result, you can use `FlowerReport` module.
  - `FlowerReport.SafeString(string)` - Shield .NET string
@@ -74,7 +114,6 @@ For better view of given result, you can use `FlowerReport` module.
  - `FlowerReport.FarHexString(byte, byte, bool)` - Traditional view of FAR pointer
  - `FlowerReport.Far32HexString(byte, uint16, bool)` - Traditional view of FAR32 pointer
 
-If you want to represent array or list of something, `FlowerReflection`
-module helps with the same taska  
+If you want to represent array or list of something, `FlowerReflection` module helps:
  - `FlowerReflection.GetNameValueTable<T>(T)` - `struct/class` into DataTable instance
  - `FlowerReflection.ListToDataTable<T>(IEnumerable<T>)` - List of one typed instances into DataTable

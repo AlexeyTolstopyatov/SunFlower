@@ -1,16 +1,12 @@
-﻿namespace SunFlower.Abstractions
+namespace SunFlower.Abstractions
 
-open System
-open System.Threading.Tasks
-
+/// <summary>
+/// Marker interface for a Sunflower plugin ("flower").
+///
+/// A flower must expose a <c>Name</c> and a public instance method named
+/// <c>CreateAsync</c> returning a <c>Task</c>. The <c>CreateAsync</c> parameters
+/// are the flower's declared inputs (annotated with [FlowerInput]); the kernel
+/// discovers the entry point by reflection, so the signature is free-form.
+/// </summary>
 type IFlower =
-    interface
-        /// <summary>
-        /// Say my name
-        /// </summary>
-        abstract member Name : string
-        /// <summary>
-        /// Starts constructor method asynchronously
-        /// </summary>
-        abstract member CreateAsync : filePath:string -> Task
-    end
+    abstract member Name : string

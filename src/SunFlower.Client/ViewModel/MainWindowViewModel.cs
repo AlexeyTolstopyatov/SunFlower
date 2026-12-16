@@ -7,6 +7,7 @@
 //
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -35,16 +36,12 @@ public partial class MainWindowViewModel : ObservableObject
 
     public MainWindowViewModel(PluginService pluginService,
         RecentFilesService recentFilesService,
-        WorkspaceService workspaceService,
-        ProjectService projectService,
         WindowService windowService,
         SettingsService settingsService,
         ThemeService themeService)
     {
         PluginService = pluginService;
         RecentFilesService = recentFilesService;
-        WorkspaceService = workspaceService;
-        ProjectService = projectService;
         WindowService = windowService;
         SettingsService = settingsService;
         ThemeService = themeService;
@@ -57,12 +54,21 @@ public partial class MainWindowViewModel : ObservableObject
 
     public PluginService PluginService { get; }
     private RecentFilesService RecentFilesService { get; }
-    private WorkspaceService WorkspaceService { get; }
-    private ProjectService ProjectService { get; }
     private WindowService WindowService { get; }
     public Version Version { get; init; }
     public SettingsService SettingsService { get; init; }
     public ThemeService ThemeService { get; init; }
+
+    private readonly List<WorkspaceSession> _sessions = [];
+    private WorkspaceSession? _activeSession;
+
+    private WorkspaceSession CreateSession()
+    {
+        var session = new WorkspaceSession(PluginService);
+        _sessions.Add(session);
+        _activeSession = session;
+        return session;
+    }
 
     /// <summary>
     ///     Reference to the main window for dialogs. Set by View.
@@ -115,10 +121,11 @@ public partial class MainWindowViewModel : ObservableObject
     [RelayCommand]
     private void NavigateDockingWorkspace()
     {
+        var session = CreateSession();
         CurrentPage = new DockWorkspaceViewModel(
-            WorkspaceService,
+            session.WorkspaceService,
             PluginService,
-            new PluginAnalysisService(WorkspaceService),
+            session.Analysis,
             SettingsService);
     }
 
@@ -212,11 +219,12 @@ public partial class MainWindowViewModel : ObservableObject
     [RelayCommand]
     private async Task SaveProjectAsync()
     {
-        if (WorkspaceService.CurrentProject == null)
+        var ws = _activeSession?.WorkspaceService;
+        if (ws?.CurrentProject == null)
             return;
 
-        if (WorkspaceService.IsProject)
-            await WorkspaceService.SaveProjectAsync();
+        if (ws.IsProject)
+            await ws.SaveProjectAsync();
         else
             await SaveProjectAsAsync();
     }
@@ -224,7 +232,8 @@ public partial class MainWindowViewModel : ObservableObject
     [RelayCommand]
     private async Task SaveProjectAsAsync()
     {
-        if (MainWindow is null || WorkspaceService.CurrentProject is null)
+        var ws = _activeSession?.WorkspaceService;
+        if (MainWindow is null || ws?.CurrentProject is null)
             return;
 
         var storage = TopLevel.GetTopLevel(MainWindow)?.StorageProvider;
@@ -248,7 +257,7 @@ public partial class MainWindowViewModel : ObservableObject
             return;
 
         var path = file.TryGetLocalPath();
-        if (!string.IsNullOrEmpty(path)) await WorkspaceService.SaveProjectAsync(path);
+        if (!string.IsNullOrEmpty(path)) await ws.SaveProjectAsync(path);
     }
 
     [RelayCommand]
@@ -271,15 +280,16 @@ public partial class MainWindowViewModel : ObservableObject
             // Clear kernel messages from previous project/file session
             PluginService.ClearKernelMessages();
 
-            await WorkspaceService.OpenFile(path);
-            var fileInfo = WorkspaceService.CurrentFileInfo;
+            var session = CreateSession();
+            await session.WorkspaceService.OpenFile(path);
+
+            var fileInfo = session.WorkspaceService.CurrentFileInfo;
             if (fileInfo != null) await RecentFilesService.AddAsync(fileInfo);
 
-            var analysisService = new PluginAnalysisService(WorkspaceService);
             App.ThemeService.SetEditor((ThemeName)SettingsService.Current.TextControlTheme);
 
             var workspaceVm = new DockWorkspaceViewModel(
-                WorkspaceService, PluginService, analysisService, SettingsService);
+                session.WorkspaceService, PluginService, session.Analysis, SettingsService);
 
             WindowService.OpenWorkspaceWindow(workspaceVm);
         }
@@ -303,16 +313,21 @@ public partial class MainWindowViewModel : ObservableObject
 
     public async Task OnApplicationExitAsync()
     {
-        if (ProjectService.CurrentProject?.IsDirty == true)
-            try
-            {
-                await SaveProjectAsync();
-            }
-            catch
-            {
-                // Ignore send errors on exit
-            }
+        foreach (var session in _sessions)
+        {
+            // Auto-save already-saved projects on exit; raw temp projects are discarded.
+            if (session.WorkspaceService.IsProject
+                && session.ProjectService.CurrentProject?.IsDirty == true)
+                try
+                {
+                    await session.WorkspaceService.SaveProjectAsync();
+                }
+                catch
+                {
+                    // Ignore save errors on exit
+                }
 
-        ProjectService.Dispose();
+            session.Dispose();
+        }
     }
 }

@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -120,26 +120,26 @@ public class NodeViewModel : ObservableObject
 
 public class InstructionBlockNodeViewModel : NodeViewModel
 {
-    public NodeKind Kind => NodeKind.InstructionBlock;
+    public new NodeKind Kind => NodeKind.InstructionBlock;
     public IReadOnlyList<NodeRow> Lines { get; init; } = [];
     
 }
 
 public class MemoryLayoutNodeViewModel : NodeViewModel
 {
-    public NodeKind Kind => NodeKind.MemoryLayout;
-    public string? Header { get; init; }
-    public IReadOnlyList<NodeRow> Rows { get; init; } = [];
+    public new NodeKind Kind => NodeKind.MemoryLayout;
+    public new string? Header { get; init; }
+    public new IReadOnlyList<NodeRow> Rows { get; init; } = [];
 }
 
 public class StackFrameNodeViewModel : NodeViewModel
 {
-    public NodeKind Kind => NodeKind.StackFrame;
+    public new NodeKind Kind => NodeKind.StackFrame;
     public IReadOnlyList<NodeRow> Slots { get; init; } = [];
 }
 
 public class InformationBlockNodeViewModel : NodeViewModel
 {
-    public NodeKind Kind => NodeKind.InformationBlock;
-    public IReadOnlyList<string> Badges { get; init; } = [];
+    public new NodeKind Kind => NodeKind.InformationBlock;
+    public new IReadOnlyList<string> Badges { get; init; } = [];
 }

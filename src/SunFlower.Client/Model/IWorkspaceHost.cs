@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The IWorkspaceHost.cs represents a public API of workspace host
 // 
@@ -23,7 +23,7 @@ public interface IWorkspaceHost
     /// <summary>
     ///     Executes flower plugin for a target file
     /// </summary>
-    Task ExecuteFlowerAsync(FlowerData flower, string filePath);
+    Task ExecuteFlowerAsync(FlowerData flower, string filePath, object[]? values = null);
 
     /// <summary> that working set is changed </summary>
     event EventHandler? OpenedDocumentsChanged;

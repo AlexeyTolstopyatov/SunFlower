@@ -6,10 +6,12 @@
 //
 
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using SunFlower.Kernel.Readers;
+using SunFlower.Abstractions;
 
 namespace Sunflower.Client.Service;
 
@@ -113,6 +115,43 @@ public class WorkspaceService(PluginService pluginService, ProjectService projec
         IsProject = false;
 
         projectService.CloseProject();
+    }
+
+    /// <summary>
+    ///     Builds the current workspace context. The image source is the project's
+    ///     original binary, or the file passed explicitly.
+    /// </summary>
+    public FlowerContext BuildContext(string? imagePath = null)
+    {
+        var path = imagePath ?? CurrentProject?.OriginalBinaryPath ?? CurrentFilePath;
+
+        var sources = new List<FlowerSource>();
+        if (!string.IsNullOrEmpty(path))
+            sources.Add(new FlowerSource("image", path, FlowerSourceKind.File, path, typeof(string)));
+
+        // Attached sources (e.g. a "debug" database) live inside the working directory.
+        if (CurrentProject is { } project)
+        {
+            foreach (var (role, fileName) in project.Sources)
+            {
+                var fullPath = Path.Combine(project.WorkingDirectory, fileName);
+                if (File.Exists(fullPath))
+                    sources.Add(new FlowerSource(role, fullPath, FlowerSourceKind.File, fullPath, typeof(string)));
+            }
+        }
+
+        if (sources.Count == 0)
+            return FlowerContext.Create(Array.Empty<FlowerSource>());
+
+        return FlowerContext.Create(sources, "image");
+    }
+
+    /// <summary>
+    ///     Attaches an external file as a named context source (role).
+    /// </summary>
+    public string AttachSource(string role, string externalPath)
+    {
+        return projectService.AttachSource(role, externalPath);
     }
 
     public async Task SaveProjectAsync(string? savePath = null)

@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The FileInformationLayoutDialogViewModel.cs represents <what?>
 // 
@@ -29,10 +29,15 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
     [ObservableProperty] private bool _isFileSystemBusy;
     [ObservableProperty] private bool _isStringsBusy;
 
-    [ObservableProperty] private FileSystemSummary? _fileSystem;
-    [ObservableProperty] private StringsSummary? _strings;
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(FileSystemRows))]
+    private FileSystemSummary? _fileSystem;
+
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(StringsRows))]
+    private StringsSummary? _strings;
     
-    public IReadOnlyList<InfoRow> FileSystemRows => _fileSystem is { } fs
+    public IReadOnlyList<InfoRow> FileSystemRows => FileSystem is { } fs
         ? new[]
         {
             new InfoRow { Key = "Full path", Value = fs.FullPath },
@@ -49,7 +54,7 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
         }.Where(r => !string.IsNullOrWhiteSpace(r.Value)).ToArray()
         : [];
 
-    public IReadOnlyList<InfoRow> StringsRows => _strings is { } s
+    public IReadOnlyList<InfoRow> StringsRows => Strings is { } s
         ? new[]
         {
             new InfoRow { Key = "ASCII strings", Value = s.AsciiCount.ToString() },
@@ -66,17 +71,15 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
     public async Task LoadAsync()
     {
         await Task.WhenAll(LoadFileSystemAsync(), LoadStringsAsync());
-        OnPropertyChanged(nameof(FileSystemRows));
-        OnPropertyChanged(nameof(StringsRows));
     }
 
     private async Task LoadFileSystemAsync()
     {
-        _isFileSystemBusy = true;
+        IsFileSystemBusy = true;
         try
         {
             var fi = new FileInfo(path);
-            if (!fi.Exists) { _fileSystem = new FileSystemSummary { Error = "File not found" }; return; }
+            if (!fi.Exists) { FileSystem = new FileSystemSummary { Error = "File not found" }; return; }
 
             var attrs = fi.Attributes.ToString();
             var unix = TryGetUnixMode(fi.FullName);
@@ -84,7 +87,7 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
 
             var (sha256, sha1, md5) = await ComputeHashesAsync(fi.FullName);
 
-            _fileSystem = new FileSystemSummary
+            FileSystem = new FileSystemSummary
             {
                 FullPath = fi.FullName,
                 SizeBytes = fi.Length,
@@ -100,8 +103,8 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
                 Md5 = md5
             };
         }
-        catch (Exception ex) { _fileSystem = new FileSystemSummary { Error = ex.Message }; }
-        finally { _isFileSystemBusy = false; }
+        catch (Exception ex) { FileSystem = new FileSystemSummary { Error = ex.Message }; }
+        finally { IsFileSystemBusy = false; }
     }
 
     private static async Task<(string Sha256, string Sha1, string Md5)> ComputeHashesAsync(string file)
@@ -143,7 +146,7 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
 
     private async Task LoadStringsAsync()
     {
-        _isStringsBusy = true;
+        IsStringsBusy = true;
         try
         {
             byte[] bytes;
@@ -153,7 +156,7 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
             }
             catch (Exception ex)
             {
-                _strings = new StringsSummary { Error = ex.Message };
+                Strings = new StringsSummary { Error = ex.Message };
                 return;
             }
 
@@ -163,7 +166,7 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
             // no matches at the array bounds 
             var combined = string.Join('\n', ascii.Concat(utf16));
 
-            _strings = new StringsSummary
+            Strings = new StringsSummary
             {
                 AsciiCount = ascii.Count,
                 Utf16Count = utf16.Count,
@@ -179,11 +182,11 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
         }
         catch (Exception ex)
         {
-            _strings = new StringsSummary { Error = ex.Message };
+            Strings = new StringsSummary { Error = ex.Message };
         }
         finally
         {
-            _isStringsBusy = false;
+            IsStringsBusy = false;
         }
     }
 
@@ -234,11 +237,12 @@ public partial class FileInformationLayoutDialogViewModel(string path) : DialogV
     private static string[] ExtractWindowsPaths(string text) => WinPathRegex.Matches(text).Select(m => m.Value).Distinct().ToArray();
     private static string[] ExtractUnixPaths(string text) => UnixPathRegex.Matches(text).Select(m => m.Value).Distinct().ToArray();
 
-    private static string?[] ExtractDomains(string text)
+    private static string[] ExtractDomains(string text)
     {
         var fromUrls = UrlRegex.Matches(text)
             .Select(m => Uri.TryCreate(m.Value, UriKind.Absolute, out var uri) ? uri.Host : null)
-            .Where(h => !string.IsNullOrEmpty(h));
+            .Where(h => !string.IsNullOrEmpty(h))
+            .Select(h => h!);
         var standalone = Regex
             .Matches(text, @"\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b", RegexOptions.IgnoreCase)
             .Select(m => m.Value);

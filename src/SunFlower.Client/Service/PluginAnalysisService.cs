@@ -22,7 +22,7 @@ public class PluginContentView
     public string? ErrorMessage { get; set; }
 }
 
-public class PluginAnalysisService(WorkspaceService workspaceService)
+public class PluginAnalysisService(WorkspaceService workspaceService, PluginService pluginService)
 {
     /// <summary>
     ///     Run a specific plugin on a given project file, write the result to the project dir.
@@ -37,7 +37,7 @@ public class PluginAnalysisService(WorkspaceService workspaceService)
     ///     Path of the project file the plugin is applied to. When null, falls back
     ///     to the original binary of the current project (or the opened file).
     /// </param>
-    public async Task<PluginContentView> AnalyzeAndSaveAsync(FlowerData flowerData, string? targetPath)
+    public async Task<PluginContentView> AnalyzeAndSaveAsync(FlowerData flowerData, string? targetPath, object[]? values = null)
     {
         var project = workspaceService.CurrentProject;
         if (project == null)
@@ -53,15 +53,30 @@ public class PluginAnalysisService(WorkspaceService workspaceService)
         var appliedPath = targetPath ?? project.OriginalBinaryPath ?? workspaceService.CurrentFilePath;
         if (string.IsNullOrEmpty(appliedPath))
             throw new InvalidOperationException("No target file is available to analyze.");
-        
+
+        var context = workspaceService.BuildContext(appliedPath);
+
         Exception? exc = null;
         try
         {
-            await flowerData.Instance.CreateAsync(appliedPath);
+            if (values is null)
+                await pluginService.RunAsync(flowerData, context);
+            else
+                await pluginService.RunAsync(flowerData, context, values);
         }
         catch (Exception e)
         {
             exc = e;
+        }
+
+        // The kernel routes per-flower invocation errors into its message log rather
+        // than throwing, so surface the most recent failure for this flower here.
+        if (exc is null)
+        {
+            var failure = pluginService.KernelMessages
+                .FirstOrDefault(m => m.StartsWith($"Flower Error: {pluginName}", StringComparison.Ordinal));
+            if (failure is not null)
+                exc = new InvalidOperationException(failure);
         }
 
         if (flowerData.Kind == FlowerTarget.Graph)
@@ -72,7 +87,7 @@ public class PluginAnalysisService(WorkspaceService workspaceService)
             try
             {
                 // give an original binary for what the graph binary is expected
-                bytes = flowerData.RenderBinary(appliedPath);
+                bytes = await Task.Run(() => flowerData.RenderFlowerGraphBinary(appliedPath));
                 
                 var targetName = Path.GetFileNameWithoutExtension(appliedPath);
                 var safeName = $"{EraseInvalidCharacters(targetName)}_{EraseInvalidCharacters(pluginName)}{ext}";
@@ -97,7 +112,7 @@ public class PluginAnalysisService(WorkspaceService workspaceService)
         string renderResult;
         try
         {
-            renderResult = flowerData.render();
+            renderResult = await Task.Run(() => flowerData.render());
         }
         catch (Exception renderEx)
         {

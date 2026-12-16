@@ -67,6 +67,7 @@
         <entry key="src/SunFlower/Views/WorkspaceWindow.axaml" value="src/SunFlower/SunFlower.fsproj" />
         <entry key="src/Sunflower.Client/View/Dock/Graph/SubGraphView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/GraphDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/PluginInvokeDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/ViewModel/Dock/GraphDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
       </map>
     </option>

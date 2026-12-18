@@ -12,9 +12,11 @@
         Title="Sunflower Workspace"
         TransparencyLevelHint="Mica, AcrylicBlur, Blur, None"
         Background="Transparent"
-        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaToDecorationsHint="False"
         TransparencyBackgroundFallback="Transparent"
         ExtendClientAreaChromeHints="Default"
+        FontFamily="SegoeUI"
+        FontSize="12"
         x:DataType="{x:Type vm:DockWorkspaceViewModel}"
         Closing="OnClosing">
     <NativeMenu.Menu>
@@ -22,36 +24,62 @@
             <NativeMenuItem Header="Workspace">
                 <NativeMenuItem.Menu>
                     <NativeMenu>
-                        <NativeMenuItem Header="Open Working Directory" Command="{Binding OpenWorkingDirectoryCommand}" />
+                        <NativeMenuItem 
+                            Header="Open Working Directory" 
+                            Command="{Binding OpenWorkingDirectoryCommand}" />
                         <NativeMenuItemSeparator />
-                        <NativeMenuItem Header="Save Project" Command="{Binding SaveProjectCommand}" Gesture="Ctrl+S" />
-                        <NativeMenuItem Header="Save Project As..." Command="{Binding SaveProjectAsCommand}" Gesture="Ctrl+Shift+S" />
+                        <NativeMenuItem 
+                            Header="Save Project" 
+                            Command="{Binding SaveProjectCommand}" Gesture="Ctrl+S" />
+                        <NativeMenuItem 
+                            Header="Save Project As..." 
+                            Command="{Binding SaveProjectAsCommand}" Gesture="Ctrl+Shift+S" />
                         <NativeMenuItemSeparator />
-                        <NativeMenuItem Header="Import File..." Command="{Binding ImportFileCommand}" />
-                        <NativeMenuItem Header="Attach Source..." Command="{Binding AttachSourceCommand}" />
+                        <NativeMenuItem 
+                            Header="Import File..." 
+                            Command="{Binding ImportFileCommand}" />
+                        <NativeMenuItem 
+                            Header="Attach Source..." 
+                            Command="{Binding AttachSourceCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
             </NativeMenuItem>
             <NativeMenuItem Header="File">
                 <NativeMenuItem.Menu>
                     <NativeMenu>
-                        <NativeMenuItem Header="Export Selected File..." Command="{Binding ExportSelectedFileCommand}" />
-                        <NativeMenuItem Header="Rename Selected File..." Command="{Binding RenameSelectedFileCommand}" />
+                        <NativeMenuItem 
+                            Header="Export Selected File..." 
+                            Command="{Binding ExportSelectedFileCommand}" />
+                        <NativeMenuItem 
+                            Header="Rename Selected File..." 
+                            Command="{Binding RenameSelectedFileCommand}" />
                         <NativeMenuItemSeparator />
-                        <NativeMenuItem Header="File Information..." Command="{Binding ShowFileInformationCommand}" />
+                        <NativeMenuItem 
+                            Header="File Information..." 
+                            Command="{Binding ShowFileInformationCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
             </NativeMenuItem>
             <NativeMenuItem Header="Element">
                 <NativeMenuItem.Menu>
                     <NativeMenu>
-                        <NativeMenuItem Header="Jump At..." Command="{Binding JumpAtCommand}" />
+                        <NativeMenuItem
+                            Header="Jump At..." 
+                            Command="{Binding JumpAtCommand}" />
                         <NativeMenuItemSeparator />
-                        <NativeMenuItem Header="Disassemble Selection..." Command="{Binding DisassembleSelectionCommand}" />
-                        <NativeMenuItem Header="Struct Layout..." Command="{Binding StructLayoutCommand}" />
-                        <NativeMenuItem Header="Bytes Converter..." Command="{Binding BytesConverterCommand}" />
+                        <NativeMenuItem 
+                            Header="Disassemble Selection..." 
+                            Command="{Binding DisassembleSelectionCommand}" />
+                        <NativeMenuItem 
+                            Header="Struct Layout..." 
+                            Command="{Binding StructLayoutCommand}" />
+                        <NativeMenuItem 
+                            Header="Bytes Converter..." 
+                            Command="{Binding BytesConverterCommand}" />
                         <NativeMenuItemSeparator />
-                        <NativeMenuItem Header="Save Selection" Command="{Binding SaveSelectionCommand}" />
+                        <NativeMenuItem 
+                            Header="Save Selection" 
+                            Command="{Binding SaveSelectionCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
             </NativeMenuItem>
@@ -64,16 +92,31 @@
         </NativeMenu>
     </NativeMenu.Menu>
     <DockPanel>
-        <Grid DockPanel.Dock="Top" Height="32" ColumnDefinitions="Auto,*">
+        <Grid 
+            DockPanel.Dock="Top" 
+            Height="32" 
+            ColumnDefinitions="Auto,*">
             <NativeMenuBar IsVisible="{Binding $parent[Window].(NativeMenu.IsNativeMenuExported), Converter={x:Static BoolConverters.Not}}" />
             <Border 
                 PointerPressed="InputElement_OnPointerPressed"
                 Grid.Column="1" 
                 Background="Transparent"/>
         </Grid>
+        <!-- -->
+        <!-- <Grid -->
+        <!--     DockPanel.Dock="Bottom" -->
+        <!--     Height="24"> -->
+        <!--     <Border -->
+        <!--         Background="{DynamicResource CloudTileBrush}" -->
+        <!--         BorderBrush="{DynamicResource DockBorderBrush}" -->
+        <!--         BorderThickness="1" -->
+        <!--     ></Border> -->
+        <!-- </Grid> -->
+        
         <Grid x:Name="RootGrid">
         
             <view:DockWorkspaceView
+                Margin="4,2"
                 x:Name="DockingWorkspace"
                 DataContext="{Binding}" />
 

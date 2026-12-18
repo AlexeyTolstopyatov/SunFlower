@@ -82,7 +82,7 @@
                                 Grid.Column="0"
                                 Width="16"
                                 Height="16"
-                                Source="{Binding IconPath}" />
+                                Source="{Binding IconPath, UpdateSourceTrigger=PropertyChanged}" />
                             <TextBlock
                                 Grid.Column="2"
                                 Text="{Binding FileName}"

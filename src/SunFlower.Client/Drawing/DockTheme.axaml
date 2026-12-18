@@ -46,14 +46,6 @@
             <CornerRadius x:Key="TabCornerRadius">4</CornerRadius>
             <Thickness x:Key="IslandBorderThickness">1</Thickness>
             <Thickness x:Key="IslandMargin">4</Thickness>
-
-            <!-- Палитра (можно настроить под свои нужды) -->
-            <SolidColorBrush x:Key="IslandBackgroundBrush" Color="#1E1F22" />
-            <SolidColorBrush x:Key="IslandBorderBrush" Color="#3C3F41" />
-            <SolidColorBrush x:Key="TabInactiveBrush" Color="#2B2D30" />
-            <SolidColorBrush x:Key="TabHoverBrush" Color="#3C3F41" />
-            <SolidColorBrush x:Key="TabActiveBrush" Color="#1E1F22" />
-            <SolidColorBrush x:Key="AccentBrush" Color="#4D8BFF" />
             
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
@@ -64,6 +56,7 @@
                     <SolidColorBrush x:Key="DockTabHoverBrush" Color="#F0F4FB" />
                     <SolidColorBrush x:Key="DockAccentBrush" Color="#2F7FF6" />
                     <SolidColorBrush x:Key="DockSplitterBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="IslandBackgroundBrush" Color="#CCF0F0F0" />
                 </ResourceDictionary>
                 
                 <ResourceDictionary x:Key="Dark">
@@ -74,6 +67,7 @@
                     <SolidColorBrush x:Key="DockTabHoverBrush" Color="#2A2D36" />
                     <SolidColorBrush x:Key="DockAccentBrush" Color="#4D8BFF" />
                     <SolidColorBrush x:Key="DockSplitterBrush" Color="Transparent" />
+                    <SolidColorBrush x:Key="IslandBackgroundBrush" Color="#D91A1C1F" />
                 </ResourceDictionary>
                 
                 
@@ -195,23 +189,29 @@
         <Setter Property="Padding" Value="0" />
     </Style>
 
-    <!-- 3. Убираем возможную внутреннюю линию-разделитель, если она мешает -->
     <Style Selector="dock|DocumentTabStrip /template/ Border#PART_StripLine">
         <Setter Property="IsVisible" Value="False" />
     </Style>
     
-        <Style Selector="dock|DocumentDockControl /template/ dock|DocumentControl /template/ dock|DocumentTabStrip#PART_TabStrip /template/ Border#PART_BorderFill">
-            <Setter Property="BorderThickness" Value="1" />
-            <Setter Property="Background" Value="#80141414"/>
-            <Setter Property="CornerRadius" Value="5,5,0,0"/>
-            <Setter Property="BorderBrush" Value="{DynamicResource DockBorderBrush}" />
-        </Style>
+    <Style Selector="dock|DocumentDockControl /template/ dock|DocumentControl:not(:active) /template/ dock|DocumentTabStrip#PART_TabStrip /template/ Border#PART_BorderFill">
+        <Setter Property="Background" Value="{DynamicResource IslandBackgroundBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="5,5,0,0"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource DockBorderBrush}" />
+    </Style>
+
+    <Style Selector="dock|DocumentDockControl /template/ dock|DocumentControl:active /template/ dock|DocumentTabStrip#PART_TabStrip /template/ Border#PART_BorderFill">
+        <Setter Property="Background" Value="{DynamicResource IslandBackgroundBrush}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="5,5,0,0"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource DockBorderBrush}" />
+    </Style>
     
         <!-- Corners Botttom right bottom left are WORK -->
         <Style Selector="dock|DocumentControl /template/ Border#PART_Border">
             <Setter Property="BorderThickness" Value="1,0,1,1" />
             <Setter Property="Margin" Value="0,0"></Setter>
-            <Setter Property="Background" Value="#80141414"></Setter>
+            <Setter Property="Background" Value="{DynamicResource IslandBackgroundBrush}"></Setter>
             <Setter Property="CornerRadius" Value="0,0,5,5"></Setter>
             <Setter Property="BorderBrush" Value="{DynamicResource DockBorderBrush}" />
         </Style>

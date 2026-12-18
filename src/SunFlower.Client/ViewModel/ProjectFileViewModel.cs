@@ -5,6 +5,7 @@
 // @local_machine: atvlg
 // @creator: atolstopyatov2017@vk.com
 
+using System;
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 
@@ -25,5 +26,7 @@ public partial class ProjectFileViewModel : ObservableObject
 
     public ObservableCollection<ProjectFileViewModel> Children { get; } = [];
 
-    public string IconPath => IsDirectory ? "/Assets/dir48.png" : "/Assets/file48.png";
+    public Uri IconPath => IsDirectory 
+        ? new Uri("/Assets/dir48.png", UriKind.RelativeOrAbsolute) 
+        : new Uri("/Assets/file48.png", UriKind.RelativeOrAbsolute);
 }

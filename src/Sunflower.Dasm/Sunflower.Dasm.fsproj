@@ -22,6 +22,7 @@
         <Compile Include="Intel\Core\Ix86IsaType.fs" />
         <Compile Include="Intel\Core\Ix86Decoder.fs"/>
         <Compile Include="Intel\Core\Ix86Translator.fs"/>
+        <Compile Include="AArch32\Core\AArch32Decoder.fs" />
         <Content Include="Intel\opcodes8086.json">
             <CopyToOutputDirectory>Always</CopyToOutputDirectory>
         </Content>
@@ -56,7 +57,6 @@
         <Compile Include="Managed\OperandFormatting.fs" />
         <Compile Include="FlowerDasmFactory.fs"/>
         <Content Include="README.md"/>
-        <Compile Include="AArch32\Core\AArch32Decoder.fs" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Microsoft.TestPlatform.TestHost" Version="17.8.0"/>

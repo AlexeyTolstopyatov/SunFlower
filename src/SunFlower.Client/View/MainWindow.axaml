@@ -14,7 +14,7 @@
         Closing="OnClosing">
     <Grid
         Background="{StaticResource CloudTileBrush}"
-        ColumnDefinitions="Auto,*">
+        ColumnDefinitions="*,3*">
         <!-- Sidebar -->
         <Grid
             Background="{StaticResource RegionBrush}"
@@ -36,70 +36,116 @@
             </Grid>
 
             <!-- Menu -->
-            <Menu Grid.Row="1">
-                <Menu.ItemsPanel>
-                    <ItemsPanelTemplate>
-                        <StackPanel />
-                    </ItemsPanelTemplate>
-                </Menu.ItemsPanel>
-
-                <MenuItem
-                    Header="Recent"
-                    Command="{Binding NavigateHomeCommand}">
-                    <MenuItem.Icon>
-                        <Image Source="/Assets/dir48.png" />
-                    </MenuItem.Icon>
-                    <MenuItem.ContextFlyout>
-                        <Flyout>
-                            <TextBlock Text="Recent files section" />
-                        </Flyout>
-                    </MenuItem.ContextFlyout>
-                </MenuItem>
-
-                <MenuItem
-                    Header="Import"
-                    Command="{Binding ImportFileCommand}">
-                    <MenuItem.Icon>
-                        <Image Source="/Assets/app48.png" />
-                    </MenuItem.Icon>
-                    <MenuItem.ContextFlyout>
-                        <Flyout>
-                            <TextBlock Text="Read any file and remember it (write to 'Recent')" />
-                        </Flyout>
-                    </MenuItem.ContextFlyout>
-                </MenuItem>
-                <MenuItem
-                    Header="Restore"
-                    Command="{Binding RestoreProjectCommand}">
-                    <MenuItem.Icon>
-                        <Image Source="/Assets/open48.png" />
-                    </MenuItem.Icon>
-                    <MenuItem.ContextFlyout>
-                        <Flyout>
-                            <TextBlock Text="Load data from sunflower project file" />
-                        </Flyout>
-                    </MenuItem.ContextFlyout>
-                </MenuItem>
-                <MenuItem
-                    Command="{CompiledBinding NavigateSettingsCommand}"
-                    Header="Settings">
-                    <MenuItem.Icon>
-                        <Image Source="/Assets/paper48.png" />
-                    </MenuItem.Icon>
-                </MenuItem>
-                <MenuItem
-                    Command="{CompiledBinding NavigateDiagnosticsCommand}"
-                    Header="Flowers">
-                    <MenuItem.Icon>
-                        <Image Source="/Assets/sunflower256.png" />
-                    </MenuItem.Icon>
-                    <MenuItem.ContextFlyout>
-                        <Flyout>
-                            <TextBlock Text="Connected plugin assemblies section" />
-                        </Flyout>
-                    </MenuItem.ContextFlyout>
-                </MenuItem>
-            </Menu>
+            
+            <StackPanel
+                Spacing="3"
+                Grid.Row="1">
+                <ComboBoxItem
+                    Padding="10"
+                    CornerRadius="5">
+                    <Interaction.Behaviors>
+                        <EventTrigger
+                            EventName="Tapped">
+                            <InvokeCommandAction
+                                Command="{CompiledBinding NavigateHomeCommand}"
+                            />
+                        </EventTrigger>
+                    </Interaction.Behaviors>
+                    <Grid
+                        ColumnSpacing="5"
+                        ColumnDefinitions="16, *">
+                        <Image Source="/Assets/dir48.png"/>
+                        <TextBlock
+                            Grid.Column="1"
+                            Text="Recent">
+                        </TextBlock>
+                    </Grid>
+                </ComboBoxItem>
+                <ComboBoxItem
+                    Padding="10"
+                    CornerRadius="5">
+                    <Interaction.Behaviors>
+                        <EventTrigger
+                            EventName="Tapped">
+                            <InvokeCommandAction
+                                Command="{CompiledBinding ImportFileCommand}"
+                            />
+                        </EventTrigger>
+                    </Interaction.Behaviors>
+                    <Grid
+                        ColumnSpacing="5"
+                        ColumnDefinitions="16, *">
+                        <Image Source="/Assets/app48.png"/>
+                        <TextBlock
+                            Grid.Column="1"
+                            Text="Import">
+                        </TextBlock>
+                    </Grid>
+                </ComboBoxItem>
+                <ComboBoxItem
+                    Padding="10"
+                    CornerRadius="5">
+                    <Interaction.Behaviors>
+                        <EventTrigger
+                            EventName="Tapped">
+                            <InvokeCommandAction
+                                Command="{CompiledBinding RestoreProjectCommand}"
+                            />
+                        </EventTrigger>
+                    </Interaction.Behaviors>
+                    <Grid
+                        ColumnSpacing="5"
+                        ColumnDefinitions="16, *">
+                        <Image Source="/Assets/open48.png"/>
+                        <TextBlock
+                            Grid.Column="1"
+                            Text="Restore">
+                        </TextBlock>
+                    </Grid>
+                </ComboBoxItem>
+                <ComboBoxItem
+                    Padding="10"
+                    CornerRadius="5">
+                    <Interaction.Behaviors>
+                        <EventTrigger 
+                            EventName="Tapped">
+                            <InvokeCommandAction
+                                Command="{CompiledBinding  NavigateSettingsCommand}"
+                            />
+                        </EventTrigger>
+                    </Interaction.Behaviors>
+                    <Grid
+                        ColumnSpacing="5"
+                        ColumnDefinitions="16, *">
+                        <Image Source="/Assets/convert48.png"/>
+                        <TextBlock
+                            Grid.Column="1"
+                            Text="Settings">
+                        </TextBlock>
+                    </Grid>
+                </ComboBoxItem>
+                <ComboBoxItem
+                    Padding="10"
+                    CornerRadius="5">
+                    <Interaction.Behaviors>
+                        <EventTrigger
+                            EventName="Tapped">
+                            <InvokeCommandAction
+                                Command="{CompiledBinding  NavigateDiagnosticsCommand}"
+                            />
+                        </EventTrigger>
+                    </Interaction.Behaviors>
+                    <Grid
+                        ColumnSpacing="5"
+                        ColumnDefinitions="16, *">
+                        <Image Source="/Assets/sunflower256.png"/>
+                        <TextBlock
+                            Grid.Column="1"
+                            Text="Flowers">
+                        </TextBlock>
+                    </Grid>
+                </ComboBoxItem>
+            </StackPanel>
         </Grid>
 
         <Grid Grid.Column="1">

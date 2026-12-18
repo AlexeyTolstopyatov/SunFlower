@@ -448,6 +448,115 @@ public class ProjectService
     }
 
     /// <summary>
+    ///     Resolves a project-relative path into an absolute path inside the working
+    ///     directory, rejecting empty, rooted, or directory-escaping paths.
+    /// </summary>
+    private string ResolveWorkingPath(string relativePath)
+    {
+        if (CurrentProject == null)
+            throw new InvalidOperationException("No project is open.");
+
+        if (string.IsNullOrWhiteSpace(relativePath))
+            throw new ArgumentException("Path cannot be empty.", nameof(relativePath));
+
+        if (Path.IsPathRooted(relativePath))
+            throw new ArgumentException("Absolute paths are not allowed.", nameof(relativePath));
+
+        var root = Path.GetFullPath(CurrentProject.WorkingDirectory);
+        var full = Path.GetFullPath(Path.Combine(root, relativePath));
+
+        if (full != root && !full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase))
+            throw new ArgumentException("Path escapes the project directory.", nameof(relativePath));
+
+        return full;
+    }
+
+    /// <summary>Creates a directory (and any missing parents) inside the project.</summary>
+    public string CreateProjectDirectory(string relativePath)
+    {
+        var full = ResolveWorkingPath(relativePath);
+        Directory.CreateDirectory(full);
+        CurrentProject!.IsDirty = true;
+        return full;
+    }
+
+    /// <summary>Creates an empty file (and any missing parent directories) inside the project.</summary>
+    public string CreateProjectFile(string relativePath)
+    {
+        var full = ResolveWorkingPath(relativePath);
+        if (File.Exists(full) || Directory.Exists(full))
+            throw new InvalidOperationException($"'{relativePath}' already exists.");
+
+        var parent = Path.GetDirectoryName(full);
+        if (!string.IsNullOrEmpty(parent))
+            Directory.CreateDirectory(parent);
+
+        File.Create(full).Dispose();
+        CurrentProject!.IsDirty = true;
+        return full;
+    }
+
+    /// <summary>
+    ///     Deletes a file or directory (recursively) inside the project.
+    ///     Refuses to delete the original binary.
+    /// </summary>
+    public void DeleteProjectEntry(string relativePath)
+    {
+        var full = ResolveWorkingPath(relativePath);
+
+        if (CurrentProject!.OriginalBinaryPath is not null
+            && string.Equals(full, CurrentProject.OriginalBinaryPath, StringComparison.OrdinalIgnoreCase))
+            throw new InvalidOperationException("Cannot delete the original binary file.");
+
+        if (Directory.Exists(full))
+            Directory.Delete(full, true);
+        else if (File.Exists(full))
+            File.Delete(full);
+        else
+            throw new FileNotFoundException($"'{relativePath}' not found in the project.", full);
+
+        CurrentProject!.IsDirty = true;
+    }
+
+    /// <summary>
+    ///     Moves or renames a file or directory inside the project. Returns the new
+    ///     absolute path. Updates the original binary reference when it is moved.
+    /// </summary>
+    public string MoveProjectEntry(string sourceRelativePath, string destinationRelativePath)
+    {
+        var src = ResolveWorkingPath(sourceRelativePath);
+        var dst = ResolveWorkingPath(destinationRelativePath);
+
+        if (string.Equals(src, dst, StringComparison.OrdinalIgnoreCase))
+            return dst;
+
+        if (!File.Exists(src) && !Directory.Exists(src))
+            throw new FileNotFoundException($"'{sourceRelativePath}' not found in the project.", src);
+
+        if (File.Exists(dst) || Directory.Exists(dst))
+            throw new InvalidOperationException($"'{destinationRelativePath}' already exists.");
+
+        var parent = Path.GetDirectoryName(dst);
+        if (!string.IsNullOrEmpty(parent))
+            Directory.CreateDirectory(parent);
+
+        if (Directory.Exists(src))
+            Directory.Move(src, dst);
+        else
+            File.Move(src, dst);
+
+        if (CurrentProject!.OriginalBinaryPath is not null
+            && string.Equals(src, CurrentProject.OriginalBinaryPath, StringComparison.OrdinalIgnoreCase))
+        {
+            CurrentProject.OriginalBinaryPath = dst;
+            CurrentProject.OriginalFileName = Path.GetFileName(dst);
+        }
+
+        CurrentProject!.IsDirty = true;
+        return dst;
+    }
+
+    /// <summary>
     ///     Closes the current project and clean up cache.
     /// </summary>
     public void CloseProject()

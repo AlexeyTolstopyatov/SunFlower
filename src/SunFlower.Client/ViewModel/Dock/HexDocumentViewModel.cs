@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The HexDocumentViewModel.cs represents <what?>
 // 
@@ -6,11 +6,15 @@
 // @creator: atolstopyatov2017@vk.com
 
 using System;
+using System.Collections.ObjectModel;
+using System.Linq;
 using Avalonia.Controls;
 using Avalonia.Media;
 using AvaloniaHex;
 using AvaloniaHex.Document;
+using AvaloniaHex.Rendering;
 using CommunityToolkit.Mvvm.ComponentModel;
+using SunFlower.Abstractions;
 
 namespace Sunflower.Client.ViewModel.Dock;
 
@@ -39,6 +43,47 @@ public partial class HexDocumentViewModel : FileDocument
     [ObservableProperty] private int? _bytesPerLine;
 
     public HexEditor? Editor { get; set; }
+
+    /// <summary>
+    ///     Highlight overlays applied to this document (from .fhl files).
+    /// </summary>
+    public ObservableCollection<HighlightLayer> Highlights { get; } = [];
+
+    /// <summary>
+    ///     Applies (or replaces) a highlight overlay by name.
+    /// </summary>
+    public void ApplyHighlight(FlowerHighlight highlight, string name)
+    {
+        var existing = Highlights.FirstOrDefault(h => h.Name == name);
+        if (existing is not null)
+            Highlights.Remove(existing);
+
+        Highlights.Add(new HighlightLayer(name, highlight));
+        Editor?.HexView.InvalidateVisualLines();
+    }
+
+    public void ClearHighlights()
+    {
+        Highlights.Clear();
+        Editor?.HexView.InvalidateVisualLines();
+    }
+
+    public bool IsHighlighted(ulong offset) => Highlights.Any(h => h.Contains(offset));
+
+    /// <summary>
+    ///     Attaches the byte highlighter that paints highlight overlays. Call once the
+    ///     editor is available (from the view's Loaded event).
+    /// </summary>
+    public void AttachHighlighter()
+    {
+        if (Editor is null)
+            return;
+
+        if (Editor.HexView.LineTransformers.OfType<HighlightHighlighter>().Any())
+            return;
+
+        Editor.HexView.LineTransformers.Add(new HighlightHighlighter(this));
+    }
 
     partial void OnBytesPerLineChanged(int? value)
     {
@@ -90,4 +135,57 @@ public partial class HexDocumentViewModel : FileDocument
         BinaryDocument.ReadBytes(start, buffer);
         return buffer;
     }
+}
+
+/// <summary>
+///     A single highlight overlay: a set of byte ranges with categories, produced by a
+///     [FlowerTarget.Highlight] plugin and applied to this document.
+/// </summary>
+public class HighlightLayer
+{
+    public string Name { get; }
+
+    public FlowerHighlight Highlight { get; }
+
+    private readonly HighlightSegment[] _segments;
+
+    public HighlightLayer(string name, FlowerHighlight highlight)
+    {
+        Name = name;
+        Highlight = highlight;
+        _segments = highlight.Segments.OrderBy(s => s.Start).ToArray();
+    }
+
+    public bool Contains(ulong offset)
+    {
+        foreach (var segment in _segments)
+        {
+            if (segment.Start > offset)
+                break; // sorted; cannot contain
+
+            if (offset < segment.End)
+                return true;
+        }
+
+        return false;
+    }
+}
+
+/// <summary>
+///     Paints the bytes covered by the document's highlight overlays with a single
+///     color. Single-category at the moment of Sunflower 5.0+,
+///     the per-category legend is deferred to a newer AvaloniaHex that exposes custom syntax highlighting
+/// </summary>
+public class HighlightHighlighter : ByteHighlighter
+{
+    private readonly HexDocumentViewModel _owner;
+
+    public HighlightHighlighter(HexDocumentViewModel owner)
+    {
+        _owner = owner;
+        Background = new SolidColorBrush(Color.FromArgb(0x60, 0xFF, 0xB0, 0x00));
+    }
+
+    protected override bool IsHighlighted(HexView hexView, VisualBytesLine line, BitLocation location)
+        => _owner.IsHighlighted(location.ByteIndex);
 }

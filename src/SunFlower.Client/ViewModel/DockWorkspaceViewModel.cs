@@ -81,6 +81,7 @@ public partial class DockWorkspaceViewModel : ObservableObject
     public void SetDialogService(DialogService d)
     {
         _dialogService = d;
+        Explorer.DialogService = d;
     }
 
     /// <summary>
@@ -246,7 +247,7 @@ public partial class DockWorkspaceViewModel : ObservableObject
         }
 
         IsBusy = true;
-        BusyText = $"Running {flower.Instance.Name}...";
+        BusyText = $"Sun is rising for {flower.Instance.Name}";
         try
         {
             await Host.ExecuteFlowerAsync(flower, path, values);

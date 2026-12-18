@@ -12,7 +12,6 @@
         <StackPanel
             HorizontalAlignment="Left">
             <Border
-                Width="350"
                 Margin="10"
                 Padding="10"
                 BorderThickness="2"
@@ -94,7 +93,6 @@
             </Border>
 
             <Border
-                Width="350"
                 Margin="10"
                 Padding="10"
                 BorderThickness="2"
@@ -177,16 +175,19 @@
             </Border>
 
             <Border
-                Width="350"
                 Margin="10"
                 Padding="10"
                 BorderThickness="2"
                 CornerRadius="10"
                 BorderBrush="{DynamicResource DockTabHoverBrush}"
                 Background="{DynamicResource RegionBrush}">
-                <StackPanel
-                    Spacing="10">
+                <Grid
+                    RowDefinitions="Auto, Auto, Auto, Auto"
+                    ColumnDefinitions="90, 160, *"
+                    ColumnSpacing="5"
+                    RowSpacing="5">
                     <Grid
+                        Grid.ColumnSpan="4"
                         ColumnDefinitions="48, *">
                         <!--Icon/Region behaviour-->
                         <Image
@@ -202,61 +203,58 @@
                                 Text="Text Editor parameters setup" />
                         </TextBlock>
                     </Grid>
-                    <Grid
-                        HorizontalAlignment="Left"
-                        ColumnDefinitions="90, 160, 50">
-                        <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
-                            Text="Font params" />
-                        <AutoCompleteBox
-                            Background="{StaticResource RegionBrush}"
-                            BorderBrush="{DynamicResource BorderBrush}"
-                            Grid.Column="1"
-                            Text="{CompiledBinding TextFontFamily, FallbackValue='Family', Mode=TwoWay}"
-                            Width="150"
-                            ItemsSource="{CompiledBinding InstalledFonts}" />
-                        <TextBox
-                            Grid.Column="2"
-                            Text="{CompiledBinding TextFontSizeText, FallbackValue='Size', Mode=TwoWay}"
-                            Width="50" />
-
-                    </Grid>
-                    <Grid
-                        HorizontalAlignment="Left"
-                        ColumnDefinitions="90, 160">
-                        <TextBlock
-                            Grid.Column="0"
-                            VerticalAlignment="Center"
-                            Text="Syntax Theme" />
-                        <ComboBox
-                            Grid.Column="1"
-                            Width="150"
-                            x:Name="EditorBox"
-                            SelectedIndex="{CompiledBinding Settings.TextControlTheme}"
-                            ItemsSource="{CompiledBinding TextEditorThemes}">
-                            <Interaction.Behaviors>
-                                <EventTrigger
-                                    EventName="SelectionChanged">
-                                    <InvokeCommandAction
-                                        Command="{CompiledBinding ChangeEditorThemeCommand}"
-                                        CommandParameter="{CompiledBinding ElementName=EditorBox, Path=SelectedIndex}" />
-                                </EventTrigger>
-                            </Interaction.Behaviors>
-                        </ComboBox>
-                    </Grid>
-                    <Grid
-                        HorizontalAlignment="Left"
-                        ColumnDefinitions="90, 160">
-                        <TextBlock
-                            Text="Show" />
-                        <CheckBox
-                            Grid.Column="1"
-                            Margin="5"
-                            IsChecked="{CompiledBinding TextShowLineNumbers}"
-                            Content="Line Numbers" />
-                    </Grid>
-                </StackPanel>
+                   
+                    <TextBlock
+                        Grid.Column="0"
+                        Grid.Row="1"
+                        VerticalAlignment="Center"
+                        Text="Font params" />
+                    <AutoCompleteBox
+                        Grid.Row="1"
+                        Background="{StaticResource RegionBrush}"
+                        BorderBrush="{DynamicResource BorderBrush}"
+                        Grid.Column="1"
+                        Text="{CompiledBinding TextFontFamily, FallbackValue='Family', Mode=TwoWay}"
+                        Width="150"
+                        ItemsSource="{CompiledBinding InstalledFonts}" />
+                    <TextBox
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        Text="{CompiledBinding TextFontSizeText, FallbackValue='Size', Mode=TwoWay}"
+                        Width="50" />
+                    
+                    <TextBlock
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        VerticalAlignment="Center"
+                        Text="Text Highlight" />
+                    <ComboBox
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Width="150"
+                        x:Name="EditorBox"
+                        SelectedIndex="{CompiledBinding Settings.TextControlTheme}"
+                        ItemsSource="{CompiledBinding TextEditorThemes}">
+                        <Interaction.Behaviors>
+                            <EventTrigger
+                                EventName="SelectionChanged">
+                                <InvokeCommandAction
+                                    Command="{CompiledBinding ChangeEditorThemeCommand}"
+                                    CommandParameter="{CompiledBinding ElementName=EditorBox, Path=SelectedIndex}" />
+                            </EventTrigger>
+                        </Interaction.Behaviors>
+                    </ComboBox>
+                    
+                    <TextBlock
+                        Grid.Row="3"
+                        Text="Show" />
+                    <CheckBox
+                        Grid.Row="3"
+                        Grid.Column="1"
+                        Margin="5"
+                        IsChecked="{CompiledBinding TextShowLineNumbers}"
+                        Content="Line Numbers" />
+                </Grid>
             </Border>
             <Border
                 Padding="10"

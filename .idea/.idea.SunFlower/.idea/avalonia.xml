@@ -65,9 +65,21 @@
         <entry key="src/SunFlower/Views/SourceTemplateSelector.axaml" value="src/SunFlower/SunFlower.fsproj" />
         <entry key="src/SunFlower/Views/TextEditor.axaml" value="src/SunFlower/SunFlower.fsproj" />
         <entry key="src/SunFlower/Views/WorkspaceWindow.axaml" value="src/SunFlower/SunFlower.fsproj" />
+        <entry key="src/Sunflower.Client/App.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/Drawing/DockTheme.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/Drawing/DocumentTheme.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/Dock/ExplorerDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/Graph/SubGraphView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/GraphDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/ExecuteDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/FixedDockWorkspaceView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/MainWindow.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/PluginInvokeDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/PluginView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/RecentFilesView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/SettingsView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/TextPromptDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/WorkspaceWindow.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/ViewModel/Dock/GraphDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
       </map>
     </option>

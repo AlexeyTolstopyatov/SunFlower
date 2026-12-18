@@ -1,20 +1,60 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:dock="clr-namespace:Dock.Avalonia.Controls;assembly=Dock.Avalonia"
-        xmlns:dps="clr-namespace:Dock.Controls.ProportionalStackPanel;assembly=Dock.Controls.ProportionalStackPanel">
+        xmlns:dps="clr-namespace:Dock.Controls.ProportionalStackPanel;assembly=Dock.Controls.ProportionalStackPanel"
+        xmlns:controls="clr-namespace:Dock.Model.Mvvm.Controls;assembly=Dock.Model.Mvvm">
 
     <Styles.Resources>
         <ResourceDictionary>
+            <x:Double x:Key="DockDocumentTabStripSeparatorSize">0</x:Double>
+            <ControlTheme x:Key="{x:Type DocumentTabStrip}" TargetType="DocumentTabStrip">
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}">
+                            <Grid>
+                                <!-- Фоновая заливка и drop-зона на всю ширину -->
+                                <Border x:Name="PART_BorderFill"
+                                        Background="Transparent"
+                                        DockProperties.IsDropArea="True"
+                                        DockProperties.IsDockTarget="True"
+                                        DockProperties.ShowDockIndicatorOnly="True"
+                                        DockProperties.IndicatorDockOperation="Fill" />
+                    
+                                <!-- Сами вкладки -->
+                                <ItemsPresenter x:Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter>
+            </ControlTheme>
+            
             <CornerRadius x:Key="DockIslandCornerRadius">10</CornerRadius>
             <CornerRadius x:Key="DockTabCornerRadius">5</CornerRadius>
             <CornerRadius x:Key="DockDocumentBottomCornerRadius">0</CornerRadius>
             <Thickness x:Key="DockIslandMargin">6</Thickness>
-            <Thickness x:Key="DockTabMargin">5</Thickness>
+            <Thickness x:Key="DockTabMargin">2</Thickness>
             <Thickness x:Key="DockTabPadding">15,8</Thickness>
             <Thickness x:Key="DockTabBorder">1</Thickness>
             <x:Double x:Key="DockTitleBarHeight">40</x:Double>
             <x:Double x:Key="DockTabHeight">40</x:Double>
 
+            <CornerRadius x:Key="IslandCornerRadius">6</CornerRadius>
+            <CornerRadius x:Key="TabCornerRadius">4</CornerRadius>
+            <Thickness x:Key="IslandBorderThickness">1</Thickness>
+            <Thickness x:Key="IslandMargin">4</Thickness>
+
+            <!-- Палитра (можно настроить под свои нужды) -->
+            <SolidColorBrush x:Key="IslandBackgroundBrush" Color="#1E1F22" />
+            <SolidColorBrush x:Key="IslandBorderBrush" Color="#3C3F41" />
+            <SolidColorBrush x:Key="TabInactiveBrush" Color="#2B2D30" />
+            <SolidColorBrush x:Key="TabHoverBrush" Color="#3C3F41" />
+            <SolidColorBrush x:Key="TabActiveBrush" Color="#1E1F22" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#4D8BFF" />
+            
             <ResourceDictionary.ThemeDictionaries>
                 <ResourceDictionary x:Key="Light">
                     <SolidColorBrush x:Key="DockSurfaceBrush" Color="#F2F4F8" Opacity="0.9" />
@@ -25,7 +65,7 @@
                     <SolidColorBrush x:Key="DockAccentBrush" Color="#2F7FF6" />
                     <SolidColorBrush x:Key="DockSplitterBrush" Color="Transparent" />
                 </ResourceDictionary>
-
+                
                 <ResourceDictionary x:Key="Dark">
                     <SolidColorBrush x:Key="DockSurfaceBrush" Color="#181A1F" Opacity="0.9" />
                     <SolidColorBrush x:Key="DockPanelBrush" Color="#1F2229" Opacity="0.9" />
@@ -35,22 +75,33 @@
                     <SolidColorBrush x:Key="DockAccentBrush" Color="#4D8BFF" />
                     <SolidColorBrush x:Key="DockSplitterBrush" Color="Transparent" />
                 </ResourceDictionary>
+                
+                
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Styles.Resources>
 
-    <!-- Root Dock layout -->
+    <!-- Root Dock layout 
+        corners doesn't work
+        -->
     <Style Selector="dock|DockControl">
-        <Setter Property="Background" Value="{DynamicResource DockSurfaceBrush}" />
+        <Setter Property="Background" Value="Transparent" />
     </Style>
 
     <Style Selector="Panel#PART_DocumentSeperator">
         <Setter Property="Background" Value="Transparent" />
     </Style>
-    <Style Selector="Panel#PART_DocumentSeperator:selected">
-        <Setter Property="Opacity" Value="0.3" />
-        <Setter Property="Background" Value="{DynamicResource DockSplitterBrush}" />
+    
+    <!--
+        Dock.Avalonia.Controls|DocumentDockControl /template/ Dock.Avalonia.Controls|DocumentControl /template/ Avalonia.Controls|Panel#PART_DocumentSeperator
+        Avalonia.Controls|Panel#PART_DocumentSeperator
+        
+        Dock.Avalonia.Controls|DocumentDockControl /template/ Dock.Avalonia.Controls|DocumentControl:active /template/ Dock.Avalonia.Controls|DocumentTabStrip#PART_TabStrip:active /template/ Avalonia.Controls|Grid
+        -->
+    <Style Selector="Panel#PART_DocumentSeperator:not(:pointerover)">
+        <Setter Property="IsVisible" Value="False"/>
     </Style>
+    
     <!-- Splitter -->
     <Style Selector="dps|ProportionalStackPanelSplitter">
         <Setter Property="Background" Value="{DynamicResource DockSplitterBrush}" />
@@ -131,18 +182,67 @@
         <Setter Property="BorderBrush" Value="{DynamicResource DockAccentBrush}" />
         <Setter Property="BorderThickness" Value="1,1,1,2" />
     </Style>
+    
+        <Style Selector="dock|DocumentControl">
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Background" Value="{DynamicResource DockAccentBrush}" />
+        </Style>
 
-    <!-- 
-     Center part of DockControl layout
-     Here is a much simpler because of document is a just a UserControl
-     not Window (or Host/ManagedHost/ToolChrome)Window. I'm f*g done with this s*t 
-    -->
-
-    <Style Selector="DocumentDockControl">
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <Setter Property="Background" Value="Transparent" />
+    <Style Selector="dock|DocumentTabStrip">
+        <Setter Property="Margin" Value="0" /> 
+        <Setter Property="Padding" Value="0" />
     </Style>
 
+    <!-- 3. Убираем возможную внутреннюю линию-разделитель, если она мешает -->
+    <Style Selector="dock|DocumentTabStrip /template/ Border#PART_StripLine">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    
+        <Style Selector="dock|DocumentDockControl /template/ dock|DocumentControl /template/ dock|DocumentTabStrip#PART_TabStrip /template/ Border#PART_BorderFill">
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Background" Value="#80141414"/>
+            <Setter Property="CornerRadius" Value="5,5,0,0"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DockBorderBrush}" />
+        </Style>
+    
+        <!-- Corners Botttom right bottom left are WORK -->
+        <Style Selector="dock|DocumentControl /template/ Border#PART_Border">
+            <Setter Property="BorderThickness" Value="1,0,1,1" />
+            <Setter Property="Margin" Value="0,0"></Setter>
+            <Setter Property="Background" Value="#80141414"></Setter>
+            <Setter Property="CornerRadius" Value="0,0,5,5"></Setter>
+            <Setter Property="BorderBrush" Value="{DynamicResource DockBorderBrush}" />
+        </Style>
+
+        <!--
+        Dock.Avalonia.Controls|DocumentDockControl /template/ Avalonia.Controls|Panel
+        Dock.Avalonia.Controls|DocumentDockControl /template/ Dock.Avalonia.Controls|DocumentControl:active /template/ Dock.Avalonia.Controls|DocumentTabStrip#PART_TabStrip:active /template/ Avalonia.Controls|Grid
+        -->
+    
+        <!-- 6. Стили для разделителей (ProportionalDockSplitter) -->
+        <Style Selector="dps|ProportionalStackPanelSplitter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Thickness" Value="4" />
+        </Style>
+        
+    <Style Selector="dock|DocumentDockControl">
+        <Setter Property="Background" Value="{DynamicResource IslandBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource IslandBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Margin" Value="4" />
+    </Style>
+
+    <Style Selector="dock|ToolDockControl">
+        <Setter Property="Background" Value="{DynamicResource IslandBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource IslandBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Margin" Value="4" />
+    </Style>
+    
     <!-- Document area styles (what stays as a Content property) -->
     <Style Selector="dock|DocumentControl">
         <Setter Property="BorderBrush" Value="Transparent" />
@@ -150,20 +250,13 @@
         <Setter Property="Padding" Value="0" />
         <!-- <Setter Property="BorderThickness" Value="0,1,1,1" /> -->
     </Style>
-
-    <Style Selector="dock|DocumentControl /template/ Border#PART_Border">
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <!-- <Setter Property="Background" Value="{DynamicResource DefaultBrush}" /> -->
-        <!-- <Setter Property="BorderThickness" Value="0,1,1,1" /> -->
-    </Style>
-
+    
     <!-- Document Tab Panel -->
-    <Style Selector="dock|DocumentTabStrip">
+    <Style Selector="dock|DocumentTabStrip /template/ Border#PART_Border">
         <Setter Property="Margin" Value="0" />
-        <Setter Property="BorderBrush" Value="Transparent" />
-        <!-- <Setter Property="BorderThickness" Value="0" /> -->
-        <!-- <Setter Property="Background" Value="{DynamicResource DefaultBrush}" /> -->
-        <!-- <Setter Property="Padding" Value="0" /> -->
+        <Setter Property="BorderBrush" Value="{DynamicResource DockBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="5,5,0,0"/>
     </Style>
 
     <!-- Inactive tab styles -->
@@ -188,7 +281,7 @@
     <Style Selector="dock|DocumentTabStripItem:selected">
         <Setter Property="Background" Value="{DynamicResource DockPanelBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="BorderThickness" Value="1" />
         <Setter Property="BorderBrush" Value="{DynamicResource DockAccentBrush}" />
         <!-- <Setter Property="BorderBrush" Value="{DynamicResource DockAccentBrush}" /> -->
         <!-- <Setter Property="Margin" Value="5,5,0,0" /> -->

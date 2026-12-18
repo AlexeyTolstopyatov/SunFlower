@@ -19,8 +19,8 @@
         <Compile Include="ReaderExtension.fs" />
         <Compile Include="FlowerGraph.fs" />
         <Compile Include="NodeContentBuilder.fs" />
-        <Compile Include="HintAttribute.fs" />
         <Compile Include="FlowerContext.fs" />
+        <Compile Include="FlowerHighlight.fs" />
     </ItemGroup>
 
     <ItemGroup>

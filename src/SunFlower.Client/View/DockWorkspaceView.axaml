@@ -8,6 +8,11 @@
              d:DesignHeight="768"
              x:DataType="{x:Type vm:DockWorkspaceViewModel}"
              x:Class="Sunflower.Client.View.DockWorkspaceView">
+    <UserControl.KeyBindings>
+        <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveProjectCommand}" />
+        <KeyBinding Gesture="Ctrl+Shift+S" Command="{Binding SaveProjectAsCommand}" />
+        <KeyBinding Gesture="Ctrl+O" Command="{Binding ImportFileCommand}" />
+    </UserControl.KeyBindings>
     <Grid>
         <DockControl
             Layout="{CompiledBinding Layout}">

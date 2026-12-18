@@ -21,6 +21,9 @@ public partial class HexDocumentView : UserControl
 
             // Apply pending bytes-per-line (fixed or dynamic) now that the editor exists.
             Editor.HexView.BytesPerLine = vm.BytesPerLine;
+
+            // Wire the byte highlighter that paints highlight overlays.
+            vm.AttachHighlighter();
         }
     }
 }

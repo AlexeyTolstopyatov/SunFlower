@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModel="clr-namespace:Sunflower.Client.ViewModel"
+             xmlns:controls="clr-namespace:Dock.Model.Mvvm.Controls;assembly=Dock.Model.Mvvm"
+             xmlns:dockAvalonia="using:Dock.Avalonia.Controls"
+             xmlns:mvvm="clr-namespace:Dock.Model.Mvvm;assembly=Dock.Model.Mvvm"
+             xmlns:collections="clr-namespace:Avalonia.Collections;assembly=Avalonia.Base"
+             xmlns:core="clr-namespace:Dock.Model.Core;assembly=Dock.Model"
+             mc:Ignorable="d"
+             d:DesignWidth="1280"
+             d:DesignHeight="768"
+             Background="{DynamicResource CloudTileBrush}"
+             x:DataType="{x:Type viewModel:FixedDockWorkspaceViewModel}"
+             x:Class="Sunflower.Client.View.FixedDockWorkspaceView">
+    
+    <dockAvalonia:DockControl InitializeLayout="True"
+                              InitializeFactory="True">
+
+        <!-- Важно: Factory именно из Dock.Model.Avalonia -->
+        <dockAvalonia:DockControl.Factory>
+            <mvvm:Factory />
+        </dockAvalonia:DockControl.Factory>
+
+        <controls:RootDock>
+            <controls:RootDock.VisibleDockables>
+                <!-- Инициализируем коллекцию явно -->
+                <collections:AvaloniaList x:TypeArguments="core:IDockable">
+
+                    <controls:ProportionalDock Orientation="Horizontal">
+                        <controls:ProportionalDock.VisibleDockables>
+                            <collections:AvaloniaList x:TypeArguments="core:IDockable">
+
+                                <controls:DocumentDock Proportion="0.4">
+                                    <controls:DocumentDock.VisibleDockables>
+                                        <collections:AvaloniaList x:TypeArguments="core:IDockable">
+                                            <controls:Document Title="Документ 1" />
+                                            <controls:Document Title="Документ 2" />
+                                        </collections:AvaloniaList>
+                                    </controls:DocumentDock.VisibleDockables>
+                                </controls:DocumentDock>
+
+                                <controls:ProportionalDockSplitter />
+
+                                <controls:DocumentDock Proportion="0.4">
+                                    <controls:DocumentDock.VisibleDockables>
+                                        <collections:AvaloniaList x:TypeArguments="core:IDockable">
+                                            <controls:Document Title="Документ 3" />
+                                            <controls:Document Title="Документ 4" />
+                                        </collections:AvaloniaList>
+                                    </controls:DocumentDock.VisibleDockables>
+                                </controls:DocumentDock>
+
+                                <controls:ProportionalDockSplitter />
+
+                                <controls:ToolDock Proportion="0.2" Alignment="Right">
+                                    <controls:ToolDock.VisibleDockables>
+                                        <collections:AvaloniaList x:TypeArguments="core:IDockable">
+                                            <controls:Tool Title="Инструмент 1" />
+                                            <controls:Tool Title="Инструмент 2" />
+                                        </collections:AvaloniaList>
+                                    </controls:ToolDock.VisibleDockables>
+                                </controls:ToolDock>
+
+                            </collections:AvaloniaList>
+                        </controls:ProportionalDock.VisibleDockables>
+                    </controls:ProportionalDock>
+
+                </collections:AvaloniaList>
+            </controls:RootDock.VisibleDockables>
+        </controls:RootDock>
+    </dockAvalonia:DockControl>
+</UserControl>

@@ -22,6 +22,7 @@ type FlowerSourceKind =
     | Selection = 3  // address range inside the active image
     | Address = 4    // single address
     | Object = 5     // opaque typed object, runtime-only (never persisted)
+    | Overlay = 6   // byte-range highlight overlay (segments + legend)
 
 /// <summary>
 /// A named, typed unit of data the workspace owns and the kernel can bind.
@@ -69,10 +70,8 @@ type FlowerContext =
 [<AttributeUsage(AttributeTargets.Parameter)>]
 type FlowerInputAttribute(
     [<Optional; DefaultParameterValue(null: string)>] source: string,
-    [<Optional; DefaultParameterValue(false)>] optional: bool,
     [<Optional; DefaultParameterValue(null: string)>] description: string) =
     inherit Attribute()
 
     member _.Source = source
-    member _.Optional = optional
     member _.Description = description

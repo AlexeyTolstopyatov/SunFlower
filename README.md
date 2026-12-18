@@ -100,6 +100,10 @@ All frameworks and toolkits
 > HandyControls for Avalonia.
 
 ### Documents
- - [Plugins development notes (5.x)](flowerapi.md) - first stages & abstractions application
- - [Plugins develoment notes (1.x-4.x)](flowerseedapi.md) - stages & abstractions application
+ - [Plugins development notes (5.x)](docs/flowerapi.md) - first stages & abstractions application
+ - [Plugins develoment notes (1.x-4.x)](docs/flowerseedapi.md) - stages & abstractions application
  - [Versioning notes](VERSIONING.md) - Which plugins/extensions are be accepted by Sunflower kernel
+ - [Highlight Flower Target (5.x)](docs/highlight-plugin.md) - see how to make a Highlight plugin type
+ - [Code Flower Target (5.x)](docs/) - see how to make a code plugin type and bind with Disassember core 
+
+Other files which weren't add here are located in `docs` subdirectory

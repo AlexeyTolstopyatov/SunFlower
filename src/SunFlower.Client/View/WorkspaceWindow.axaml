@@ -9,61 +9,121 @@
         d:DesignHeight="768"
         x:Class="Sunflower.Client.View.WorkspaceWindow"
         Icon="/Assets/app48.png"
-        Background="{StaticResource RegionBrush}"
         Title="Sunflower Workspace"
+        TransparencyLevelHint="Mica, AcrylicBlur, Blur, None"
+        Background="Transparent"
+        ExtendClientAreaToDecorationsHint="True"
+        TransparencyBackgroundFallback="Transparent"
+        ExtendClientAreaChromeHints="Default"
         x:DataType="{x:Type vm:DockWorkspaceViewModel}"
         Closing="OnClosing">
-    <Grid x:Name="RootGrid">
-        <view:DockWorkspaceView
-            x:Name="DockingWorkspace"
-            DataContext="{Binding}" />
+    <NativeMenu.Menu>
+        <NativeMenu>
+            <NativeMenuItem Header="Workspace">
+                <NativeMenuItem.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Open Working Directory" Command="{Binding OpenWorkingDirectoryCommand}" />
+                        <NativeMenuItemSeparator />
+                        <NativeMenuItem Header="Save Project" Command="{Binding SaveProjectCommand}" Gesture="Ctrl+S" />
+                        <NativeMenuItem Header="Save Project As..." Command="{Binding SaveProjectAsCommand}" Gesture="Ctrl+Shift+S" />
+                        <NativeMenuItemSeparator />
+                        <NativeMenuItem Header="Import File..." Command="{Binding ImportFileCommand}" />
+                        <NativeMenuItem Header="Attach Source..." Command="{Binding AttachSourceCommand}" />
+                    </NativeMenu>
+                </NativeMenuItem.Menu>
+            </NativeMenuItem>
+            <NativeMenuItem Header="File">
+                <NativeMenuItem.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Export Selected File..." Command="{Binding ExportSelectedFileCommand}" />
+                        <NativeMenuItem Header="Rename Selected File..." Command="{Binding RenameSelectedFileCommand}" />
+                        <NativeMenuItemSeparator />
+                        <NativeMenuItem Header="File Information..." Command="{Binding ShowFileInformationCommand}" />
+                    </NativeMenu>
+                </NativeMenuItem.Menu>
+            </NativeMenuItem>
+            <NativeMenuItem Header="Element">
+                <NativeMenuItem.Menu>
+                    <NativeMenu>
+                        <NativeMenuItem Header="Jump At..." Command="{Binding JumpAtCommand}" />
+                        <NativeMenuItemSeparator />
+                        <NativeMenuItem Header="Disassemble Selection..." Command="{Binding DisassembleSelectionCommand}" />
+                        <NativeMenuItem Header="Struct Layout..." Command="{Binding StructLayoutCommand}" />
+                        <NativeMenuItem Header="Bytes Converter..." Command="{Binding BytesConverterCommand}" />
+                        <NativeMenuItemSeparator />
+                        <NativeMenuItem Header="Save Selection" Command="{Binding SaveSelectionCommand}" />
+                    </NativeMenu>
+                </NativeMenuItem.Menu>
+            </NativeMenuItem>
+            <NativeMenuItem Header="Flowers">
+                <NativeMenuItem.Menu>
+                    <!-- Populated in WorkspaceWindow.axaml.cs (PopulateFlowersMenu) -->
+                    <NativeMenu />
+                </NativeMenuItem.Menu>
+            </NativeMenuItem>
+        </NativeMenu>
+    </NativeMenu.Menu>
+    <DockPanel>
+        <Grid DockPanel.Dock="Top" Height="32" ColumnDefinitions="Auto,*">
+            <NativeMenuBar IsVisible="{Binding $parent[Window].(NativeMenu.IsNativeMenuExported), Converter={x:Static BoolConverters.Not}}" />
+            <Border 
+                PointerPressed="InputElement_OnPointerPressed"
+                Grid.Column="1" 
+                Background="Transparent"/>
+        </Grid>
+        <Grid x:Name="RootGrid">
+        
+            <view:DockWorkspaceView
+                x:Name="DockingWorkspace"
+                DataContext="{Binding}" />
 
-        <Border
-            x:Name="DialogLayer"
-            VerticalAlignment="Stretch"
-            HorizontalAlignment="Stretch"
-            Background="#80000000"
-            IsVisible="False" />
+            <Border
+                x:Name="DialogLayer"
+                VerticalAlignment="Stretch"
+                HorizontalAlignment="Stretch"
+                Background="#80000000"
+                IsVisible="False" />
 
-        <!-- Long-running routine overlay -->
-        <!--
+            <!-- Long-running routine overlay -->
+            <!--
              Want to see preview details? See WorkspaceView instead :D
              Anyway if you set FallbackValue to False, nothing changes at the runtime
         -->
-        <Border
-            x:Name="BusyLayer"
-            VerticalAlignment="Stretch"
-            HorizontalAlignment="Stretch"
-            Background="#80000000"
-            IsVisible="{Binding Path=IsBusy}">
-            <StackPanel
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Spacing="12">
-                <ProgressBar
-                    Width="240"
-                    IsIndeterminate="True" />
-                <TextBlock
+            <Border
+                x:Name="BusyLayer"
+                VerticalAlignment="Stretch"
+                HorizontalAlignment="Stretch"
+                Background="#80000000"
+                IsVisible="{Binding Path=IsBusy}">
+                <StackPanel
                     HorizontalAlignment="Center"
-                    Foreground="{DynamicResource SecondaryTextBrush}"
-                    Text="{Binding BusyText}" />
-            </StackPanel>
-        </Border>
+                    VerticalAlignment="Center"
+                    Spacing="12">
+                    <ProgressBar
+                        Width="240"
+                        IsIndeterminate="True" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Foreground="{DynamicResource SecondaryTextBrush}"
+                        Text="{Binding BusyText}" />
+                </StackPanel>
+            </Border>
 
-        <Popup
-            x:Name="DialogContainer"
-            IsOpen="False"
-            PlacementTarget="{Binding ElementName=DialogLayer}"
-            Placement="Center"
-            OverlayDismissEventPassThrough="True"
-            Closed="DialogContainerClosed"
-            Opened="DialogContainerOpened">
-            <FlyoutPresenter
-                MaxHeight="1200"
-                MaxWidth="1024"
-                Padding="20"
-                SizeChanged="DialogPresenterSizeChanged"
-                x:Name="DialogPresenter" />
-        </Popup>
-    </Grid>
+            <Popup
+                x:Name="DialogContainer"
+                IsOpen="False"
+                PlacementTarget="{Binding ElementName=DialogLayer}"
+                Placement="Center"
+                OverlayDismissEventPassThrough="True"
+                Closed="DialogContainerClosed"
+                Opened="DialogContainerOpened">
+                <FlyoutPresenter
+                    MaxHeight="1200"
+                    MaxWidth="1024"
+                    Padding="20"
+                    SizeChanged="DialogPresenterSizeChanged"
+                    x:Name="DialogPresenter" />
+            </Popup>
+        </Grid>
+    </DockPanel>
 </Window>

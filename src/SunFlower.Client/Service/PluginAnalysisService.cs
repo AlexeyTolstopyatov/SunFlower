@@ -47,7 +47,7 @@ public class PluginAnalysisService(WorkspaceService workspaceService, PluginServ
         var pluginName = flowerData.Instance.Name;
         
         var ext = string.IsNullOrEmpty(flowerData.Extension)
-            ? ".bin"
+            ? (flowerData.Kind == FlowerTarget.Highlight ? ".fhl" : ".bin")
             : $".{flowerData.Extension.TrimStart('.')}";
 
         var appliedPath = targetPath ?? project.OriginalBinaryPath ?? workspaceService.CurrentFilePath;
@@ -81,7 +81,6 @@ public class PluginAnalysisService(WorkspaceService workspaceService, PluginServ
 
         if (flowerData.Kind == FlowerTarget.Graph)
         {
-            // TODO: Graph render must handles in the render method 
             // Move into kernel!Services::FlowerData::render()
             byte[]? bytes = null;
             try
@@ -106,6 +105,32 @@ public class PluginAnalysisService(WorkspaceService workspaceService, PluginServ
             catch
             {
                 Console.WriteLine($"[{nameof(AnalyzeAndSaveAsync)}]: Transitioning to the next handler...");
+            }
+        }
+        if (flowerData.Kind == FlowerTarget.Highlight)
+        {
+            byte[]? bytes = null;
+            try
+            {
+                bytes = await Task.Run(() => flowerData.RenderHighlightBinary(appliedPath));
+
+                var targetName = Path.GetFileNameWithoutExtension(appliedPath);
+                var safeName = $"{EraseInvalidCharacters(targetName)}_{EraseInvalidCharacters(pluginName)}{ext}";
+                var emitPath = Path.Combine(workingDir, safeName);
+
+                await File.WriteAllBytesAsync(emitPath, bytes);
+                project.IsDirty = true;
+
+                return new PluginContentView
+                {
+                    FilePath = emitPath,
+                    HasError = exc is not null,
+                    ErrorMessage = exc?.Message
+                };
+            }
+            catch
+            {
+                Console.WriteLine($"[{nameof(AnalyzeAndSaveAsync)}]: Highlight render failed, falling back...");
             }
         }
         // If graph isn't handled correct, the next chain handle it safe

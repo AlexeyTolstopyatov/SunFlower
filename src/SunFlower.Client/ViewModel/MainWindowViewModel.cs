@@ -130,6 +130,19 @@ public partial class MainWindowViewModel : ObservableObject
     }
 
     [RelayCommand]
+    private void NavigateFixedWorkspace()
+    {
+        var session = CreateSession();
+        var vm = new FixedDockWorkspaceViewModel(
+            session.WorkspaceService,
+            PluginService,
+            session.Analysis,
+            SettingsService);
+
+        WindowService.OpenFixedWorkspaceWindow(vm);
+    }
+
+    [RelayCommand]
     private async Task ImportFileAsync()
     {
         if (MainWindow == null)

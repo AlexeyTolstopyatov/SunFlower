@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
+             mc:Ignorable="d"
+             d:DesignWidth="380" d:DesignHeight="160"
+             x:Class="Sunflower.Client.View.TextPromptDialogView"
+             x:DataType="vm:TextPromptDialogViewModel">
+    <StackPanel Spacing="10">
+        <TextBlock Text="{Binding Title}" FontSize="16" />
+        <TextBlock Text="{Binding Prompt}" Foreground="{DynamicResource SecondaryTextBrush}" />
+        <TextBox Text="{Binding Input, Mode=TwoWay}" Watermark="Name">
+            <Interaction.Behaviors>
+                <KeyTrigger Key="Enter">
+                    <InvokeCommandAction Command="{CompiledBinding AcceptCommand}" />
+                </KeyTrigger>
+            </Interaction.Behaviors>
+        </TextBox>
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button MinWidth="80" Command="{Binding AcceptCommand}" Content="OK" />
+            <Button MinWidth="80" Command="{Binding CancelCommand}" Content="Cancel" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

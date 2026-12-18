@@ -31,6 +31,20 @@ public class WindowService(SettingsService settingsService)
     }
 
     /// <summary>
+    ///     Open the fixed XAML-described dock workspace in a separate window.
+    /// </summary>
+    public void OpenFixedWorkspaceWindow(FixedDockWorkspaceViewModel vm)
+    {
+        var window = new FixedWorkspaceWindow
+        {
+            DataContext = vm
+        };
+
+        vm.DialogService = window.DialogService;
+        window.Show();
+    }
+
+    /// <summary>
     ///     Close all workspace windows.
     /// </summary>
     public void CloseAllWorkspaceWindows()

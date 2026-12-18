@@ -187,5 +187,42 @@ public partial class WorkspaceWindow : Window
     {
         base.OnDataContextChanged(e);
         UpdateCommandPaletteHotkey();
+        PopulateFlowersMenu();
+    }
+
+    /// <summary>
+    ///     Fills the "Flowers" native submenu with the available plugin assemblies.
+    /// </summary>
+    private void PopulateFlowersMenu()
+    {
+        if (DataContext is not DockWorkspaceViewModel vm)
+            return;
+
+        var menu = NativeMenu.GetMenu(this);
+        if (menu is null)
+            return;
+
+        var flowersItem = menu.Items.OfType<NativeMenuItem>().FirstOrDefault(i => i.Header == "Flowers");
+        if (flowersItem?.Menu is not { } flowersMenu)
+            return;
+
+        flowersMenu.Items.Clear();
+        foreach (var flower in vm.Flowers)
+        {
+            flowersMenu.Items.Add(new NativeMenuItem
+            {
+                Header = flower.Instance.Name,
+                Command = vm.ExecuteFlowerCommand,
+                CommandParameter = flower
+            });
+        }
+    }
+
+    private void InputElement_OnPointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        {
+            BeginMoveDrag(e);
+        }
     }
 }

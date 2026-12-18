@@ -32,7 +32,7 @@ public partial class PluginInvokeDialogViewModel : DialogViewModel
     public PluginInvokeDialogViewModel(FlowerData flower, FlowerParameter[] unresolved, Window? owner)
     {
         _flower = flower;
-        Title = $"{flower.Instance.Name} — inputs";
+        Title = flower.Instance.Name;
 
         foreach (var parameter in unresolved)
             Rows.Add(new PluginInputRowViewModel(parameter, owner));
@@ -70,37 +70,23 @@ public partial class PluginInvokeDialogViewModel : DialogViewModel
     }
 }
 
-public partial class PluginInputRowViewModel : ObservableObject
+public partial class PluginInputRowViewModel(FlowerParameter parameter, Window? owner) : ObservableObject
 {
-    private readonly Window? _owner;
+    public FlowerParameter Parameter { get; } = parameter;
 
-    public FlowerParameter Parameter { get; }
+    public string Label { get; } = string.IsNullOrWhiteSpace(parameter.Name)
+        ? (string.IsNullOrWhiteSpace(parameter.Description) ? parameter.ValueType.Name : parameter.Description)
+        : parameter.Name;
 
-    public string Label { get; }
-
-    public string Description { get; }
+    public string Description { get; } = parameter.Description ?? string.Empty;
 
     /// <summary>True when the value is picked from a file (byte[]).</summary>
-    public bool CanBrowse { get; }
+    public bool CanBrowse { get; } = parameter.ValueType == typeof(byte[]);
 
     /// <summary>True when the parameter may be left blank (null).</summary>
     public bool IsOptional => Parameter.IsOptional;
 
     [ObservableProperty] private string _value = string.Empty;
-
-    public PluginInputRowViewModel(FlowerParameter parameter, Window? owner)
-    {
-        Parameter = parameter;
-        _owner = owner;
-
-        Label = string.IsNullOrWhiteSpace(parameter.Name)
-            ? (string.IsNullOrWhiteSpace(parameter.Description) ? parameter.ValueType.Name : parameter.Description)
-            : parameter.Name;
-
-        Description = parameter.Description ?? string.Empty;
-
-        CanBrowse = parameter.ValueType == typeof(byte[]);
-    }
 
     /// <summary>
     ///     Converts the entered text into the parameter's declared type.
@@ -170,7 +156,7 @@ public partial class PluginInputRowViewModel : ObservableObject
     [RelayCommand]
     private async Task BrowseAsync()
     {
-        var top = _owner is null ? null : TopLevel.GetTopLevel(_owner);
+        var top = owner is null ? null : TopLevel.GetTopLevel(owner);
         var storage = top?.StorageProvider;
         if (storage is null)
             return;

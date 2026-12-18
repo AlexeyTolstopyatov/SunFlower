@@ -25,7 +25,8 @@ public enum ContentSubType
     PlainText,
     Binary,
     Image,
-    Graph
+    Graph,
+    Highlight
 }
 
 public static class ContentTypeDetector
@@ -51,6 +52,16 @@ public static class ContentTypeDetector
             result.IsText = false;
             result.SubType = ContentSubType.Graph;
             result.Description = "Flower Graph";
+            result.MimeType = "application/x-msgpack";
+            return result;
+        }
+
+        if (ext == ".fhl")
+        {
+            result.IsBinary = true;
+            result.IsText = false;
+            result.SubType = ContentSubType.Highlight;
+            result.Description = "Flower Highlight";
             result.MimeType = "application/x-msgpack";
             return result;
         }

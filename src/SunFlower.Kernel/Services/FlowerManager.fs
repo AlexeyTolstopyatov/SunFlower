@@ -46,9 +46,10 @@ open Sunflower.Abstractions
 // User has a dialog which contains PEDumpFlower table and textboxes "[ ............. ][Browse]" 
 // where it can put anytype (object) which translates into current parameter type. Very fragile...
 // Then after user decision kernel async calls IFlower instance entry point with given activated params.
-//
-//
 // Next kernel process described in repository docs and never mutated.
+//
+// [17.12.2026]
+// The plugin model is in active test stage. It so much better than I had before.  
 /// <summary>
 /// Immutable description of one entry-point parameter, computed once at activation.
 /// The runtime value is resolved per-run against a FlowerContext.
@@ -117,21 +118,21 @@ module internal FlowerBinding =
         method.GetParameters()
         |> Array.map (fun p ->
             let input = p.GetCustomAttribute<FlowerInputAttribute>()
-            let hint = p.GetCustomAttribute<HintAttribute>()
             let sourceKey =
                 if isNull input || String.IsNullOrWhiteSpace input.Source then None
                 else Some input.Source
-
-            // Optional = nullable (int?/byte[]?/string?) or an explicit default or [FlowerInput(optional: true)].
+            // Optional = nullable (int?/byte[]?/string?). No meaning of explicit optional flag here.
+            // If object has nullable context -> kernel needs to know two possible scripts:
+            //   -> object is presented then success
+            //   -> object isn't presented then success too
             let isOptional =
                 p.IsOptional
                 || p.HasDefaultValue
                 || isNullableParameter p
-                || (not (isNull input) && input.Optional)
-
+                || (not (isNull input))
+            
             let description =
-                if not (isNull hint) then hint.Description
-                elif not (isNull input) && not (isNull input.Description) then input.Description
+                if not (isNull input) && not (isNull input.Description) then input.Description
                 else String.Empty
 
             { name = p.Name
@@ -218,7 +219,7 @@ type public FlowerData =
             | None -> true            // required, no source
             | Some v -> isNull v)     // optional, resolved to null
     /// <summary>
-    /// Enumerate all properties/fields of [Flower] object which have a [Seed] metadata
+    /// Enumerate all properties/fields of [Flower] object which have a [Seed] metadata.
     /// If given language entry is a public field or property instance, which has a [Seed]
     /// attribute, it will be included into flower seed collection.
     ///
@@ -276,6 +277,31 @@ type public FlowerData =
                 [||]
         with ex ->
             me.onRenderError $"**Graph Render Error:** {ex.Message}"
+            [||]
+
+    /// <summary>
+    /// Emits a *.fhl (Flower Highlight) MessagePack file with byte-range highlights
+    /// </summary>
+    [<CompiledName "RenderHighlightBinary">]
+    member me.renderHighlightBinary(sourcePath: string) : byte[] =
+        let buildDocument (sourcePath: string) : FlowerHighlightContainer option =
+            me.enumerateFlowerSeeds ()
+            |> List.tryPick (fun (name, _, instance) ->
+                match instance with
+                | :? FlowerHighlight as highlight ->
+                    Some { source = sourcePath
+                           title = if String.IsNullOrWhiteSpace(name) then me.instance.Name else name
+                           stamp = DateTime.UtcNow.ToString("yyyy-MM-dd")
+                           highlight = highlight }
+                | _ -> None)
+        try
+            match buildDocument sourcePath with
+            | Some doc -> FlowerHighlightSerializer.serialize doc
+            | None ->
+                me.onRenderError $"Highlight Render Error: {me.instance.Name} has no [Seed] of type FlowerHighlight"
+                [||]
+        with ex ->
+            me.onRenderError $"**Highlight Render Error:** {ex.Message}"
             [||]
 
     /// <summary>

@@ -19,11 +19,11 @@
     <Application.Styles>
         <StyleInclude Source="avares://AvaloniaHex/Themes/Fluent/AvaloniaHex.axaml" />
         <StyleInclude Source="avares://AvaloniaEdit/Themes/Fluent/AvaloniaEdit.xaml" />
+        <StyleInclude Source="avares://HandyControl/Themes/Theme.axaml" />
         <StyleInclude Source="/Drawing/DocumentTheme.axaml" />
         <FluentTheme />
         <DockFluentTheme />
         <StyleInclude Source="/Drawing/DockTheme.axaml" />
-        <StyleInclude Source="avares://HandyControl/Themes/Theme.axaml" />
     </Application.Styles>
 
     <Application.DataTemplates>

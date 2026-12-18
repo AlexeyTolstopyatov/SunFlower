@@ -75,7 +75,7 @@ module AArch322Decoder =
         // BX Rm : 0100 0111 0 Rm[6:3] 000
         | Mask 0xFF87u 0x4700u ->
             let rm = bits 6 3 w
-            // BX LR (rm = 14) — это классический выход из функции!
+            // BX LR (rm = 14)
             let flow = if rm = 14u then Return else Branch
             let targets = if rm = 14u then [||] else [| RegisterValue regNames[int rm] |]
             make "BX" "BX" [| regOp rm |] flow targets

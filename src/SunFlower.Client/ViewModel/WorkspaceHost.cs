@@ -14,9 +14,11 @@ using Avalonia.Media;
 using AvaloniaEdit.Document;
 using AvaloniaHex.Document;
 using Dock.Model.Controls;
+using Dock.Model.Mvvm;
 using Sunflower.Client.Model;
 using Sunflower.Client.Service;
 using Sunflower.Client.ViewModel.Dock;
+using SunFlower.Abstractions;
 using SunFlower.Kernel.Services;
 
 namespace Sunflower.Client.ViewModel;
@@ -24,12 +26,12 @@ namespace Sunflower.Client.ViewModel;
 public sealed class WorkspaceHost : IWorkspaceHost
 {
     private readonly IDocumentDock _contentDock;
-    private readonly WorkspaceLayoutFactory _factory;
+    private readonly Factory _factory;
     private readonly IFlowerExecutable _fe;
     private readonly SettingsService _settings;
 
     public WorkspaceHost(
-        WorkspaceLayoutFactory factory,
+        Factory factory,
         IDocumentDock contentDock,
         IFlowerExecutable runner,
         SettingsService settings)
@@ -69,6 +71,7 @@ public sealed class WorkspaceHost : IWorkspaceHost
             ContentSubType.Markdown => OpenMarkdownAsync(filePath, isPermanent),
             ContentSubType.Text or ContentSubType.PlainText => OpenTextAsync(filePath, isPermanent),
             ContentSubType.Graph => OpenGraphAsync(filePath, isPermanent),
+            ContentSubType.Highlight => OpenHighlightAsync(filePath),
             _ => OpenHexAsync(filePath, isPermanent)
         };
     }
@@ -179,6 +182,40 @@ public sealed class WorkspaceHost : IWorkspaceHost
         };
 
         _contentDock.AddDocument(doc);
+        return Task.CompletedTask;
+    }
+
+    /// <summary>
+    /// Applies a .fhl highlight overlay to the already-open hex tab of its source file,
+    /// instead of opening a new tab. Falls back to opening the source if no tab is open.
+    /// </summary>
+    private Task OpenHighlightAsync(string filePath)
+    {
+        try
+        {
+            var bytes = File.ReadAllBytes(filePath);
+            var container = FlowerHighlightSerializer.Deserialize(bytes);
+
+            var target = _contentDock.VisibleDockables?
+                .OfType<HexDocumentViewModel>()
+                .FirstOrDefault(d => string.Equals(d.FilePath, container.source, StringComparison.OrdinalIgnoreCase));
+
+            if (target is null)
+            {
+                if (File.Exists(container.source))
+                    return OpenHexAsync(container.source, isPermanent: false);
+
+                return Task.CompletedTask;
+            }
+
+            target.ApplyHighlight(container.highlight, Path.GetFileNameWithoutExtension(filePath));
+            _contentDock.ActiveDockable = target;
+        }
+        catch (Exception ex)
+        {
+            _ = Console.Error.WriteLineAsync($"[OpenHighlightAsync] {ex.Message}");
+        }
+
         return Task.CompletedTask;
     }
 

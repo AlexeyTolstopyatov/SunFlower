@@ -1,4 +1,4 @@
-﻿namespace SunFlower.Abstractions
+namespace SunFlower.Abstractions
 
 open System
 open System.Runtime.InteropServices
@@ -26,6 +26,14 @@ type FlowerTarget =
     ///
     /// Example: Flow Control Graph
     | Graph = 2
+    /// This characteristic means the plugin produces a byte-range highlight overlay
+    /// (segments + legend) rendered onto the open hex view.
+    ///
+    /// Highlight files applies on existing (already opened) tab of binary
+    /// which this file was generated for. (LINK.FHL applies to LINK.EXE opened tab) 
+    ///
+    /// Example: structural map of a PE / ELF image
+    | Highlight = 3
     
 
 /// <summary>

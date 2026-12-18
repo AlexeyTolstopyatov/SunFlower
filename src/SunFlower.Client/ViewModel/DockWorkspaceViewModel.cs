@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // @local_machine: atvlg
@@ -18,7 +18,7 @@ using Dock.Model.Core;
 using Dock.Model.Mvvm.Controls;
 using Sunflower.Client.Model;
 using Sunflower.Client.Service;
-using SunFlower.Kernel.Services;
+using Sunflower.Kernel.Services;
 using Sunflower.Client.ViewModel.Dock;
 
 namespace Sunflower.Client.ViewModel;

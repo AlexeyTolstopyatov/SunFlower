@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // YesNoDialogViewModel - confirmation dialog with Yes/No buttons
 // 

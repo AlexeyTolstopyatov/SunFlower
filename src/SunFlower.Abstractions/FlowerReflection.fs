@@ -1,12 +1,12 @@
-namespace SunFlower.Abstractions
+﻿namespace Sunflower.Abstractions
 
 open System
 open System.Collections.Generic
 open System.Data
 open System.Reflection
 open System.Text
-open SunFlower.Abstractions
-open SunFlower.Abstractions.Pointers
+open Sunflower.Abstractions
+open Sunflower.Abstractions.Pointers
 
 
 module FlowerReflection =
@@ -15,7 +15,7 @@ module FlowerReflection =
     // Module represents API for deserializing safe types
     // to DataTable objects through standard .NET reflection
     //
-    // SunFlower datatypes declared like machine word sizes
+    // Sunflower datatypes declared like machine word sizes
     // All strings I see like by-value types. Not LPCSTR LPSTR and any ULONG pointer types
     //      :1 | BYTE   | byte/sbyte   |
     //      :2 | WORD   | UInt16/Int16 |

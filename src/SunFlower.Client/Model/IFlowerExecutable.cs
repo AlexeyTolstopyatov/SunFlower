@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // The IFlowerExecutable.cs represents possible extension for workspaces
 // 
@@ -7,7 +7,7 @@
 
 using System.Threading.Tasks;
 using Sunflower.Client.Service;
-using SunFlower.Kernel.Services;
+using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.Model;
 

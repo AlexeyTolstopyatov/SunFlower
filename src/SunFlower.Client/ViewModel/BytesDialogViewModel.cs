@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // The BytesDialogViewModel.cs represents a converter of selected bytes array.
 // Expecting destination
@@ -20,7 +20,7 @@ using System.Text;
 using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SunFlower.Abstractions;
+using Sunflower.Abstractions;
 
 namespace Sunflower.Client.ViewModel;
 

@@ -1,4 +1,4 @@
-﻿namespace SunFlower.Kernel.Readers
+﻿namespace Sunflower.Kernel.Readers
 
 open System
 open System.IO

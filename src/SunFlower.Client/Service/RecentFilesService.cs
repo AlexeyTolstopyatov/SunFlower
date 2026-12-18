@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // RecentFilesService manages recent files list via JSON persistence.
@@ -8,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
-using SunFlower.Kernel.Readers;
+using Sunflower.Kernel.Readers;
 
 namespace Sunflower.Client.Service;
 

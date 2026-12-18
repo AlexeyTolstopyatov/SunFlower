@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // The DockWorkspaceViewModel.CommandPalette.cs represents part for all
 // Palette-prefix named command bindings of docking workspace. 
@@ -40,11 +40,11 @@ public partial class DockWorkspaceViewModel
 
                 var file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
                 {
-                    Title = "Save SunFlower Project",
+                    Title = "Save Sunflower Project",
                     DefaultExtension = ".flowerproj",
                     FileTypeChoices =
                     [
-                        new FilePickerFileType("SunFlower Project")
+                        new FilePickerFileType("Sunflower Project")
                         {
                             Patterns = ["*.flowerproj"]
                         }

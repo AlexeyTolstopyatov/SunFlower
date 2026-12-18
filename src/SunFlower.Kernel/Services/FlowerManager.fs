@@ -1,4 +1,4 @@
-namespace SunFlower.Kernel.Services
+﻿namespace Sunflower.Kernel.Services
 
 open System
 open System.Collections.Concurrent
@@ -10,10 +10,10 @@ open System.Linq
 open System.Reflection
 open System.Text
 open System.Threading.Tasks
-open SunFlower.Kernel
-open SunFlower.Abstractions
+open Sunflower.Kernel
+open Sunflower.Abstractions
 open Microsoft.FSharp.Collections
-open SunFlower.Kernel.Writers
+open Sunflower.Kernel.Writers
 open Sunflower.Abstractions
 
 //
@@ -383,8 +383,8 @@ type public FlowerData =
             let typ = getChildType(t)
             let method =
                 Assembly
-                    .LoadFile(Path.Combine(AppContext.BaseDirectory, "SunFlower.Abstractions.dll"))
-                    .GetType("SunFlower.Abstractions.FlowerReflection")
+                    .LoadFile(Path.Combine(AppContext.BaseDirectory, "Sunflower.Abstractions.dll"))
+                    .GetType("Sunflower.Abstractions.FlowerReflection")
                     .GetMethod("ListToDataTable")
                     .MakeGenericMethod([| typ |])
 
@@ -393,8 +393,8 @@ type public FlowerData =
         let fromDynamic(t: obj) =
             let method =
                 Assembly
-                    .LoadFile(Path.Combine(AppContext.BaseDirectory, "SunFlower.Abstractions.dll"))
-                    .GetType("SunFlower.Abstractions.FlowerReflection")
+                    .LoadFile(Path.Combine(AppContext.BaseDirectory, "Sunflower.Abstractions.dll"))
+                    .GetType("Sunflower.Abstractions.FlowerReflection")
                     .GetMethod("DictionaryDataTable")
                     .MakeGenericMethod([| t.GetType() |])
 
@@ -453,7 +453,7 @@ type public FlowerData =
         // Produce toxic waste
         builder.ToString()
 ///
-/// SunFlower plugins manager with Fluent API for C#/VB.net client side
+/// Sunflower plugins manager with Fluent API for C#/VB.net client side
 ///
 [<FlowerVersionContract(5, 0, 0)>]
 type FlowerManager() =

@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // MainWindowViewModel - root view model for the application shell.
@@ -209,11 +209,11 @@ public partial class MainWindowViewModel : ObservableObject
 
         var files = await storage.OpenFilePickerAsync(new FilePickerOpenOptions
         {
-            Title = "Open SunFlower Project",
+            Title = "Open Sunflower Project",
             AllowMultiple = false,
             FileTypeFilter =
             [
-                new FilePickerFileType("SunFlower Project")
+                new FilePickerFileType("Sunflower Project")
                 {
                     Patterns = ["*.flowerproj"]
                 }
@@ -255,11 +255,11 @@ public partial class MainWindowViewModel : ObservableObject
 
         var file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
         {
-            Title = "Save SunFlower Project",
+            Title = "Save Sunflower Project",
             DefaultExtension = ".flowerproj",
             FileTypeChoices =
             [
-                new FilePickerFileType("SunFlower Project")
+                new FilePickerFileType("Sunflower Project")
                 {
                     Patterns = ["*.flowerproj"]
                 }

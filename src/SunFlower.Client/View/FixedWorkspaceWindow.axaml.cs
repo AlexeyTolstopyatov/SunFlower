@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // FixedWorkspaceWindow - hosts the fixed XAML-described dock workspace and its
 // modal dialog presenter.

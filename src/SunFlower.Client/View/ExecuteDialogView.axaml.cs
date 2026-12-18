@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // ExecuteDialogView.axaml.cs - view for the Command Palette.
 //

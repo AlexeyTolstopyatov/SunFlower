@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // PluginAnalysisService runs a specific plugin on the opened file,
@@ -10,8 +10,8 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using SunFlower.Abstractions;
-using SunFlower.Kernel.Services;
+using Sunflower.Abstractions;
+using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.Service;
 

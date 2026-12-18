@@ -1,4 +1,4 @@
-namespace SunFlower.Abstractions
+﻿namespace Sunflower.Abstractions
 
 /// <summary>
 /// Marker interface for a Sunflower plugin ("flower").

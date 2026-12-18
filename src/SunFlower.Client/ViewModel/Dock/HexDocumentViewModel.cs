@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // The HexDocumentViewModel.cs represents <what?>
 // 
@@ -14,7 +14,7 @@ using AvaloniaHex;
 using AvaloniaHex.Document;
 using AvaloniaHex.Rendering;
 using CommunityToolkit.Mvvm.ComponentModel;
-using SunFlower.Abstractions;
+using Sunflower.Abstractions;
 
 namespace Sunflower.Client.ViewModel.Dock;
 

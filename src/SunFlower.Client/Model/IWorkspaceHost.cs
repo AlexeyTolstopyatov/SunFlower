@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // The IWorkspaceHost.cs represents a public API of workspace host
 // 
@@ -7,7 +7,7 @@
 
 using System;
 using System.Threading.Tasks;
-using SunFlower.Kernel.Services;
+using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.Model;
 

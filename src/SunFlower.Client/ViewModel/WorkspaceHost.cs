@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // The WorkspaceHost.cs represents <what?>
 // 
@@ -18,8 +18,8 @@ using Dock.Model.Mvvm;
 using Sunflower.Client.Model;
 using Sunflower.Client.Service;
 using Sunflower.Client.ViewModel.Dock;
-using SunFlower.Abstractions;
-using SunFlower.Kernel.Services;
+using Sunflower.Abstractions;
+using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.ViewModel;
 

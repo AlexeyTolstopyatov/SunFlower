@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // StructLayoutDialogViewModel - dialog context for the Struct Layout dialog.
 // Reinterprets selected bytes as a packed struct described by a JSONC template.
 // Left side

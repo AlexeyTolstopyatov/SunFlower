@@ -1,4 +1,4 @@
-﻿module SunFlower.Abstractions.Pointers
+﻿module Sunflower.Abstractions.Pointers
 
 open System
 

@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // The ExplorerDocumentViewModel.cs drives the Project Explorer: it renders the
 // working directory as a tree and supports creating, renaming, moving and deleting

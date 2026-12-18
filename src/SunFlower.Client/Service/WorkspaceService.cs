@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // WorkspaceService manages opened files and their analysis results.
@@ -10,8 +10,8 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using SunFlower.Kernel.Readers;
-using SunFlower.Abstractions;
+using Sunflower.Kernel.Readers;
+using Sunflower.Abstractions;
 
 namespace Sunflower.Client.Service;
 

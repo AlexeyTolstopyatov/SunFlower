@@ -1,4 +1,4 @@
-﻿namespace SunFlower.Kernel
+﻿namespace Sunflower.Kernel
 
 // This is a once module what you can legal copy //
 

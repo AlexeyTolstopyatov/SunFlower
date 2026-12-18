@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // WorkspaceSession bundles the per-workspace services (project + workspace + analysis)

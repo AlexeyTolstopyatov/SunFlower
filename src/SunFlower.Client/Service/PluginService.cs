@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // PluginService is a singleton service that initializes all flowers
@@ -11,8 +11,8 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
-using SunFlower.Abstractions;
-using SunFlower.Kernel.Services;
+using Sunflower.Abstractions;
+using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.Service;
 

@@ -1,4 +1,4 @@
-﻿namespace SunFlower.Kernel.Database
+﻿namespace Sunflower.Kernel.Database
 
 open System.Runtime.InteropServices
 

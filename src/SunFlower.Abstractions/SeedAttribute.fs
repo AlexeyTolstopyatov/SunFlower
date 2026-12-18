@@ -1,7 +1,7 @@
-﻿namespace SunFlower.Abstractions
+﻿namespace Sunflower.Abstractions
 //
 // CoffeeLake (C) - 2026-*
-// SunFlower 5 changes the modeling process. The plugin (Flower-derived class)
+// Sunflower 5 changes the modeling process. The plugin (Flower-derived class)
 // is now oriented at the subject scope. All public fields which are marked as [Seed] attribute
 // will be placed into Markdown file.
 //
@@ -31,7 +31,7 @@
 // }
 //
 // This is an opposite for IFlowerSeed plugin model. And I see it more attractive and more usable
-// because the SunFlower initialization/deserialization processes stay hided by user,
+// because the Sunflower initialization/deserialization processes stay hided by user,
 // user stays concentrated at main subject problem.
 //
 open System

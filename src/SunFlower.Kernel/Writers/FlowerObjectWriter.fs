@@ -7,4 +7,4 @@
 // @local_machine: atvlg
 // @creator: atolstopyatov2017@vk.com
 //
-module SunFlower.Kernel.Writers.FlowerObjectWriter
+module Sunflower.Kernel.Writers.FlowerObjectWriter

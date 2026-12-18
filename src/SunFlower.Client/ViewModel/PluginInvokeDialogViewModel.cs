@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // PluginInvokeDialogViewModel - generic parameter collector shown when a flower's
@@ -15,7 +15,7 @@ using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using SunFlower.Kernel.Services;
+using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.ViewModel;
 

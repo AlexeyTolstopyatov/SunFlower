@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // TextPromptDialogViewModel - a minimal single-line text input dialog.
 //

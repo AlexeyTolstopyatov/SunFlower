@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // The ProjectFileViewModel.cs represents a single node in the Project Explorer tree.
 //

@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // The CommandPaletteItem.cs represents a single entry of the Command Palette
 // shown by ExecuteDialogView: name, description, optional hotkey and the

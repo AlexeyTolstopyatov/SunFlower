@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // Native menu commands — mirror the command palette actions as bindable
 // RelayCommands so the WorkspaceWindow native menu and hotkeys can invoke them.
@@ -14,7 +14,7 @@ using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.Input;
 using Sunflower.Client.ViewModel.Dock;
-using SunFlower.Kernel.Services;
+using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.ViewModel;
 
@@ -158,11 +158,11 @@ public partial class DockWorkspaceViewModel
         {
             var file = await storage.SaveFilePickerAsync(new FilePickerSaveOptions
             {
-                Title = "Save SunFlower Project As",
+                Title = "Save Sunflower Project As",
                 DefaultExtension = ".flowerproj",
                 FileTypeChoices =
                 [
-                    new FilePickerFileType("SunFlower Project") { Patterns = ["*.flowerproj"] }
+                    new FilePickerFileType("Sunflower Project") { Patterns = ["*.flowerproj"] }
                 ]
             });
 

@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // DockWorkspaceView - docking workspace UserControl.
 // Uses Dock.Avalonia DockControl to render the layout defined by

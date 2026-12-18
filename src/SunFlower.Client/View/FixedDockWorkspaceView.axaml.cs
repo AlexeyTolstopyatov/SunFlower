@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // Code-behind for the fixed XAML-described dock workspace. On load it locates
 // the named docks and hands them to the view model for wiring.

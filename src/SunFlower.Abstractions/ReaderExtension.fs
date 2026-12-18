@@ -1,7 +1,7 @@
 ﻿//
 // CoffeeLake (C) 
 //
-namespace SunFlower.Abstractions
+namespace Sunflower.Abstractions
 
 open System.IO
 open System.Runtime.InteropServices

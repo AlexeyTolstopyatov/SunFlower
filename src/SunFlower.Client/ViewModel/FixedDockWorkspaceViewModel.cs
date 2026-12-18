@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // FixedDockWorkspaceViewModel - a workspace whose dock layout is described strictly
 // in XAML (FixedDockWorkspaceView) instead of being built by WorkspaceLayoutFactory.

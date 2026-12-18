@@ -1,7 +1,7 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 // 
-// ProjectService manages SunFlower project files.
+// ProjectService manages Sunflower project files.
 // Projects are ZIP archives with a 40-byte binary header
 // (matching Sunflower.Kernel.Database.FlowerObjectHeader),
 // followed by a variable-length UTF-8 encoded original file name,
@@ -27,7 +27,7 @@ using System.Linq;
 using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
-using SunFlower.Kernel.Services;
+using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.Service;
 
@@ -93,7 +93,7 @@ public class ProjectService
     public ProjectInfo? CurrentProject { get; private set; }
 
     /// <summary>
-    ///     Checks if a file is a SunFlower project.
+    ///     Checks if a file is a Sunflower project.
     ///     Reads first 8 bytes and checks magic.
     /// </summary>
     public bool IsProjectFile(string path)
@@ -592,7 +592,7 @@ public class ProjectService
         var outputPath = savePath ?? CurrentProject.FilePath;
 
         // Create ZIP in the system temp folder, NOT inside WorkingDirectory.
-        var tempZipDir = Path.Combine(Path.GetTempPath(), "SunFlower", "SaveTemp");
+        var tempZipDir = Path.Combine(Path.GetTempPath(), "Sunflower", "SaveTemp");
         Directory.CreateDirectory(tempZipDir);
         var zipPath = Path.Combine(tempZipDir, $"__body_{Guid.NewGuid():N}.zip");
 

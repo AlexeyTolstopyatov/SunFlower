@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // The StructLayoutDialogView.axaml.cs represents the view of the Struct Layout dialog.
 // The dialog reinterprets a selected range of bytes as a packed struct described

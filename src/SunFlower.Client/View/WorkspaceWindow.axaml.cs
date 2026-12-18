@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // WorkspaceWindow container for the workspace view.
 // ViewModel opens it via a service, not by creating a Window directly.

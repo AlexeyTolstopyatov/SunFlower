@@ -1,4 +1,4 @@
-<UserControl xmlns="https://github.com/avaloniaui"
+﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -12,7 +12,7 @@
         Struct Layout dialog.
         Reinterprets selected bytes as a packed struct described by a JSONC template.
         Left side -> template editor; right side -> field name/offset/type/size/value table.
-        Toolkit: FlowerReflection API / BinaryReaderExtension (SunFlower.Abstractions).
+        Toolkit: FlowerReflection API / BinaryReaderExtension (Sunflower.Abstractions).
     -->
     <StackPanel
         Margin="10">

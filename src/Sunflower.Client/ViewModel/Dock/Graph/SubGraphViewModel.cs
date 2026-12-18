@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // The SubGraphViewModel.cs represents a graph subgraph (group) view model.
 // A subgraph is a container for nodes; it is rendered by AvaloniaGraphControl

@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 // This module represents a complete IA32(e) decoder which uses
 // various external sources to disassemble instruction byte array.

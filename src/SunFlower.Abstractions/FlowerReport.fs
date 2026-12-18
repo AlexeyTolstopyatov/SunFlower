@@ -1,8 +1,8 @@
-﻿namespace SunFlower.Abstractions
+﻿namespace Sunflower.Abstractions
 
 open System
 open System.Text
-// SunFlower datatypes declared like machine word sizes
+// Sunflower datatypes declared like machine word sizes
 //      :1 | BYTE   | byte/sbyte   |
 //      :2 | WORD   | UInt16/Int16 |
 //      :4 | DWORD  | UInt32/Int32 |

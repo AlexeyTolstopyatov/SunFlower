@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // WindowService opens new windows from ViewModel without View reference.

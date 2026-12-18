@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // GoToAddressDialogViewModel - ViewModel for "Go to Address" dialog window.
 // Allows navigating to a specific byte offset in HexEditor.

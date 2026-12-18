@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 // 
 // The FileInformationLayoutDialogViewModel.cs represents <what?>
 // 
@@ -18,7 +18,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Sunflower.Client.Model;
-using SunFlower.Kernel.Readers;
+using Sunflower.Kernel.Readers;
 
 namespace Sunflower.Client.ViewModel;
 

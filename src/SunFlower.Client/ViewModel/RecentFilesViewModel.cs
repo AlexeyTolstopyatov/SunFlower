@@ -1,4 +1,4 @@
-//
+﻿//
 // CoffeeLake (C) 2026-*
 //
 // RecentFilesViewModel - home page. Shows recent files and plugin status.
@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Sunflower.Client.Service;
-using SunFlower.Kernel.Readers;
+using Sunflower.Kernel.Readers;
 
 namespace Sunflower.Client.ViewModel;
 

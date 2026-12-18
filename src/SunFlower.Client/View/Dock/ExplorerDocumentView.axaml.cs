@@ -1,4 +1,4 @@
-// CoffeeLake (C) 2026-*
+﻿// CoffeeLake (C) 2026-*
 //
 // Code-behind for the Project Explorer: wires drag & drop so a node can be
 // moved into a folder by dropping it on top of that folder.

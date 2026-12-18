@@ -1,4 +1,4 @@
-﻿namespace SunFlower.Kernel.Services
+﻿namespace Sunflower.Kernel.Services
 
 open System
 open System.Data
@@ -6,8 +6,8 @@ open System.IO
 open System.Linq
 open System.Reflection
 open Microsoft.FSharp.Core
-open SunFlower.Kernel
-open SunFlower.Abstractions
+open Sunflower.Kernel
+open Sunflower.Abstractions
 open System.Diagnostics
 //
 // CoffeeLake (C) 2024-2026
@@ -219,7 +219,7 @@ module FlowerCompatibility =
         let list = CorList<FlowerVersionInfo>()
         let major, minor, build = getKernelContract ()
         let kernelVersionInfo =
-            FileVersionInfo.GetVersionInfo(AppContext.BaseDirectory + "SunFlower.Kernel.dll")
+            FileVersionInfo.GetVersionInfo(AppContext.BaseDirectory + "Sunflower.Kernel.dll")
 
         let contracts = CorList<string * Version>()
         // Kernel .NET assembly adds manually now:

@@ -1,0 +1,28 @@
+﻿// CoffeeLake (C) 2026-*
+// 
+// The PluginViewModel.cs represents view model for the PluginView control
+// PluginView shows loaded plugins at the application startup
+// 
+// @local_machine: atvlg
+// @creator: atolstopyatov2017@vk.com
+
+using System;
+using System.Collections.Generic;
+using CommunityToolkit.Mvvm.ComponentModel;
+using Sunflower.Client.Service;
+using Sunflower.Kernel.Services;
+
+namespace Sunflower.Client.ViewModel;
+
+public partial class PluginViewModel : ObservableObject
+{
+    [ObservableProperty] private IReadOnlyList<FlowerVersionInfo> _assemblies;
+
+    public PluginViewModel(PluginService? pluginService)
+    {
+        var info = pluginService?.GetVersionInfo() ??
+                   throw new NullReferenceException("Plugins service can't be not null!");
+
+        Assemblies = info;
+    }
+}

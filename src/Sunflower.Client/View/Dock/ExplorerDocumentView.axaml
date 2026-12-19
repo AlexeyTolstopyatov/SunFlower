@@ -1,0 +1,103 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:dock="clr-namespace:Sunflower.Client.ViewModel.Dock"
+             xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="500"
+             d:DesignWidth="220"
+             x:Name="Root"
+             x:Class="Sunflower.Client.View.Dock.ExplorerDocumentView"
+             x:DataType="dock:ExplorerDocumentViewModel">
+    <Border
+        Margin="5"
+        CornerRadius="10"
+        Padding="10">
+        <Grid RowDefinitions="Auto,*">
+            <ProgressBar
+                Grid.Row="0"
+                Height="3"
+                IsIndeterminate="True"
+                IsVisible="{Binding IsBusy}" />
+
+            <TreeView
+                Grid.Row="1"
+                x:Name="ProjectTree"
+                BorderBrush="Transparent"
+                Background="Transparent"
+                ItemsSource="{Binding ProjectFiles}"
+                SelectedItem="{Binding SelectedFile, Mode=TwoWay}">
+                <TreeView.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem
+                            Header="New File"
+                            Command="{Binding CreateFileCommand}"
+                            CommandParameter="{Binding #ProjectTree.SelectedItem}">
+                            <MenuItem.Icon>
+                                <Image Source="/Assets/fadd48.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem
+                            Header="New Folder"
+                            Command="{Binding CreateFolderCommand}"
+                            CommandParameter="{Binding #ProjectTree.SelectedItem}">
+                            <MenuItem.Icon>
+                                <Image Source="/Assets/dir48.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <Separator />
+                        <MenuItem
+                            Header="Rename"
+                            Command="{Binding RenameCommand}"
+                            CommandParameter="{Binding #ProjectTree.SelectedItem}">
+                            <MenuItem.Icon>
+                                <Image Source="/Assets/edit48.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem
+                            Header="Delete"
+                            Command="{Binding DeleteCommand}"
+                            CommandParameter="{Binding #ProjectTree.SelectedItem}">
+                            <MenuItem.Icon>
+                                <Image Source="/Assets/delete48.png" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                    </ContextMenu>
+                </TreeView.ContextMenu>
+                <TreeView.ItemTemplate>
+                    <TreeDataTemplate
+                        x:DataType="vm:ProjectFileViewModel"
+                        ItemsSource="{Binding Children}">
+                        <Grid
+                            ColumnDefinitions="20,4,Auto"
+                            Margin="2,1"
+                            Background="Transparent"
+                            DragDrop.AllowDrop="True"
+                            DragDrop.DragOver="OnItemDragOver"
+                            DragDrop.Drop="OnItemDrop"
+                            PointerPressed="OnItemPointerPressed"
+                            PointerMoved="OnItemPointerMoved">
+                            <Image
+                                Grid.Column="0"
+                                Width="16"
+                                Height="16"
+                                Source="{Binding IconPath, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBlock
+                                Grid.Column="2"
+                                Text="{Binding FileName}"
+                                VerticalAlignment="Center">
+                                <Interaction.Behaviors>
+                                    <EventTrigger EventName="DoubleTapped">
+                                        <InvokeCommandAction
+                                            Command="{Binding #Root.((dock:ExplorerDocumentViewModel)DataContext).OpenSelectedFileCommand}" />
+                                    </EventTrigger>
+                                </Interaction.Behaviors>
+                            </TextBlock>
+                        </Grid>
+                    </TreeDataTemplate>
+                </TreeView.ItemTemplate>
+            </TreeView>
+        </Grid>
+    </Border>
+</UserControl>

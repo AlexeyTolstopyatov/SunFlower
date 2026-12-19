@@ -1,0 +1,72 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
+             mc:Ignorable="d"
+             d:DesignWidth="480" d:DesignHeight="360"
+             x:Class="Sunflower.Client.View.PluginInvokeDialogView"
+             x:DataType="{x:Type vm:PluginInvokeDialogViewModel}">
+    <StackPanel Spacing="12" MinWidth="420" MaxWidth="640">
+        <TextBlock
+            TextWrapping="Wrap">
+            <Run
+                Text="{CompiledBinding Title, StringFormat={}Some details to run {0}}"
+                FontWeight="SemiBold">
+            </Run>
+            <LineBreak/>
+            
+            <Run
+                Foreground="{DynamicResource Secondary
+                TextBrush}">
+                Sunflower Kernel needs little more details to execute plugin
+                If parameters are optional you can stay it and click "OK" button
+            </Run>
+        </TextBlock>
+        <ScrollViewer 
+            MaxHeight="320">
+            <ItemsControl 
+                ItemsSource="{Binding Rows}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate 
+                        x:DataType="{x:Type vm:PluginInputRowViewModel}">
+                        <StackPanel 
+                            Spacing="4" 
+                            Margin="0,0,0,10">
+                            <TextBlock 
+                                Text="{Binding Description, FallbackValue='(no description provided)'}"
+                                Foreground="{DynamicResource SecondaryTextBrush}" />
+                            <Grid 
+                                ColumnSpacing="10"
+                                ColumnDefinitions="Auto,*,Auto,Auto">
+                                <TextBlock 
+                                    Text="{Binding Label}" 
+                                    FontWeight="DemiBold" />
+                                <TextBox 
+                                    Grid.Column="1"
+                                    Text="{Binding Value, Mode=TwoWay}"
+                                    Watermark="{Binding Label, FallbackValue='label'}" />
+                                <Button 
+                                    Grid.Column="2"
+                                    IsVisible="{Binding CanBrowse}"
+                                    Command="{Binding BrowseCommand}"
+                                    Content="Browse" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    Text="(optional)"
+                                    IsVisible="{Binding IsOptional}"
+                                    Foreground="{DynamicResource SecondaryTextBrush}"/>
+                            </Grid>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button MinWidth="80" Command="{Binding AcceptCommand}">OK</Button>
+            <Button MinWidth="80" Command="{Binding CancelCommand}">Cancel</Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

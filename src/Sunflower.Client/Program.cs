@@ -18,8 +18,13 @@ internal class Program
     // Avalonia configuration, don't remove; also used by visual designer.
     public static AppBuilder BuildAvaloniaApp()
     {
+        var x11 = new X11PlatformOptions() 
+        {
+            OverlayPopups = true,
+        };
         return AppBuilder.Configure<App>()
             .UsePlatformDetect()
+            .With(x11)
             .WithInterFont()
             .LogToTrace();
     }

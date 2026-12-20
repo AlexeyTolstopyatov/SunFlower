@@ -22,7 +22,7 @@ using Sunflower.Kernel.Readers;
 
 namespace Sunflower.Client.ViewModel;
 
-public partial class FileInformationLayoutDialogViewModel(string path) : DialogViewModel
+public partial class FileInformationLayoutDialogViewModel(string path, Font font) : DialogViewModel(font)
 {
     [ObservableProperty] private FlowerFileInfo? _flowerFileInfo = FlowerBinarySeeker.Get(path);
 

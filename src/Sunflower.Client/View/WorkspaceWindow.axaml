@@ -1,4 +1,4 @@
-﻿<Window xmlns="https://github.com/avaloniaui"
+<Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -10,13 +10,14 @@
         x:Class="Sunflower.Client.View.WorkspaceWindow"
         Icon="/Assets/app48.png"
         Title="Sunflower Workspace"
-        TransparencyLevelHint="Mica, AcrylicBlur, Blur, None"
-        Background="Transparent"
-        ExtendClientAreaToDecorationsHint="False"
+        Background="{DynamicResource RegionBrush}"
         TransparencyBackgroundFallback="Transparent"
         ExtendClientAreaChromeHints="Default"
         FontFamily="SegoeUI"
         FontSize="12"
+        WindowStartupLocation="CenterScreen"
+        Width="1800"
+        Height="1024"
         x:DataType="{x:Type vm:DockWorkspaceViewModel}"
         Closing="OnClosing">
     <NativeMenu.Menu>
@@ -32,14 +33,14 @@
                             Header="Save Project" 
                             Command="{Binding SaveProjectCommand}" Gesture="Ctrl+S" />
                         <NativeMenuItem 
-                            Header="Save Project As..." 
+                            Header="Save Project As" 
                             Command="{Binding SaveProjectAsCommand}" Gesture="Ctrl+Shift+S" />
                         <NativeMenuItemSeparator />
                         <NativeMenuItem 
-                            Header="Import File..." 
+                            Header="Import File" 
                             Command="{Binding ImportFileCommand}" />
                         <NativeMenuItem 
-                            Header="Attach Source..." 
+                            Header="Attach Source" 
                             Command="{Binding AttachSourceCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
@@ -48,14 +49,14 @@
                 <NativeMenuItem.Menu>
                     <NativeMenu>
                         <NativeMenuItem 
-                            Header="Export Selected File..." 
+                            Header="Export Selected File" 
                             Command="{Binding ExportSelectedFileCommand}" />
                         <NativeMenuItem 
-                            Header="Rename Selected File..." 
+                            Header="Rename Selected File" 
                             Command="{Binding RenameSelectedFileCommand}" />
                         <NativeMenuItemSeparator />
                         <NativeMenuItem 
-                            Header="File Information..." 
+                            Header="File Information" 
                             Command="{Binding ShowFileInformationCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
@@ -64,17 +65,17 @@
                 <NativeMenuItem.Menu>
                     <NativeMenu>
                         <NativeMenuItem
-                            Header="Jump At..." 
+                            Header="Jump At" 
                             Command="{Binding JumpAtCommand}" />
                         <NativeMenuItemSeparator />
                         <NativeMenuItem 
-                            Header="Disassemble Selection..." 
+                            Header="Disassemble Selection" 
                             Command="{Binding DisassembleSelectionCommand}" />
                         <NativeMenuItem 
-                            Header="Struct Layout..." 
+                            Header="Struct Layout" 
                             Command="{Binding StructLayoutCommand}" />
                         <NativeMenuItem 
-                            Header="Bytes Converter..." 
+                            Header="Bytes Converter" 
                             Command="{Binding BytesConverterCommand}" />
                         <NativeMenuItemSeparator />
                         <NativeMenuItem 
@@ -96,7 +97,8 @@
             DockPanel.Dock="Top" 
             Height="32" 
             ColumnDefinitions="Auto,*">
-            <NativeMenuBar IsVisible="{Binding $parent[Window].(NativeMenu.IsNativeMenuExported), Converter={x:Static BoolConverters.Not}}" />
+            <NativeMenuBar 
+                IsVisible="{Binding $parent[Window].(NativeMenu.IsNativeMenuExported), Converter={x:Static BoolConverters.Not}}" />
             <Border 
                 PointerPressed="InputElement_OnPointerPressed"
                 Grid.Column="1" 
@@ -164,6 +166,9 @@
                     MaxHeight="1200"
                     MaxWidth="1024"
                     Padding="20"
+                    Background="{DynamicResource IslandBackgroundBrush}"
+                    BorderBrush="{DynamicResource SystemAccentColor}"
+                    CornerRadius="5"
                     SizeChanged="DialogPresenterSizeChanged"
                     x:Name="DialogPresenter" />
             </Popup>

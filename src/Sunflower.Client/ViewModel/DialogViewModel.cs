@@ -10,12 +10,14 @@
 // @creator: atolstopyatov2017@vk.com
 
 using CommunityToolkit.Mvvm.ComponentModel;
+using Sunflower.Client.Model;
 using Sunflower.Client.Service;
 
 namespace Sunflower.Client.ViewModel;
 
-public class DialogViewModel : ObservableObject
+public partial class DialogViewModel(Font fontBlock) : ObservableObject
 {
-    // TODO: virtial AcceptCommand/CancelCommand
     public DialogService? DialogService { get; set; }
+
+    [ObservableProperty] private Font _fontBlock = fontBlock;
 }

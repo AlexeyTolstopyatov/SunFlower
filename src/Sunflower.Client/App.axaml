@@ -8,7 +8,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <!-- Application metadata -->
-            <system:String x:Key="AppVersion">5.0.0-rc</system:String>
+            <system:String x:Key="AppVersion">5.0.0</system:String>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="/Drawing/CloudsBrush.axaml" />
             </ResourceDictionary.MergedDictionaries>

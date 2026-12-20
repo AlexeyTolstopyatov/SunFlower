@@ -8,6 +8,8 @@
 // @creator: atolstopyatov2017@vk.com
 
 using Avalonia.Controls;
+using AvaloniaEdit.TextMate;
+using TextMateSharp.Grammars;
 
 namespace Sunflower.Client.View;
 
@@ -16,5 +18,17 @@ public partial class StructLayoutDialogView : UserControl
     public StructLayoutDialogView()
     {
         InitializeComponent();
+        var registryOptions = new RegistryOptions(App.ThemeService.TextEditorVariant);
+        var tm = TemplateTextBox.InstallTextMate(registryOptions);
+
+        var language = registryOptions.GetLanguageByExtension(".jsonc")
+                       ?? registryOptions.GetLanguageByExtension(".json");
+
+        if (language is not null)
+        {
+            var scopeName = registryOptions.GetScopeByLanguageId(language.Id);
+            tm.SetGrammar(scopeName);
+        }
+        TemplateTextBox.UpdateLayout();
     }
 }

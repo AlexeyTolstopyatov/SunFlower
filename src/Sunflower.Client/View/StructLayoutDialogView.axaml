@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
+             xmlns:avaloniaEdit="https://github.com/avaloniaui/avaloniaedit"
              mc:Ignorable="d"
              d:DesignWidth="640"
              d:DesignHeight="480"
@@ -32,16 +33,18 @@
                         FontWeight="SemiBold"
                         Margin="0,0,0,5" />
                     <!-- Inherit Text editor settings -->
-                    <TextBox
+                    <avaloniaEdit:TextEditor
+                        x:Name="TemplateTextBox"
                         Padding="10"
-                        VerticalContentAlignment="Top"
-                        Grid.Row="1" x:Name="TemplateTextBox"
-                        Text="{Binding TemplateText, Mode=TwoWay}"
-                        FontFamily="{CompiledBinding FontFamily}"
-                        FontSize="{CompiledBinding FontSize}"
-                        AcceptsReturn="True"
+                        VerticalAlignment="Top"
+                        Document="{CompiledBinding TemplateDocument}"
+                        Grid.Row="1" 
+                        FontFamily="{CompiledBinding FontBlock.Family}"
+                        FontSize="{CompiledBinding FontBlock.Size}"
                         ScrollViewer.VerticalScrollBarVisibility="Auto"
-                        ScrollViewer.HorizontalScrollBarVisibility="Auto" />
+                        ScrollViewer.HorizontalScrollBarVisibility="Auto" >
+                        
+                    </avaloniaEdit:TextEditor>
                     <StackPanel
                         Grid.Row="2"
                         Orientation="Horizontal"
@@ -104,12 +107,20 @@
                                             <Grid
                                                 ColumnDefinitions="150,80,80,60,*"
                                                 Margin="0,2">
-                                                <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="Medium" />
-                                                <TextBlock Grid.Column="1"
-                                                           Text="{Binding Offset, StringFormat='0x{0:X4}'}" />
-                                                <TextBlock Grid.Column="2" Text="{Binding Type}" />
-                                                <TextBlock Grid.Column="3" Text="{Binding Size}" />
-                                                <TextBlock Grid.Column="4" Text="{Binding Value}" FontFamily="Consolas" />
+                                                <TextBlock 
+                                                    Grid.Column="0" 
+                                                    Text="{Binding Name}" 
+                                                    />
+                                                <TextBlock 
+                                                    Grid.Column="1"
+                                                    Text="{Binding Offset, StringFormat='0x{0:X4}'}" />
+                                                <TextBlock Grid.Column="2" 
+                                                    Text="{Binding Type}" />
+                                                <TextBlock Grid.Column="3" 
+                                                    Text="{Binding Size}" />
+                                                <TextBlock 
+                                                    Grid.Column="4" Text="{Binding Value}" 
+                                                    FontFamily="{Binding $parent[UserControl].((vm:StructLayoutDialogViewModel)DataContext).FontBlock.Family}" />
                                             </Grid>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>

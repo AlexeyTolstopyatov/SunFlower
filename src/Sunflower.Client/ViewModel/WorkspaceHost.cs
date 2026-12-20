@@ -8,7 +8,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Media;
 using AvaloniaEdit.Document;
@@ -57,8 +56,7 @@ public sealed class WorkspaceHost : IWorkspaceHost
             .OfType<HexDocumentViewModel>()
             .FirstOrDefault(d => d is { IsActive: true });
 
-        if (hexDoc is not null)
-            hexDoc.JumpToOffset(offset, isRelative: false);
+        hexDoc?.JumpToOffset(offset, isRelative: false);
 
         return Task.CompletedTask;
     }
@@ -94,7 +92,7 @@ public sealed class WorkspaceHost : IWorkspaceHost
             await Console.Error.WriteLineAsync(
                 $"[{nameof(ExecuteFlowerAsync)}] {flower.Instance.Name}: {result.ErrorMessage}");
 
-        // Open the *produced* result file (e.g. <target>_<plugin>.asm),
+        // Open the produced result file (e.g. <target>_<plugin>.asm),
         // not the original target that was analyzed.
         // The view is chosen automatically by file extension/content type,
         // exactly like opening a file from Explorer.
@@ -110,9 +108,10 @@ public sealed class WorkspaceHost : IWorkspaceHost
     private Task OpenTextAsync(string filePath, bool isPermanent = false) =>
         GetOrCreateAsync<TextDocumentViewModel>(filePath, "Text", async doc =>
         {
-            var (family, size) = ReadFontConfigurationBlock(_settings.Current.TextControl);
-            doc.TextFontFamily = new FontFamily(family);
-            doc.TextFontSize = size;
+            var blk = Font.SomeOrDefault(_settings.Current.TextControl);
+            doc.TextFontFamily = new FontFamily(blk.Name!);
+            doc.TextFontSize = blk.Size;
+            
             doc.TextShowLineNumbers = _settings.Current.ShowLineNumbers;
             
             doc.CanDrag = !isPermanent;
@@ -129,9 +128,10 @@ public sealed class WorkspaceHost : IWorkspaceHost
     private Task OpenHexAsync(string filePath, bool isPermanent = false) =>
         GetOrCreateAsync<HexDocumentViewModel>(filePath, "Hex", async doc =>
         {
-            var (family, size) = ReadFontConfigurationBlock(_settings.Current.HexControl);
-            doc.HexFontFamily = new FontFamily(family);
-            doc.HexFontSize = size;
+            var blk = Font.SomeOrDefault(_settings.Current.HexControl);
+            
+            doc.HexFontFamily = new FontFamily(blk.Name!);
+            doc.HexFontSize = blk.Size;
 
             doc.ShowOffsetColumn = _settings.Current.HexShowOffsetColumn;
             doc.ShowHexColumn = _settings.Current.HexShowHexColumn;
@@ -251,11 +251,6 @@ public sealed class WorkspaceHost : IWorkspaceHost
         return doc;
     }
 
-    public static (string Family, double Size) ReadFontConfigurationBlock(Font? cfg)
-    {
-        return (cfg?.Family ?? "Consolas", cfg?.Size > 0 ? cfg.Size : 13.0);
-    }
-
     private void OnSettingsChanged()
     {
         var docs = _contentDock.VisibleDockables;
@@ -266,9 +261,10 @@ public sealed class WorkspaceHost : IWorkspaceHost
 
         foreach (var doc in docs.OfType<HexDocumentViewModel>())
         {
-            var hex = current.HexControl;
-            doc.HexFontFamily = new FontFamily(hex?.Family ?? "Consolas");
-            doc.HexFontSize = hex?.Size > 0 ? hex.Size : 16;
+            var hex = Font.SomeOrDefault(_settings.Current.HexControl);
+            
+            doc.HexFontFamily = new FontFamily(hex.Name!);
+            doc.HexFontSize = hex.Size;
 
             doc.ShowOffsetColumn = current.HexShowOffsetColumn;
             doc.ShowHexColumn = current.HexShowHexColumn;
@@ -280,7 +276,7 @@ public sealed class WorkspaceHost : IWorkspaceHost
         foreach (var doc in docs.OfType<TextDocumentViewModel>())
         {
             var text = current.TextControl;
-            doc.TextFontFamily = new FontFamily(text?.Family ?? "Droid Sans Mono");
+            doc.TextFontFamily = new FontFamily(text?.Name ?? "Droid Sans Mono");
             doc.TextFontSize = text?.Size > 0 ? text.Size : 13;
             doc.TextShowLineNumbers = current.ShowLineNumbers;
         }

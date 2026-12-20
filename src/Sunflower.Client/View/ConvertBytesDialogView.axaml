@@ -4,8 +4,8 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
              mc:Ignorable="d"
-             x:Class="Sunflower.Client.View.BytesDialogView"
-             x:DataType="{x:Type vm:BytesDialogViewModel}">
+             x:Class="Sunflower.Client.View.ConvertBytesDialogView"
+             x:DataType="{x:Type vm:ConvertBytesDialogViewModel}">
     <!--
         Bytes converter dialog.
         Left side  -> hex dump of the selected bytes
@@ -40,8 +40,8 @@
                         VerticalContentAlignment="Top"
                         Padding="10"
                         Text="{Binding HexDump}"
-                        FontFamily="{CompiledBinding Font}"
-                        FontSize="{CompiledBinding Size}"
+                        FontFamily="{CompiledBinding FontBlock.Family}"
+                        FontSize="{CompiledBinding FontBlock.Size}"
                         IsReadOnly="True"
                         AcceptsReturn="True"
                         ScrollViewer.VerticalScrollBarVisibility="Auto"

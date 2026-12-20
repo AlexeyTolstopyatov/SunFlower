@@ -1,6 +1,6 @@
 ﻿// CoffeeLake (C) 2026-*
 //
-// ExecuteDialogView.axaml.cs - view for the Command Palette.
+// CommandPaletteDialogView.axaml.cs - view for the Command Palette.
 //
 // @local_machine: atvlg
 // @creator: atolstopyatov2017@vk.com
@@ -12,9 +12,9 @@ using Sunflower.Client.ViewModel;
 
 namespace Sunflower.Client.View;
 
-public partial class ExecuteDialogView : UserControl
+public partial class CommandPaletteDialogView : UserControl
 {
-    public ExecuteDialogView()
+    public CommandPaletteDialogView()
     {
         InitializeComponent();
 
@@ -28,7 +28,7 @@ public partial class ExecuteDialogView : UserControl
 
     private void OnLoaded(object? sender, RoutedEventArgs e)
     {
-        if (DataContext is ExecuteDialogViewModel vm)
+        if (DataContext is CommandPaletteDialogViewModel vm)
         {
             vm.Prepare();
             SearchBox.Focus();
@@ -37,7 +37,7 @@ public partial class ExecuteDialogView : UserControl
 
     private void OnKeyDownRouted(object? sender, KeyEventArgs e)
     {
-        if (DataContext is not ExecuteDialogViewModel vm)
+        if (DataContext is not CommandPaletteDialogViewModel vm)
             return;
 
         // ListBox handles arrows itself and syncs the selection back via binding.

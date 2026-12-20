@@ -1,7 +1,7 @@
 ﻿// CoffeeLake (C) 2026-*
 //
 // The CommandPaletteItem.cs represents a single entry of the Command Palette
-// shown by ExecuteDialogView: name, description, optional hotkey and the
+// shown by CommandPaletteDialogView: name, description, optional hotkey and the
 // action invoked when the entry is executed.
 //
 // @local_machine: atvlg

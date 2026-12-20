@@ -1,4 +1,4 @@
-﻿{
+{
   "theme": 0,
   "text_control_theme": 12,
   "text_control": {
@@ -14,5 +14,7 @@
   "hex_show_offset_column": true,
   "hex_show_hex_column": true,
   "hex_show_binary_column": false,
-  "hex_show_ascii_column": true
+  "hex_show_ascii_column": true,
+  "backdrop": 0,
+  "extend_client_area": false
 }

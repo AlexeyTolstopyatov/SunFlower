@@ -5,17 +5,20 @@
              xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
              mc:Ignorable="d"
              d:DesignWidth="400" d:DesignHeight="150"
-             x:Class="Sunflower.Client.View.GoToAddressDialogView"
-             x:DataType="{x:Type vm:GoToAddressDialogViewModel}">
+             x:Class="Sunflower.Client.View.JumpAtDialogView"
+             x:DataType="{x:Type vm:JumpAtDialogViewModel}">
     <UserControl.KeyBindings>
         <KeyBinding
             Gesture="Ctrl+Enter"
             Command="{CompiledBinding SwitchOffsetModeCommand}" />
+        <KeyBinding
+            Gesture="Enter"
+            Command="{CompiledBinding AcceptCommand}"></KeyBinding>
     </UserControl.KeyBindings>
     <StackPanel
         Spacing="10">
         <TextBlock
-            Text="Set Cursor at"
+            Text="Jump At"
             FontSize="16" />
 
         <TextBlock
@@ -64,12 +67,14 @@
                 Text="From current location"
                 FontWeight="DemiBold" />
             <Button
+                TabIndex="2"
                 HotKey="Enter"
                 MinWidth="80"
                 Command="{CompiledBinding AcceptCommand}">
                 OK
             </Button>
             <Button
+                TabIndex="3"
                 HotKey="Escape"
                 MinWidth="80"
                 Command="{CompiledBinding CancelCommand}">

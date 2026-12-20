@@ -1,6 +1,6 @@
 ﻿// CoffeeLake (C) 2026-*
 //
-// The BytesDialogViewModel.cs represents a converter of selected bytes array.
+// The ConvertBytesDialogViewModel.cs represents a converter of selected bytes array.
 // Expecting destination
 //      Integers converting         -> LSB/MSB Int (Decimal)
 //      Integers converting         -> LSB/MSB Int (Hexadecimal)
@@ -17,33 +17,25 @@ using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
-using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Sunflower.Abstractions;
+using Sunflower.Client.Model;
 
 namespace Sunflower.Client.ViewModel;
 
-public sealed partial class BytesDialogViewModel : DialogViewModel
+public sealed partial class ConvertBytesDialogViewModel : DialogViewModel
 {
     private readonly byte[] _bytes;
 
     [ObservableProperty] private string _bytesInfo = string.Empty;
-
-    [ObservableProperty] private FontFamily _font;
-
     [ObservableProperty] private string _hexDump = string.Empty;
-
-    [ObservableProperty] private double _size;
-
     [ObservableProperty] private string _title = "Bytes Converter";
-
-    public BytesDialogViewModel(FontFamily font, double size, byte[]? selectedBytes = null)
+    
+    public ConvertBytesDialogViewModel(Font fontBlk, byte[]? selectedBytes = null) : base(fontBlk)
     {
         _bytes = selectedBytes ?? [];
-        _font = font;
-        _size = size;
-
+        
         UpdateBytesInfo();
         HexDump = BuildHexDump(_bytes);
         BuildFormats();

@@ -5,8 +5,8 @@
              xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
              mc:Ignorable="d"
              d:DesignWidth="380" d:DesignHeight="160"
-             x:Class="Sunflower.Client.View.TextPromptDialogView"
-             x:DataType="vm:TextPromptDialogViewModel">
+             x:Class="Sunflower.Client.View.InputDialogView"
+             x:DataType="vm:InputDialogViewModel">
     <StackPanel Spacing="10">
         <TextBlock Text="{Binding Title}" FontSize="16" />
         <TextBlock Text="{Binding Prompt}" Foreground="{DynamicResource SecondaryTextBrush}" />

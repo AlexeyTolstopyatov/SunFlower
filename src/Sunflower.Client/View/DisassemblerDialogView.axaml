@@ -1,6 +1,7 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
+             xmlns:avaloniaEdit="https://github.com/avaloniaui/avaloniaedit"
              x:Class="Sunflower.Client.View.DisassemblerDialogView"
              x:DataType="{x:Type vm:DisassemblerDialogViewModel}">
     <StackPanel Spacing="10">
@@ -12,7 +13,7 @@
         <!-- Info about input -->
         <TextBlock
             Text="{Binding SourceInfo}"
-            Foreground="{StaticResource SecondaryTextBrush}" />
+            Foreground="{DynamicResource SecondaryTextBrush}" />
 
         <!-- Architecture selection -->
         <Grid ColumnDefinitions="Auto,*">
@@ -32,17 +33,19 @@
             Text="Preview"
             FontWeight="SemiBold" />
         <Border
-            Background="{StaticResource PanelBrush}"
-            BorderBrush="{StaticResource BorderBrush}"
+            Background="{DynamicResource PanelBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
             BorderThickness="1"
             Padding="5">
             <ScrollViewer
                 MaxHeight="300"
                 HorizontalScrollBarVisibility="Auto"
                 VerticalScrollBarVisibility="Auto">
-                <TextBlock
+                <SelectableTextBlock
+                    IsTabStop="False"
                     Text="{Binding DisassemblyResult}"
-                    FontFamily="Consolas" />
+                    FontSize="{Binding FontBlock.Size, UpdateSourceTrigger=PropertyChanged}"
+                    FontFamily="{Binding FontBlock.Family, UpdateSourceTrigger=PropertyChanged}" />
             </ScrollViewer>
         </Border>
 

@@ -9,9 +9,9 @@ using Avalonia.Controls;
 
 namespace Sunflower.Client.View;
 
-public partial class TextPromptDialogView : UserControl
+public partial class InputDialogView : UserControl
 {
-    public TextPromptDialogView()
+    public InputDialogView()
     {
         InitializeComponent();
     }

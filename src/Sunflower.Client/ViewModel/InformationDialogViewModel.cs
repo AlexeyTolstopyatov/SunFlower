@@ -6,8 +6,10 @@
 // @local_machine: atvlg
 // @creator: atolstopyatov2017@vk.com
 
+using Sunflower.Client.Model;
+
 namespace Sunflower.Client.ViewModel;
 
-public class InformationDialogViewModel : DialogViewModel
+public class InformationDialogViewModel(Font font) : DialogViewModel(font)
 {
 }

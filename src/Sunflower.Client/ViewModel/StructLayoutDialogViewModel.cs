@@ -18,10 +18,12 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Avalonia.Controls;
-using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+using AvaloniaEdit.Document;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Sunflower.Client.Model;
 
 namespace Sunflower.Client.ViewModel;
 
@@ -38,53 +40,50 @@ public sealed partial class StructLayoutDialogViewModel : DialogViewModel
 
     private readonly byte[] _bytes;
     private readonly Window? _ownerWindow;
+    private readonly DispatcherTimer _reparseTimer;
+    private bool _isDisposed;
 
     [ObservableProperty] private string _bytesInfo = string.Empty;
-
     [ObservableProperty] private string? _errorMessage;
-
-    [ObservableProperty] private FontFamily _fontFamily;
-
-    [ObservableProperty] private double _fontSize;
-
     [ObservableProperty] private bool _hasError;
-
     [ObservableProperty] private bool _isParsed;
-
-    [ObservableProperty] private string _templateText;
-
+    [ObservableProperty] private TextDocument _templateDocument;
     [ObservableProperty] private string _title = "Struct Layout";
-
     public StructLayoutDialogViewModel(
-        FontFamily? fontFamily,
-        double? fontSize,
+        Font block,
         string? templateText = null,
         Window? ownerWindow = null,
         byte[]? selectedBytes = null
-    )
+    ) : base(block)
     {
-        _fontFamily = fontFamily ?? new FontFamily("Consolas");
-        _fontSize = fontSize ?? 13.0;
-
         _ownerWindow = ownerWindow;
         _bytes = selectedBytes ?? [];
-        _templateText = templateText ?? DefaultTemplate;
-        TemplateText = _templateText;
+
+        _reparseTimer = new DispatcherTimer
+        {
+            Interval = TimeSpan.FromMilliseconds(220)
+        };
+        _reparseTimer.Tick += OnReparseTimerTick;
+
+        _templateDocument = new TextDocument(templateText ?? DefaultTemplate);
+        _templateDocument.Changed += OnDocumentChanged;
+
         UpdateBytesInfo();
         Parse();
     }
 
     public ObservableCollection<StructLayoutField> Fields { get; } = [];
 
-    private static string DefaultTemplate => """
-                                             [
-                                               // This code is an example how the 32-bit integer might be packed
-                                               { "name": "bCaught", "type": "BYTE" },
-                                               { "name": "bCaught", "type": "BYTE" },
-                                               { "name": "wCaught", "type": "WORD" },
-                                               { "name": "dwCaught","type": "DWORD" }
-                                             ]
-                                             """;
+    private static string DefaultTemplate => 
+    """
+     [
+       { "name": "a", "type": "BYTE" },
+       { "name": "b", "type": "BYTE" },
+       { "name": "c", "type": "WORD" },
+       { "name": "d","type": "DWORD" },
+       { "name": "e", "type": "QWORD" }
+     ]
+     """;
 
     private void UpdateBytesInfo()
     {
@@ -92,34 +91,61 @@ public sealed partial class StructLayoutDialogViewModel : DialogViewModel
             ? "No bytes selected"
             : $"Selected bytes: {_bytes.Length} (0x0 .. 0x{_bytes.Length - 1:X})";
     }
-
-    partial void OnTemplateTextChanged(string value)
+    partial void OnTemplateDocumentChanged(TextDocument? oldValue, TextDocument newValue)
     {
-        Parse();
+        if (oldValue is not null)
+            oldValue.Changed -= OnDocumentChanged;
+
+        if (!_isDisposed)
+            newValue.Changed += OnDocumentChanged;
+
+        ScheduleParse();
     }
 
+    private void OnDocumentChanged(object? sender, DocumentChangeEventArgs e)
+    {
+        ScheduleParse();
+    }
+
+    private void ScheduleParse()
+    {
+        if (_isDisposed)
+            return;
+
+        _reparseTimer.Stop();
+        _reparseTimer.Start();
+    }
+
+    private void OnReparseTimerTick(object? sender, EventArgs e)
+    {
+        _reparseTimer.Stop();
+        if (!_isDisposed)
+            Parse();
+    }
+    
     [RelayCommand]
     private void Parse()
     {
-        ErrorMessage = null;
-        HasError = false;
-        Fields.Clear();
+        _reparseTimer.Stop();
 
         if (_bytes.Length == 0)
         {
+            Fields.Clear();
             ErrorMessage = "No bytes selected. Select a byte range first.";
             HasError = true;
             IsParsed = false;
             return;
         }
 
-        var template = ParseTemplate(TemplateText);
+        var template = ParseTemplate(TemplateDocument.Text);
         if (template == null)
         {
+            // Оставляем последние валидные строки в таблице, показываем только ошибку
             IsParsed = false;
             return;
         }
 
+        var parsedFields = new List<StructLayoutField>(template.Length);
         using var stream = new MemoryStream(_bytes);
         using var reader = new BinaryReader(stream);
         var offset = 0;
@@ -136,7 +162,6 @@ public sealed partial class StructLayoutDialogViewModel : DialogViewModel
             }
 
             var (clrType, size) = field;
-
             if (offset + size > _bytes.Length)
             {
                 ErrorMessage = $"Field '{entry.Name}' (offset 0x{offset:X}, size {size}) " +
@@ -167,7 +192,7 @@ public sealed partial class StructLayoutDialogViewModel : DialogViewModel
                 return;
             }
 
-            Fields.Add(new StructLayoutField
+            parsedFields.Add(new StructLayoutField
             {
                 Name = entry.Name,
                 Offset = offset,
@@ -179,8 +204,15 @@ public sealed partial class StructLayoutDialogViewModel : DialogViewModel
             offset += size;
         }
 
+        ErrorMessage = null;
+        HasError = false;
+        Fields.Clear();
+        foreach (var item in parsedFields)
+            Fields.Add(item);
+
         IsParsed = true;
     }
+
 
     private static string FormatValue(object value, int size)
     {
@@ -307,7 +339,8 @@ public sealed partial class StructLayoutDialogViewModel : DialogViewModel
 
         try
         {
-            TemplateText = await File.ReadAllTextAsync(path);
+            TemplateDocument.Text = await File.ReadAllTextAsync(path);
+            Parse();
         }
         catch (Exception ex)
         {
@@ -329,7 +362,7 @@ public sealed partial class StructLayoutDialogViewModel : DialogViewModel
 
         try
         {
-            await File.WriteAllTextAsync(path, TemplateText);
+            await File.WriteAllTextAsync(path, TemplateDocument.Text);
         }
         catch (Exception ex)
         {
@@ -382,17 +415,31 @@ public sealed partial class StructLayoutDialogViewModel : DialogViewModel
         }
     }
 
+    private void Cleanup()
+    {
+        if (_isDisposed)
+            return;
+
+        _isDisposed = true;
+        _reparseTimer.Stop();
+        _reparseTimer.Tick -= OnReparseTimerTick;
+        TemplateDocument.Changed -= OnDocumentChanged;
+    }
+
     [RelayCommand]
     private void Accept()
     {
+        Cleanup();
         DialogService?.CloseDialog(true);
     }
 
     [RelayCommand]
     private void Cancel()
     {
+        Cleanup();
         DialogService?.CloseDialog(false);
     }
+
 
     public sealed class StructLayoutField
     {

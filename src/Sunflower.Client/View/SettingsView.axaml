@@ -1,4 +1,4 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
+<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -75,6 +75,37 @@
                             Grid.Column="1"
                             Content="Animated"
                             IsChecked="{CompiledBinding DialogAnimationEnabled, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid
+                        ColumnDefinitions="90, 160">
+                        <TextBlock
+                            Grid.Column="0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Text="Backdrop" />
+                        <ComboBox
+                            Grid.Column="1"
+                            Margin="5"
+                            Width="150"
+                            SelectedIndex="{CompiledBinding Backdrop, Mode=TwoWay}">
+                            <ComboBoxItem Content="None" />
+                            <ComboBoxItem Content="Mica" />
+                            <ComboBoxItem Content="Acrylic" />
+                            <ComboBoxItem Content="Blur" />
+                        </ComboBox>
+                    </Grid>
+                    <Grid
+                        ColumnDefinitions="90, 160">
+                        <TextBlock
+                            Grid.Column="0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Text="Window" />
+                        <CheckBox
+                            Margin="5"
+                            Grid.Column="1"
+                            Content="Extend client area"
+                            IsChecked="{CompiledBinding ExtendClientArea, Mode=TwoWay}" />
                     </Grid>
                     <Grid
                         ColumnDefinitions="90, 160">

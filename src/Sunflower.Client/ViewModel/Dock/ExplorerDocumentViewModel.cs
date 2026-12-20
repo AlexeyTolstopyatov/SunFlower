@@ -304,8 +304,8 @@ public partial class ExplorerDocumentViewModel : FileDocument
         if (DialogService is null)
             return null;
 
-        return await DialogService.ShowDialogAsync<TextPromptDialogViewModel, string?>(
-            new TextPromptDialogViewModel(title, prompt, initial));
+        return await DialogService.ShowDialogAsync<InputDialogViewModel, string?>(
+            new InputDialogViewModel(Font.SomeOrDefault(Font.SystemFont()), title, prompt, initial));
     }
 
     private async Task<bool> ConfirmAsync(string title, string message)
@@ -314,7 +314,7 @@ public partial class ExplorerDocumentViewModel : FileDocument
             return false;
 
         return await DialogService.ShowDialogAsync<YesNoDialogViewModel, bool?>(
-            new YesNoDialogViewModel(title, message)) ?? false;
+            new YesNoDialogViewModel(Font.SystemFont(), title, message)) ?? false;
     }
 
     private async Task ReportErrorAsync(Exception ex)
@@ -322,7 +322,7 @@ public partial class ExplorerDocumentViewModel : FileDocument
         await Console.Error.WriteLineAsync($"[Explorer] {ex.Message}");
         if (DialogService is not null)
         {
-            var vm = new YesNoDialogViewModel("Project Explorer", ex.Message)
+            var vm = new YesNoDialogViewModel(Font.SystemFont(), "Project Explorer", ex.Message)
             {
                 ConfirmButtonText = "OK",
                 CancelButtonText = "OK",

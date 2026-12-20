@@ -11,6 +11,7 @@
         Icon="/Assets/sunflower256.png"
         Background="{StaticResource RegionBrush}"
         Title="Sunflower"
+        FontFamily="SegoeUI"
         Closing="OnClosing">
     <Grid
         Background="{StaticResource CloudTileBrush}"
@@ -28,10 +29,11 @@
                     Source="/Assets/sunflower256.png"
                     Width="64" />
                 <StackPanel Margin="10,30" Grid.Column="1">
-                    <TextBlock Text="Sunflower" />
+                    <TextBlock 
+                        Text="Sunflower" />
                     <TextBlock
                         Foreground="{StaticResource SecondaryTextBrush}"
-                        Text="{StaticResource AppVersion}" />
+                        Text="{CompiledBinding Version, FallbackValue={StaticResource AppVersion}}" />
                 </StackPanel>
             </Grid>
 
@@ -57,6 +59,8 @@
                         <Image Source="/Assets/dir48.png"/>
                         <TextBlock
                             Grid.Column="1"
+                            FontFamily="SegoeUI"
+                            FontSize="12"
                             Text="Recent">
                         </TextBlock>
                     </Grid>
@@ -78,6 +82,8 @@
                         <Image Source="/Assets/app48.png"/>
                         <TextBlock
                             Grid.Column="1"
+                            FontFamily="SegoeUI"
+                            FontSize="12"
                             Text="Import">
                         </TextBlock>
                     </Grid>
@@ -99,6 +105,8 @@
                         <Image Source="/Assets/open48.png"/>
                         <TextBlock
                             Grid.Column="1"
+                            FontFamily="SegoeUI"
+                            FontSize="12"
                             Text="Restore">
                         </TextBlock>
                     </Grid>
@@ -120,6 +128,8 @@
                         <Image Source="/Assets/convert48.png"/>
                         <TextBlock
                             Grid.Column="1"
+                            FontFamily="SegoeUI"
+                            FontSize="12"
                             Text="Settings">
                         </TextBlock>
                     </Grid>
@@ -140,6 +150,8 @@
                         ColumnDefinitions="16, *">
                         <Image Source="/Assets/sunflower256.png"/>
                         <TextBlock
+                            FontFamily="SegoeUI"
+                            FontSize="12"
                             Grid.Column="1"
                             Text="Flowers">
                         </TextBlock>

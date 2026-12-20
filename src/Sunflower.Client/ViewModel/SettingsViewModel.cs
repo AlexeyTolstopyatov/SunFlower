@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The SettingsViewModel.cs represents <what?>
 // 
@@ -46,13 +46,13 @@ public partial class SettingsViewModel : ObservableObject
 
     public string? HexFontFamily
     {
-        get => Settings.HexControl?.Family;
+        get => Settings.HexControl?.Name;
         set
         {
             if (Settings.HexControl is null)
                 Settings.HexControl = new Font(value ?? "Consolas", Settings.HexControl?.Size ?? 16);
             else
-                Settings.HexControl.Family = value;
+                Settings.HexControl.Name = value;
 
             OnPropertyChanged();
             _settingsService.NotifySettingsChanged();
@@ -80,13 +80,13 @@ public partial class SettingsViewModel : ObservableObject
 
     public string? TextFontFamily
     {
-        get => Settings.TextControl?.Family;
+        get => Settings.TextControl?.Name;
         set
         {
             if (Settings.TextControl is null)
                 Settings.TextControl = new Font(value ?? "Droid Sans Mono", Settings.TextControl?.Size ?? 13);
             else
-                Settings.TextControl.Family = value;
+                Settings.TextControl.Name = value;
 
             OnPropertyChanged();
             _settingsService.NotifySettingsChanged();
@@ -164,6 +164,18 @@ public partial class SettingsViewModel : ObservableObject
         set { Settings.CommandPaletteHotkey = value; OnPropertyChanged(); _settingsService.NotifySettingsChanged(); }
     }
 
+    public WindowBackdrop Backdrop
+    {
+        get => Settings.Backdrop;
+        set { Settings.Backdrop = value; OnPropertyChanged(); _settingsService.NotifySettingsChanged(); }
+    }
+
+    public bool ExtendClientArea
+    {
+        get => Settings.ExtendClientArea;
+        set { Settings.ExtendClientArea = value; OnPropertyChanged(); _settingsService.NotifySettingsChanged(); }
+    }
+
     public bool TextShowLineNumbers
     {
         get => Settings.ShowLineNumbers;
@@ -209,7 +221,7 @@ public partial class SettingsViewModel : ObservableObject
         FirstCacheCleared = true;
 
         Message = "Cache is removed!";
-        await Task.Delay(500);
+        await Task.Delay(1000);
         
         Message = string.Empty;
     }

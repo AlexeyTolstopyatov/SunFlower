@@ -1,6 +1,6 @@
 ﻿// CoffeeLake (C) 2026-*
 // 
-// GoToAddressDialogViewModel - ViewModel for "Go to Address" dialog window.
+// JumpAtDialogViewModel - ViewModel for "Go to Address" dialog window.
 // Allows navigating to a specific byte offset in HexEditor.
 // 
 // @local_machine: atvlg
@@ -9,6 +9,7 @@
 using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Sunflower.Client.Model;
 
 namespace Sunflower.Client.ViewModel;
 
@@ -19,14 +20,11 @@ public enum OffsetBase
     Octal
 }
 
-public partial class GoToAddressDialogViewModel(ulong maxAddress) : DialogViewModel
+public partial class JumpAtDialogViewModel(ulong maxAddress, Font font) : DialogViewModel(font)
 {
     [ObservableProperty] private string _addressInput = string.Empty;
-
     [ObservableProperty] private string _errorMessage = string.Empty;
-
-    [ObservableProperty] private bool _isRelativeOffset;
-
+    [ObservableProperty] private bool _isRelativeOffset = true;
     [ObservableProperty] private OffsetBase _offsetBase;
 
     public ulong MaxAddress { get; } = maxAddress;

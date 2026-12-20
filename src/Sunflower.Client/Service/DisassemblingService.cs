@@ -10,7 +10,6 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using Sunflower.Dasm;
-using Sunflower.Dasm.Intel.Core;
 using Sunflower.Dasm.Managed;
 
 namespace Sunflower.Client.Service;
@@ -42,7 +41,7 @@ public class DisassemblingService(WorkspaceService workspaceService)
         }
     }
 
-    private static string FormatDescriptors(ManagedInstructionDescriptor[] descriptors, IsaType arch)
+    private static string FormatDescriptors(ManagedInstructionDescriptor[]? descriptors, IsaType arch)
     {
         if (descriptors is null || descriptors.Length == 0)
             return "; (no instructions decoded)";
@@ -50,9 +49,6 @@ public class DisassemblingService(WorkspaceService workspaceService)
         var sb = new StringBuilder();
         foreach (var instr in descriptors)
         {
-            if (instr is null)
-                continue;
-
             var operands = instr.Operands is null || instr.Operands.Length == 0
                 ? string.Empty
                 : string.Join(", ", instr.Operands.Select(op => OperandFormatting.FormatOperand(arch, instr.Offset, op)));

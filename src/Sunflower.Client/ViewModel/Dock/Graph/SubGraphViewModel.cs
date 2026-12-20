@@ -4,7 +4,6 @@
 // A subgraph is a container for nodes; it is rendered by AvaloniaGraphControl
 // as an MSAGL Subgraph whose label is a TextSticker.
 
-using System;
 using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Sunflower.Client.ViewModel.Dock.Graph;

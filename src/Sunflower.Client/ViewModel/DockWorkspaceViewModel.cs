@@ -7,7 +7,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Collections.ObjectModel;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -166,7 +165,7 @@ public partial class DockWorkspaceViewModel : ObservableObject
             items.Add(new CommandPaletteItem
             {
                 Parameter = "Hex",
-                Name = "Jump At...",
+                Name = "Jump At",
                 Description = "Jump to a specific byte offset in the Hex editor",
                 Action = async () => await PaletteJumpAtASync(hexDoc)
             });
@@ -193,7 +192,7 @@ public partial class DockWorkspaceViewModel : ObservableObject
                 items.Add(new CommandPaletteItem
                 {
                     Parameter = "$Hex",
-                    Name = "Disassemble Selection...",
+                    Name = "Inline Disassemble Selection",
                     Description = $"Disassemble [{selectedBytes.Length} selected bytes]",
                     Action = async () => await PaletteDisassembleSelectionAsync(hexDoc, selectedBytes)
                 });
@@ -201,7 +200,7 @@ public partial class DockWorkspaceViewModel : ObservableObject
                 items.Add(new CommandPaletteItem
                 {
                     Parameter = "$Hex",
-                    Name = "Bytes Converter...",
+                    Name = "Convert Byte Selection",
                     Description = $"Convert [{selectedBytes.Length} selected bytes] to text/integers",
                     Action = async () => await PaletteBytesConverterAsync(hexDoc, selectedBytes)
                 });
@@ -213,9 +212,9 @@ public partial class DockWorkspaceViewModel : ObservableObject
             items.AddRange(_pluginService.FlowerCollection
                 .Select(f => new CommandPaletteItem
                 {
-                    Parameter = "File+$Flower",
+                    Parameter = "File",
                     Name = $"{f.Instance.Name}",
-                    Description = $"Run {f.Instance.Name} on {file.FileName}",
+                    Description = $"Run {f.Instance.Name} for {file.FileName}",
                     Action = async () =>
                     {
                         await RunFlowerAsync(f, file.FullPath);
@@ -226,9 +225,9 @@ public partial class DockWorkspaceViewModel : ObservableObject
         if (items.Count == 0)
             return;
 
-        var vm = new ExecuteDialogViewModel(items);
+        var vm = new CommandPaletteDialogViewModel(Font.SomeOrDefault(_settingsService.Current.TextControl), items);
         vm.Prepare();
-        await _dialogService.ShowDialogAsync<ExecuteDialogViewModel, object?>(vm);
+        await _dialogService.ShowDialogAsync<CommandPaletteDialogViewModel, object?>(vm);
     }
     
     private async Task RunFlowerAsync(FlowerData flower, string path)
@@ -240,7 +239,7 @@ public partial class DockWorkspaceViewModel : ObservableObject
         
         if (unresolved.Length > 0)
         {
-            var vm = new PluginInvokeDialogViewModel(flower, unresolved, ThisWindow);
+            var vm = new PluginInvokeDialogViewModel(flower, unresolved, ThisWindow, Font.SomeOrDefault(_settingsService.Current.TextControl));
             values = await _dialogService.ShowDialogAsync<PluginInvokeDialogViewModel, object[]?>(vm);
             if (values is null)
                 return; // cancelled

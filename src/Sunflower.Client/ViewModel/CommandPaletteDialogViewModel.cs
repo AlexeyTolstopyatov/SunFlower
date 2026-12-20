@@ -1,7 +1,7 @@
 ﻿//
 // CoffeeLake (C) 2026-*
 //
-// ExecuteDialogViewModel - ViewModel for the Command Palette (exactly ExecuteDialogView).
+// CommandPaletteDialogViewModel - ViewModel for the Command Palette (exactly CommandPaletteDialogView).
 // Provides filtering, keyboard navigation and execution of palette entries
 //
 // @local_machine: atvlg
@@ -18,7 +18,7 @@ using Sunflower.Client.Model;
 
 namespace Sunflower.Client.ViewModel;
 
-public partial class ExecuteDialogViewModel : DialogViewModel
+public partial class CommandPaletteDialogViewModel : DialogViewModel
 {
     private readonly List<CommandPaletteItem> _all;
 
@@ -30,7 +30,7 @@ public partial class ExecuteDialogViewModel : DialogViewModel
 
     private int _selectedIndex = -1;
 
-    public ExecuteDialogViewModel(IEnumerable<CommandPaletteItem>? commands = null)
+    public CommandPaletteDialogViewModel(Font font, IEnumerable<CommandPaletteItem>? commands = null) : base(font)
     {
         _all = commands?.ToList() ?? [];
         Filter(string.Empty);

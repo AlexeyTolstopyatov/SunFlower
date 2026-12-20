@@ -4,7 +4,8 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using Sunflower.Abstractions;
+using Avalonia.Media;
+using Sunflower.Client.Model;
 using Sunflower.Client.Service;
 using Sunflower.Client.View;
 using Sunflower.Client.ViewModel;
@@ -19,6 +20,17 @@ public class App : Application
     private static WindowService WindowService { get; } = new(SettingsService);
     public static ThemeService ThemeService { get; private set; } = new();
 
+    public static SolidColorBrush? WorkspaceBrush;
+    
+    /// <summary>
+    /// First registered monotyped font in operating system.
+    /// This field updates at Initialize method.
+    /// </summary>
+    public static readonly Font DefaultFontBlock = new(
+        MonospaceFontExtension.Get(),
+        13.0
+    );
+    
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
@@ -26,13 +38,20 @@ public class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
+        Console.ForegroundColor = ConsoleColor.Green;
+        
         if (IsFileSystemSecured(out var s))
         {
+            Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine(
-                $"File {s} is read-only or doesn't exists. Make it with read-write permissions or create new.");
+                $"File System entry \"{s}\" is read-only or doesn't exists. Make it with read-write permissions or create new.");
+            
+            Console.ResetColor();
             Environment.Exit(-1);
             return;
         }
+        
+        Console.WriteLine("File System Object check was passed");
 
         // All children (windows in the App collection) must change theme by request
         ThemeService = new ThemeService();
@@ -45,7 +64,9 @@ public class App : Application
             SettingsService,
             ThemeService
         );
-
+        
+        Console.WriteLine("Settings callbacks was set");
+        
         // Show the main window first, then initialize plugins/recent files in the
         // background so the UI thread stays responsive during startup.
         _ = InitializeWhenReadyAsync(mainViewModel);
@@ -59,7 +80,9 @@ public class App : Application
 
             desktop.Exit += async (_, _) => { await mainViewModel.OnApplicationExitAsync(); };
         }
-
+        
+        Console.ResetColor();
+        
         base.OnFrameworkInitializationCompleted();
     }
 
@@ -73,8 +96,6 @@ public class App : Application
         try
         {
             await mainViewModel.InitializeAsync();
-            
-             
         }
         catch (Exception ex)
         {
@@ -84,13 +105,14 @@ public class App : Application
 
     /// <summary>
     ///     Necessary files which stores in the root already is recent files collection
-    ///     This is a little but important file 
+    ///     This is a little but important file.
     /// </summary>
     /// <returns></returns>
     private static bool IsFileSystemSecured(out string reason)
     {
         var registry = new FileInfo(Path.Combine(AppContext.BaseDirectory, "Registry", "recent.json"));
         var settings = new FileInfo(Path.Combine(AppContext.BaseDirectory, "Registry", "settings.json"));
+        var ctx = new DirectoryInfo(AppContext.BaseDirectory);
         reason = string.Empty;
 
         if (!registry.Exists || registry.IsReadOnly)
@@ -104,7 +126,7 @@ public class App : Application
             reason = "[Registry/settings.json]";
             return true;
         }
-
+        
         return false;
     }
 }

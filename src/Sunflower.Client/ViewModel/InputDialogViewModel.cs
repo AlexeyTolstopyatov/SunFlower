@@ -1,26 +1,24 @@
 ﻿// CoffeeLake (C) 2026-*
 //
-// TextPromptDialogViewModel - a minimal single-line text input dialog.
+// InputDialogViewModel - a minimal single-line text input dialog.
 //
 // @local_machine: atvlg
 // @creator: atolstopyatov2017@vk.com
 
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Sunflower.Client.Model;
 
 namespace Sunflower.Client.ViewModel;
 
-public partial class TextPromptDialogViewModel : DialogViewModel
+public partial class InputDialogViewModel : DialogViewModel
 {
     [ObservableProperty] private string _title = "Enter value";
-
     [ObservableProperty] private string _prompt = string.Empty;
-
     [ObservableProperty] private string _input = string.Empty;
-
     [ObservableProperty] private string _errorMessage = string.Empty;
 
-    public TextPromptDialogViewModel(string title, string prompt, string initialValue = "")
+    public InputDialogViewModel(Font font, string title, string prompt, string initialValue = "") : base(font)
     {
         Title = title;
         Prompt = prompt;

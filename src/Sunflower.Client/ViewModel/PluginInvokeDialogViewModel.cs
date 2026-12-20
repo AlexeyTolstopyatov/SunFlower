@@ -15,6 +15,7 @@ using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Sunflower.Client.Model;
 using Sunflower.Kernel.Services;
 
 namespace Sunflower.Client.ViewModel;
@@ -22,14 +23,12 @@ namespace Sunflower.Client.ViewModel;
 public partial class PluginInvokeDialogViewModel : DialogViewModel
 {
     private readonly FlowerData _flower;
-
     public string Title { get; }
-
     public ObservableCollection<PluginInputRowViewModel> Rows { get; } = [];
 
     [ObservableProperty] private string _errorMessage = string.Empty;
 
-    public PluginInvokeDialogViewModel(FlowerData flower, FlowerParameter[] unresolved, Window? owner)
+    public PluginInvokeDialogViewModel(FlowerData flower, FlowerParameter[] unresolved, Window? owner, Font font) : base(font)
     {
         _flower = flower;
         Title = flower.Instance.Name;

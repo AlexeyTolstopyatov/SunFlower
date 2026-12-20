@@ -7,28 +7,30 @@
 // @creator: atolstopyatov2017@vk.com
 using System;
 using System.Threading.Tasks;
+using AvaloniaEdit.Document;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Sunflower.Client.Model;
 using Sunflower.Client.Service;
 using Sunflower.Dasm;
-using Sunflower.Dasm.Intel.Core;
 
 namespace Sunflower.Client.ViewModel;
 
 public partial class DisassemblerDialogViewModel : DialogViewModel
 {
     private readonly DisassemblingService _disassemblingService;
-
     [ObservableProperty] private string _disassemblyResult = string.Empty;
-
     [ObservableProperty] private bool _isAllBytesMode;
-
     [ObservableProperty] private bool _isDisassemblyInProgress;
-
     [ObservableProperty] private IsaType _selectedArchitecture;
 
-    public DisassemblerDialogViewModel(byte[]? bytes, int? startOffset, DisassemblingService disassemblingService,
-        IsaType? initialArchitecture = null)
+    public DisassemblerDialogViewModel(
+        Font fontBlk, 
+        byte[]? bytes, 
+        int? startOffset, 
+        DisassemblingService disassemblingService,
+        IsaType? initialArchitecture = null
+    ) : base(fontBlk)
     {
         _disassemblingService = disassemblingService;
 
@@ -38,7 +40,7 @@ public partial class DisassemblerDialogViewModel : DialogViewModel
 
         // Store input bytes
         InputBytes = bytes;
-        StartOffset = startOffset ?? 0; // <-- nullable context is necessary
+        StartOffset = startOffset ?? 0;
 
         IsAllBytesMode = startOffset == null;
     }
@@ -56,7 +58,7 @@ public partial class DisassemblerDialogViewModel : DialogViewModel
     {
         if (InputBytes == null || InputBytes.Length == 0)
         {
-            DisassemblyResult = "; (no input bytes)";
+            DisassemblyResult = "; (no opcode bytes)";
             return;
         }
 
@@ -71,7 +73,7 @@ public partial class DisassemblerDialogViewModel : DialogViewModel
         }
         catch (Exception ex)
         {
-            DisassemblyResult = $"; Error: {ex.Message}";
+            DisassemblyResult = $"; {ex.Message}";
         }
         finally
         {

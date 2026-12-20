@@ -83,8 +83,8 @@ public class SettingsService
                       new SettingsModel();
 
             // Ensure font blocks always have defaults so the UI never binds to null.
-            Current.HexControl ??= new Font("Consolas", 16);
-            Current.TextControl ??= new Font("Droid Sans Mono", 13);
+            Current.HexControl = Font.SomeOrDefault(Current.HexControl);
+            Current.TextControl = Font.SomeOrDefault(Current.TextControl);
         }
         catch (Exception e)
         {

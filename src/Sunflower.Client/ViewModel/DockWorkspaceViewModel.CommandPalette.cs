@@ -11,6 +11,7 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using Sunflower.Client.Model;
 using Sunflower.Client.Service;
 using Sunflower.Client.ViewModel.Dock;
 
@@ -175,7 +176,7 @@ public partial class DockWorkspaceViewModel
 
         try
         {
-            var vm = new FileInformationLayoutDialogViewModel(path);
+            var vm = new FileInformationLayoutDialogViewModel(path, Font.SomeOrDefault(_settingsService.Current.TextControl));
             await vm.LoadAsync();
             
             await _dialogService.ShowDialogAsync<FileInformationLayoutDialogViewModel, object?>(vm);
@@ -194,9 +195,9 @@ public partial class DockWorkspaceViewModel
         try
         {
             var maxAddress = hexDoc.BinaryDocument.Length;
-            var vm = new GoToAddressDialogViewModel(maxAddress);
+            var vm = new JumpAtDialogViewModel(maxAddress, Font.SomeOrDefault(_settingsService.Current.TextControl));
             var result =
-                await _dialogService.ShowDialogAsync<GoToAddressDialogViewModel, (bool IsRelative, ulong Offset)?>(vm);
+                await _dialogService.ShowDialogAsync<JumpAtDialogViewModel, (bool IsRelative, ulong Offset)?>(vm);
 
             if (result is { } r) hexDoc.JumpToOffset(r.Offset, r.IsRelative);
         }
@@ -243,7 +244,7 @@ public partial class DockWorkspaceViewModel
             await Explorer.RefreshAsync();
 
             var newPath = Path.Combine(_workspaceService.CurrentProject.WorkingDirectory, defaultName);
-            await Host.OpenAsync(newPath, false);
+            await Host.OpenAsync(newPath);
         }
         catch (Exception ex)
         {
@@ -257,12 +258,11 @@ public partial class DockWorkspaceViewModel
 
     private async Task PaletteStructLayoutAsync(HexDocumentViewModel _, byte[] selectedBytes)
     {
-        var config = WorkspaceHost.ReadFontConfigurationBlock(_settingsService.Current.TextControl);
+        var config = Font.SomeOrDefault(_settingsService.Current.HexControl);
         try
         {
             var vm = new StructLayoutDialogViewModel(
-                config.Family,
-                config.Size,
+                config,
                 ownerWindow: ThisWindow,
                 selectedBytes: selectedBytes
             );
@@ -278,8 +278,9 @@ public partial class DockWorkspaceViewModel
     {
         try
         {
+            var fontBlk = Font.SomeOrDefault(_settingsService.Current.TextControl);
             var dasmService = new DisassemblingService(_workspaceService);
-            var vm = new DisassemblerDialogViewModel(selectedBytes, 0, dasmService);
+            var vm = new DisassemblerDialogViewModel(fontBlk, selectedBytes, 0, dasmService);
             await _dialogService.ShowDialogAsync<DisassemblerDialogViewModel, object?>(vm);
         }
         catch (Exception ex)
@@ -290,15 +291,14 @@ public partial class DockWorkspaceViewModel
 
     private async Task PaletteBytesConverterAsync(HexDocumentViewModel _, byte[] selectedBytes)
     {
-        var config = WorkspaceHost.ReadFontConfigurationBlock(_settingsService.Current.HexControl);
+        var config = Font.SomeOrDefault(_settingsService.Current.HexControl);
         try
         {
-            var vm = new BytesDialogViewModel(
-                config.Family,
-                config.Size,
+            var vm = new ConvertBytesDialogViewModel(
+                config,
                 selectedBytes
             );
-            await _dialogService.ShowDialogAsync<BytesDialogViewModel, object?>(vm);
+            await _dialogService.ShowDialogAsync<ConvertBytesDialogViewModel, object?>(vm);
         }
         catch (Exception ex)
         {

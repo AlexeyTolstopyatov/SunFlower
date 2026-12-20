@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 //
 // WorkspaceWindow container for the workspace view.
 // ViewModel opens it via a service, not by creating a Window directly.
@@ -9,8 +9,10 @@ using System.Linq;
 using Avalonia.Animation;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Markup.Xaml.MarkupExtensions;
 using Avalonia.Media;
 using Avalonia.Styling;
+using Sunflower.Client.Model;
 using Sunflower.Client.Service;
 using Sunflower.Client.ViewModel;
 
@@ -21,11 +23,13 @@ public partial class WorkspaceWindow : Window
     private readonly Animation _dialogCloseAnimation;
     private readonly Animation _dialogOpenAnimation;
     private readonly SettingsService _settingsService;
+    private IDisposable? _regionBrushBinding;
 
     public WorkspaceWindow(SettingsService settingsService)
     {
         InitializeComponent();
         _settingsService = settingsService;
+        ApplyWindowChrome();
         DialogService = new DialogService(this);
         _dialogOpenAnimation = new Animation
         {
@@ -79,10 +83,45 @@ public partial class WorkspaceWindow : Window
         // Apply the command palette hotkey from settings (default Ctrl+Shift+P).
         UpdateCommandPaletteHotkey();
 
-        // Re-apply when the user changes the hotkey in settings.
+        // Re-apply when the user changes settings live (hotkey + window chrome).
         _settingsService.SettingsChanged += UpdateCommandPaletteHotkey;
+        _settingsService.SettingsChanged += ApplyWindowChrome;
     }
     
+    /// <summary>
+    ///     Applies the backdrop material and client-area chrome hint from settings.
+    ///     Must run before the window is shown.
+    /// </summary>
+    private void ApplyWindowChrome()
+    {
+        TransparencyLevelHint = _settingsService.Current.Backdrop switch
+        {
+            WindowBackdrop.Mica => new[] { WindowTransparencyLevel.Mica },
+            WindowBackdrop.Acrylic => new[] { WindowTransparencyLevel.AcrylicBlur },
+            WindowBackdrop.Blur => new[] { WindowTransparencyLevel.Blur },
+            _ => new[] { WindowTransparencyLevel.None },
+        };
+
+        // None -> theme's RegionBrush (kept as a dynamic resource so it follows
+        // theme changes); any material -> transparent so it shows through.
+        _regionBrushBinding?.Dispose();
+        _regionBrushBinding = null;
+
+        if (_settingsService.Current.Backdrop == WindowBackdrop.None)
+        {
+            _regionBrushBinding = Bind(BackgroundProperty,
+                new DynamicResourceExtension("RegionBrush"));
+        }
+        else
+        {
+            Background = Brushes.Transparent;
+        }
+        
+        ExtendClientAreaToDecorationsHint = _settingsService.Current.ExtendClientArea;
+        
+        //UpdateLayout();
+    }
+
     public DialogService DialogService { get; }
 
     private bool IsDialogAnimationEnabled => _settingsService.Current.DialogAnimationEnabled;
@@ -160,6 +199,8 @@ public partial class WorkspaceWindow : Window
         }
         
         _settingsService.SettingsChanged -= UpdateCommandPaletteHotkey;
+        _settingsService.SettingsChanged -= ApplyWindowChrome;
+        _regionBrushBinding?.Dispose();
     }
 
     private void DialogContainerClosed(object? sender, EventArgs e)
@@ -203,7 +244,7 @@ public partial class WorkspaceWindow : Window
             return;
 
         var flowersItem = menu.Items.OfType<NativeMenuItem>().FirstOrDefault(i => i.Header == "Flowers");
-        if (flowersItem?.Menu is not { } flowersMenu)
+        if (flowersItem?.Menu is not {} flowersMenu)
             return;
 
         flowersMenu.Items.Clear();

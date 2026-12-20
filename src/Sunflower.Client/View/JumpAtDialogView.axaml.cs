@@ -1,6 +1,6 @@
 ﻿// CoffeeLake (C) 2026-*
 // 
-// The BytesDialogView.axaml.cs represents <what?>
+// JumpAtDialogView.axaml.cs
 // 
 // @local_machine: atvlg
 // @creator: atolstopyatov2017@vk.com
@@ -9,9 +9,9 @@ using Avalonia.Controls;
 
 namespace Sunflower.Client.View;
 
-public partial class BytesDialogView : UserControl
+public partial class JumpAtDialogView : UserControl
 {
-    public BytesDialogView()
+    public JumpAtDialogView()
     {
         InitializeComponent();
     }

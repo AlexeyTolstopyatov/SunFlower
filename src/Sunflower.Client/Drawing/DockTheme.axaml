@@ -1,8 +1,7 @@
 ﻿<Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:dock="clr-namespace:Dock.Avalonia.Controls;assembly=Dock.Avalonia"
-        xmlns:dps="clr-namespace:Dock.Controls.ProportionalStackPanel;assembly=Dock.Controls.ProportionalStackPanel"
-        xmlns:controls="clr-namespace:Dock.Model.Mvvm.Controls;assembly=Dock.Model.Mvvm">
+        xmlns:dps="clr-namespace:Dock.Controls.ProportionalStackPanel;assembly=Dock.Controls.ProportionalStackPanel">
 
     <Styles.Resources>
         <ResourceDictionary>
@@ -15,15 +14,12 @@
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="{TemplateBinding CornerRadius}">
                             <Grid>
-                                <!-- Фоновая заливка и drop-зона на всю ширину -->
                                 <Border x:Name="PART_BorderFill"
                                         Background="Transparent"
                                         DockProperties.IsDropArea="True"
                                         DockProperties.IsDockTarget="True"
                                         DockProperties.ShowDockIndicatorOnly="True"
                                         DockProperties.IndicatorDockOperation="Fill" />
-                    
-                                <!-- Сами вкладки -->
                                 <ItemsPresenter x:Name="PART_ItemsPresenter"
                                                 ItemsPanel="{TemplateBinding ItemsPanel}" />
                             </Grid>
@@ -54,7 +50,6 @@
                     <SolidColorBrush x:Key="DockBorderBrush" Color="#D8DEE7" />
                     <SolidColorBrush x:Key="DockTabInactiveBrush" Color="#E9EDF3" />
                     <SolidColorBrush x:Key="DockTabHoverBrush" Color="#F0F4FB" />
-                    <SolidColorBrush x:Key="DockAccentBrush" Color="#2F7FF6" />
                     <SolidColorBrush x:Key="DockSplitterBrush" Color="Transparent" />
                     <SolidColorBrush x:Key="IslandBackgroundBrush" Color="#CCF0F0F0" />
                 </ResourceDictionary>
@@ -65,7 +60,6 @@
                     <SolidColorBrush x:Key="DockBorderBrush" Color="#32373F" />
                     <SolidColorBrush x:Key="DockTabInactiveBrush" Color="#1A1C21" />
                     <SolidColorBrush x:Key="DockTabHoverBrush" Color="#2A2D36" />
-                    <SolidColorBrush x:Key="DockAccentBrush" Color="#4D8BFF" />
                     <SolidColorBrush x:Key="DockSplitterBrush" Color="Transparent" />
                     <SolidColorBrush x:Key="IslandBackgroundBrush" Color="#D91A1C1F" />
                 </ResourceDictionary>
@@ -75,6 +69,52 @@
         </ResourceDictionary>
     </Styles.Resources>
 
+    <!-- MDI Window setup -->
+   
+  <Style Selector="dock|MdiDocumentWindow">
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Background" Value="{DynamicResource IslandBackgroundBrush}"/>
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource DockBorderBrush}"/>
+  </Style>
+
+  <Style Selector="dock|MdiDocumentWindow /template/ Border#PART_OuterBorder">
+    <Setter Property="CornerRadius" Value="{TemplateBinding CornerRadius}" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="BoxShadow" Value="0 4 14 0 #40000000" />
+  </Style>
+
+  <!--  
+    dock|MdiDocumentWindow /template/ Border#PART_Header
+    -->
+    <Style Selector="dock|MdiDocumentWindow:active /template/ Border#PART_Header">
+        <Setter Property="CornerRadius" Value="9,9,0,0" />
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Background" Value="{DynamicResource IslandBackgroundBrush}"/>
+        
+    </Style><Style Selector="dock|MdiDocumentWindow:not(:active) /template/ Border#PART_Header">
+        <Setter Property="BorderBrush" Value="Transparent"></Setter>
+        <Setter Property="CornerRadius" Value="9,9,0,0" />
+        <Setter Property="Background" Value="{DynamicResource IslandBackgroundBrush}"/>
+    </Style>
+    <Style Selector="dock|MdiDocumentWindow /template/ Grid#PART_Grid">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+  <Style Selector="dock|MdiDocumentWindow /template/ Border#PART_ContentBorder">
+    <Setter Property="CornerRadius" Value="0,0,9,9" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Background" Value="{DynamicResource DockPanelBrush}"></Setter>
+  </Style>
+  
+  <Style Selector="dock|MdiDocumentWindow:active">
+    <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" />
+  </Style>
+
+  <Style Selector="dock|MdiDocumentWindow:active /template/ Border#PART_OuterBorder">
+    <Setter Property="BoxShadow" Value="0 0 12 1 #663B82F6" />
+  </Style>
+    
     <!-- Root Dock layout 
         corners doesn't work
         -->
@@ -173,7 +213,7 @@
     <Style Selector="dock|ToolTabStripItem:selected">
         <Setter Property="Background" Value="{DynamicResource DockPanelBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource DockAccentBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" />
         <Setter Property="BorderThickness" Value="1,1,1,2" />
     </Style>
     
@@ -181,7 +221,7 @@
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="Margin" Value="0" />
             <Setter Property="Padding" Value="0" />
-            <Setter Property="Background" Value="{DynamicResource DockAccentBrush}" />
+            <Setter Property="Background" Value="{DynamicResource SystemAccentColor}" />
         </Style>
 
     <Style Selector="dock|DocumentTabStrip">
@@ -282,8 +322,8 @@
         <Setter Property="Background" Value="{DynamicResource DockPanelBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="BorderBrush" Value="{DynamicResource DockAccentBrush}" />
-        <!-- <Setter Property="BorderBrush" Value="{DynamicResource DockAccentBrush}" /> -->
+        <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" />
+        <!-- <Setter Property="BorderBrush" Value="{DynamicResource SystemAccentColor}" /> -->
         <!-- <Setter Property="Margin" Value="5,5,0,0" /> -->
         <!-- <Setter Property="Padding" Value="15,8" /> -->
     </Style>
@@ -293,40 +333,5 @@
         <Setter Property="FontSize" Value="13" />
         <Setter Property="FontWeight" Value="Medium" />
         <!-- <Setter Property="TextTrimming" Value="CharacterEllipsis" /> -->
-    </Style>
-
-
-    <!--
-    MDI Windows transformation. PART_TitleBar doesn't work
-    TODO: remake window title bar/window control scope.
-    I'm f*ing done
-  -->
-
-    <Style Selector="dock|MdiDocumentWindow">
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="{StaticResource DockIslandCornerRadius}" />
-        <Setter Property="Background" Value="{DynamicResource DefaultBrush}" />
-        <Setter Property="Opacity" Value="0.95" />
-        <Setter Property="Padding" Value="0" />
-    </Style>
-
-    <Style Selector="dock|MdiDocumentWindow /template/ Border#PART_Border">
-        <Setter Property="CornerRadius" Value="{StaticResource DockIslandCornerRadius}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <!-- <Setter Property="Background" Value="{DynamicResource DefaultBrush}" /> -->
-    </Style>
-
-    <!-- 
-    MDI window Title bar. PART_TitleBar doesn't work ;___;
-    At the moment of 23.X/2026 this is a rare s*t because of Border template changes WHOLE WINDOW??? OK. 
-  -->
-    <Style Selector="dock|MdiDocumentWindow /template/ Border">
-        <Setter Property="Background" Value="{DynamicResource RegionBrush}" />
-        <Setter Property="Opacity" Value="0.9" />
-        <Setter Property="HorizontalAlignment" Value="Stretch" />
-        <Setter Property="VerticalAlignment" Value="Top" />
-        <Setter Property="CornerRadius" Value="5" />
     </Style>
 </Styles>

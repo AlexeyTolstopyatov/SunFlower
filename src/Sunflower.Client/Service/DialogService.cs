@@ -29,7 +29,7 @@ public class DialogService(Window mainWindow)
             return default;
 
         dialogContent.DataContext = viewModel;
-
+        
         // Inject DialogService into the ViewModel if it has the property
         if (viewModel is DialogViewModel { DialogService: null } dialogVm) dialogVm.DialogService = this;
 

@@ -1,4 +1,4 @@
-﻿//
+//
 // CoffeeLake (C) 2026-*
 // This module represents a complete IA32(e) decoder which uses
 // various external sources to disassemble instruction byte array.
@@ -18,6 +18,7 @@ open System
 open System.IO
 open System.Text
 open System.Text.Json
+open Sunflower.Dasm
 
 type Ix86RepPrefix =
     | Repne // F2
@@ -147,7 +148,7 @@ type Ix86OperandPart =
     | SignedImm of int64 * int // Ibs/Jbs: sign-extended byte
     | Rel of int * int // instr-relative target, size
     | Abs of uint64 * int // [absolute]
-    | Mem of string // already fully formatted (has brackets)
+    | Mem of MemoryReference // structured (RawText + Base/Index/Scale/Displacement)
     | Far of uint16 * uint64 * int // selector, offset
     | Raw of string // fallback
 
@@ -292,6 +293,16 @@ module public Ix86Decoder =
         else
             let s = String.Join("+", filtered)
             sprintf "[%s]" (s.Replace("+-", "-"))
+
+    let private memRef (raw: string) (baseName: string option) (indexName: string option)
+            (scale: int) (disp: int64) : MemoryReference =
+        { RawText = raw
+          Base = baseName
+          Index = indexName
+          Scale = scale
+          Displacement = disp
+          Segment = None
+          Width = 0 }
 
     //==================================================================
     // Immediate size resolution.
@@ -449,10 +460,12 @@ module public Ix86Decoder =
         | t -> t
 
     /// 16-bit effective address. `idx` points at the byte after the ModRM.
-    let private decodeMem16 (rm: byte) (modBits: byte) (idx: int) (bytes: byte[]) : (string * int) option =
+    let private decodeMem16 (rm: byte) (modBits: byte) (idx: int) (bytes: byte[]) : (MemoryReference * int) option =
         if modBits = 0uy && rm = 6uy then
             tryReadBytes 2 idx bytes
-            |> Option.map (fun (ni, bs) -> $"[0x%04X{BitConverter.ToUInt16(bs, 0)}]", ni)
+            |> Option.map (fun (ni, bs) ->
+                let d = int64 (BitConverter.ToInt16(bs, 0))
+                (memRef $"[0x%04X{BitConverter.ToUInt16(bs, 0)}]" None None 0 d, ni))
         else
             let basePart =
                 match rm with
@@ -483,7 +496,7 @@ module public Ix86Decoder =
                     else
                         $"[%s{basePart}+%s{dispStr d}]" |> _.Replace("+-", "-")
 
-                Some(text, ni)
+                Some(memRef text (Some basePart) None 0 d, ni)
 
     /// 32/64-bit effective address including SIB and RIP-relative.
     ///
@@ -501,7 +514,7 @@ module public Ix86Decoder =
         (rex: Ix86RexState option)
         (mode: Ix86IsaType)
         (addressSize: int)
-        : (string * int) option =
+        : (MemoryReference * int) option =
             
         let tryDisp8 (dispIdx: int) =
             tryReadByte dispIdx bytes |> Option.map (fun (ni, b) -> int64 (sbyte b), ni)
@@ -542,26 +555,27 @@ module public Ix86Decoder =
 
                 let baseName =
                     if hasNoBase then
-                        ""
+                        None
                     else
                         let idx' = int baseReg + (if rexB then 8 else 0)
 
                         if idx' < baseTable.Length then
-                            baseTable[idx']
+                            Some baseTable[idx']
                         else
-                            baseTable[int baseReg]
+                            Some baseTable[int baseReg]
 
-                let indexPart =
+                let indexName =
                     if indexReg = 4uy && not rexX then
-                        ""
+                        None
                     else
                         let idx' = int indexReg + (if rexX then 8 else 0)
 
                         if idx' < baseTable.Length then
-                            let n = baseTable[idx']
-                            if scale = 0uy then n else $"%s{n}*%d{1 <<< int scale}"
+                            Some baseTable[idx']
                         else
-                            ""
+                            None
+
+                let scaleValue = 1 <<< int scale
 
                 let dispResult =
                     match modBits with
@@ -574,8 +588,15 @@ module public Ix86Decoder =
                 | None -> None
                 | Some(d, finalIdx) ->
                     let showDisp = d <> 0L || hasNoBase
+                    let basePart = defaultArg baseName ""
+                    let indexPart =
+                        match indexName with
+                        | Some n when scale = 0uy -> n
+                        | Some n -> $"%s{n}*%d{scaleValue}"
+                        | None -> ""
                     let dispPart = if showDisp then dispStr d else ""
-                    Some(joinMemParts [ baseName; indexPart; dispPart ], finalIdx)
+                    let raw = joinMemParts [ basePart; indexPart; dispPart ]
+                    Some(memRef raw baseName indexName scaleValue d, finalIdx)
         else
             let regIdx = int rm + (if rexB then 8 else 0)
 
@@ -583,13 +604,14 @@ module public Ix86Decoder =
                 // RIP-relative uses only in 64-bit addressing mode.
                 match tryDisp32 idx with
                 | None -> None
-                | Some(d, finalIdx) -> Some($"[RIP+%s{dispStr d}]", finalIdx)
+                | Some(d, finalIdx) ->
+                    Some(memRef $"[RIP+%s{dispStr d}]" (Some "RIP") None 0 d, finalIdx)
             else
                 let baseName =
                     if regIdx < baseTable.Length then
-                        baseTable[regIdx]
+                        Some baseTable[regIdx]
                     else
-                        baseTable[int rm]
+                        Some baseTable[int rm]
 
                 let dispResult =
                     match modBits with
@@ -601,17 +623,19 @@ module public Ix86Decoder =
                 match dispResult with
                 | None -> None
                 | Some(d, finalIdx) ->
+                    let isAbs = modBits = 0uy && rm = 5uy
+                    let basePart = defaultArg baseName ""
                     let text =
                         match modBits with
                         | 0uy when rm = 5uy -> $"[0x%X{d}]"
-                        | 0uy -> $"[%s{baseName}]"
+                        | 0uy -> $"[%s{basePart}]"
                         | _ ->
                             if d = 0L then
-                                $"[%s{baseName}]"
+                                $"[%s{basePart}]"
                             else
-                                $"[%s{baseName}+%s{dispStr d}]" |> _.Replace("+-", "-")
+                                $"[%s{basePart}+%s{dispStr d}]" |> _.Replace("+-", "-")
 
-                    Some(text, finalIdx)
+                    Some(memRef text (if isAbs then None else baseName) None 0 d, finalIdx)
 
     /// No-ModRM operand resolver. Handles the "register in opcode" forms
     /// (PUSH/POP r8-r15, MOV r8, imm64, MOV AL/R8L imm8, etc.).
@@ -1053,9 +1077,9 @@ module public Ix86Decoder =
 
                 // r/m effective text. For mod=3 the actual register name depends
                 // on the concrete E-token and is produced inside mkRm.
-                let rmResult: (string * int) option =
+                let rmResult: (MemoryReference * int) option =
                     if modBits = 3uy then
-                        Some("", idxAfterModRm)
+                        Some(memRef "" None None 0 0L, idxAfterModRm)
                     elif addressSize = 64 then
                         decodeMem32 rmBit modBits idxAfterModRm bytes rex mode addressSize
                     elif addressSize = 32 then
@@ -1065,7 +1089,7 @@ module public Ix86Decoder =
 
                 match rmResult with
                 | None -> None
-                | Some(rmText, idxAfterRm) ->
+                | Some(rmRef, idxAfterRm) ->
                     let isSibCase = addressSize >= 32 && rmBit = 4uy && modBits <> 3uy
                     let dispStart = if isSibCase then idxAfterModRm + 1 else idxAfterModRm
                     let dispLen = max 0 (idxAfterRm - dispStart)
@@ -1086,7 +1110,9 @@ module public Ix86Decoder =
                               BytesOffset = -1
                               BytesLength = 0 }
                         else
-                            let mem = if segName = "" then rmText else $"%s{segName}:%s{rmText}"
+                            let mem =
+                                if segName = "" then rmRef
+                                else { rmRef with Segment = Some segName; RawText = $"%s{segName}:%s{rmRef.RawText}" }
 
                             { Part = Mem mem
                               BytesOffset = if dispLen > 0 then dispStart else -1
@@ -1344,9 +1370,9 @@ module public Ix86Decoder =
         parts
         |> List.map (fun op ->
             match op.Part with
-            | Mem s ->
+            | Mem mref ->
                 { op with
-                    Part = Mem $"%s{segName}:%s{s}" }
+                    Part = Mem { mref with Segment = Some segName; RawText = $"%s{segName}:%s{mref.RawText}" } }
             | _ -> op)
 
     let private processOp
@@ -1406,8 +1432,8 @@ module public Ix86Decoder =
                     |> List.map (fun opd ->
                         match opd.Part with
                         | Abs(v, n) ->
-                            { opd with
-                                Part = Mem $"%s{segName}:[%s{formatImmValue v n}]" }
+                            let m = memRef $"%s{segName}:[%s{formatImmValue v n}]" None None 0 (int64 v)
+                            { opd with Part = Mem { m with Segment = Some segName } }
                         | _ -> opd)
                 | _ -> parts
 
@@ -1513,7 +1539,7 @@ module public Ix86Decoder =
             elif Ix86IsaType.use32 mode then $"0x%08X{int abs}"
             else $"0x%04X{int abs}"
         | Abs(v, sz) -> $"[%s{formatImmValue v sz}]"
-        | Mem s -> s
+        | Mem m -> m.RawText
         | Far(seg, off, wid) ->
             "0x" + seg.ToString("X4") + off.ToString($"X{wid * 2}")
             

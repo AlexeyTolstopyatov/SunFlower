@@ -1,4 +1,4 @@
-﻿namespace Sunflower.Dasm.Intel.Core
+namespace Sunflower.Dasm.Intel.Core
 
 open System
 open Sunflower.Dasm
@@ -43,7 +43,7 @@ module internal Ix86Translator =
         | SignedImm(v, w)   -> Immediate(uint64 (abs v), v < 0L, w)
         | Rel(target, w)    -> Relative(int64 target, w)
         | Abs(v, w)         -> Absolute(v, w)
-        | Mem s             -> Memory (emptyMem s)
+        | Mem m             -> Memory m
         | Far(seg, off, wid)-> FarPointer(seg, off, wid)
         | Intel.Core.Raw r  -> Raw r
 
@@ -79,7 +79,7 @@ module internal Ix86Translator =
             |> Option.map (fun op ->
                 match op.Part with
                 | Reg r -> RegisterValue r
-                | Mem s -> MemoryValue (emptyMem s)
+                | Mem m -> MemoryValue m
                 | _ -> RegisterValue "???")
             |> Option.toArray
         | IndirectJumpFar | IndirectCallFar ->
@@ -87,7 +87,7 @@ module internal Ix86Translator =
             |> Array.tryFind (fun op -> match op.Part with Mem _ -> true | _ -> false)
             |> Option.map (fun op ->
                 match op.Part with
-                | Mem s -> MemoryValue (emptyMem s)
+                | Mem m -> MemoryValue m
                 | _ -> MemoryValue (emptyMem "???"))
             |> Option.toArray
         | _ -> [||]

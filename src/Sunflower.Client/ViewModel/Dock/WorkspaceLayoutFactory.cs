@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The WorkspaceLayoutFactory.cs represents <what?>
 // 
@@ -47,6 +47,9 @@ public class WorkspaceLayoutFactory : Factory
             Id = DocumentsId,
             CanDrag = true,
             CanDrop = true,
+            // Keep the content dock alive when its last tab is closed, so the
+            // user can still open files from the Project Explorer afterwards.
+            IsCollapsable = false,
             VisibleDockables = CreateList<IDockable>()
         };
         var mainLayout = new ProportionalDock

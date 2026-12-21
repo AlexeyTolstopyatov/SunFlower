@@ -1,4 +1,4 @@
-﻿//
+//
 // CoffeeLake (C) 2026-*
 //
 // PluginInvokeDialogViewModel - generic parameter collector shown when a flower's
@@ -6,6 +6,7 @@
 //
 
 using System;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Globalization;
 using System.IO;
@@ -28,13 +29,49 @@ public partial class PluginInvokeDialogViewModel : DialogViewModel
 
     [ObservableProperty] private string _errorMessage = string.Empty;
 
-    public PluginInvokeDialogViewModel(FlowerData flower, FlowerParameter[] unresolved, Window? owner, Font font) : base(font)
+    public PluginInvokeDialogViewModel(
+        FlowerData flower,
+        FlowerParameter[] unresolved,
+        Window? owner,
+        Font font,
+        IReadOnlyDictionary<string, string>? knownValues = null) : base(font)
     {
         _flower = flower;
         Title = flower.Instance.Name;
 
         foreach (var parameter in unresolved)
-            Rows.Add(new PluginInputRowViewModel(parameter, owner));
+        {
+            var row = new PluginInputRowViewModel(parameter, owner);
+            row.Value = TryPrefill(parameter, knownValues);
+            Rows.Add(row);
+        }
+    }
+
+    /// <summary>
+    ///     Pre-fills an input row with an already-known value from the workspace
+    ///     (e.g. the selected file path for a "filePath" parameter), so the user
+    ///     only has to fill in the genuinely missing arguments.
+    /// </summary>
+    private static string TryPrefill(FlowerParameter parameter, IReadOnlyDictionary<string, string>? known)
+    {
+        if (known is null || known.Count == 0)
+            return string.Empty;
+
+        var name = parameter.Name ?? string.Empty;
+        if (known.TryGetValue(name, out var exact))
+            return exact;
+
+        var lower = name.ToLowerInvariant();
+
+        if (lower.Contains("debug") || lower.Contains("pdb") || lower.Contains("symbol") || lower.Contains("database"))
+            return known.TryGetValue("debug", out var dbg) ? dbg : string.Empty;
+
+        if (lower.Contains("file") || lower.Contains("path") || lower.Contains("image")
+            || lower.Contains("input") || lower.Contains("source") || lower.Contains("target")
+            || lower.Contains("binary") || lower.Contains("data") || lower.Contains("buffer"))
+            return known.TryGetValue("image", out var img) ? img : string.Empty;
+
+        return string.Empty;
     }
 
     [RelayCommand]

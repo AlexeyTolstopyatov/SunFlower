@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 //
 // The ExplorerDocumentViewModel.cs drives the Project Explorer: it renders the
 // working directory as a tree and supports creating, renaming, moving and deleting
@@ -114,7 +114,7 @@ public partial class ExplorerDocumentViewModel : FileDocument
             if (firstFile is not null)
             {
                 SelectedFile = firstFile;
-                await OpenSelectedFilePermanentAsync(true);
+                await OpenSelectedFilePermanentAsync();
             }
         }
 
@@ -204,7 +204,15 @@ public partial class ExplorerDocumentViewModel : FileDocument
             return;
 
         var parent = Path.GetDirectoryName(target.RelativePath) ?? string.Empty;
-        await RunOperationAsync(() => _projectService!.MoveProjectEntry(target.RelativePath, Path.Combine(parent, name)));
+        var newRelativePath = Path.Combine(parent, name);
+
+        if (!target.IsDirectory)
+            await _host!.SaveDocumentAsync(target.FullPath);
+
+        await RunOperationAsync(() => _projectService!.MoveProjectEntry(target.RelativePath, newRelativePath));
+
+        if (!target.IsDirectory)
+            _host!.UpdateDocumentPath(target.FullPath, Path.Combine(_workingDirectory, newRelativePath));
     }
 
     [RelayCommand]
@@ -228,7 +236,14 @@ public partial class ExplorerDocumentViewModel : FileDocument
             return; // cannot drop a folder into itself or one of its descendants
 
         var destination = Path.Combine(targetFolder.RelativePath, source.FileName);
+
+        if (!source.IsDirectory)
+            await _host!.SaveDocumentAsync(source.FullPath);
+
         await RunOperationAsync(() => _projectService!.MoveProjectEntry(source.RelativePath, destination));
+
+        if (!source.IsDirectory)
+            _host!.UpdateDocumentPath(source.FullPath, Path.Combine(_workingDirectory, destination));
     }
 
     /// <summary>Resolves source/target nodes by relative path and moves the source into the target folder.</summary>

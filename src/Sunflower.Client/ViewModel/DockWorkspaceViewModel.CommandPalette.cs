@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The DockWorkspaceViewModel.CommandPalette.cs represents part for all
 // Palette-prefix named command bindings of docking workspace. 
@@ -212,18 +212,25 @@ public partial class DockWorkspaceViewModel
         // Confirmation dialog calling
         var storage = TopLevel.GetTopLevel(ThisWindow)?.StorageProvider;
 
-        if (storage is null || Explorer.SelectedFile is null)
+        if (storage is null || Explorer.SelectedFile is not { } selected)
             return;
 
         var result = await storage.SaveFilePickerWithResultAsync(new FilePickerSaveOptions
         {
             Title = "Rename current file",
-            DefaultExtension = Path.GetExtension(Explorer.SelectedFile.FileName)
+            DefaultExtension = Path.GetExtension(selected.FileName)
         });
 
 
-        if (result.File is not null)
-            _workspaceService.ProjectService.RenameProjectFile(Explorer.SelectedFile.FileName, result.File.Name);
+        if (result.File is null)
+            return;
+
+        // Save the open tab (if any) before renaming so unsaved edits survive.
+        await Host.SaveDocumentAsync(selected.FullPath);
+
+        var newFullPath = _workspaceService.ProjectService.RenameProjectFile(selected.FileName, result.File.Name);
+
+        Host.UpdateDocumentPath(selected.FullPath, newFullPath);
 
         await Explorer.RefreshAsync();
     }

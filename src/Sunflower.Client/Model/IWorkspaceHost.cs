@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The IWorkspaceHost.cs represents a public API of workspace host
 // 
@@ -29,4 +29,10 @@ public interface IWorkspaceHost
     event EventHandler? OpenedDocumentsChanged;
 
     Task JumpToOffsetAsync(ulong offset);
+
+    /// <summary>Writes the open tab's in-memory content to disk for the given file path.</summary>
+    Task SaveDocumentAsync(string filePath);
+
+    /// <summary>Repoints an open tab after its file was moved/renamed on disk.</summary>
+    void UpdateDocumentPath(string oldFullPath, string newFullPath);
 }

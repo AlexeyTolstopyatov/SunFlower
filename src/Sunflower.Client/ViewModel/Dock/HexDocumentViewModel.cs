@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The HexDocumentViewModel.cs represents <what?>
 // 
@@ -7,7 +7,9 @@
 
 using System;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Linq;
+using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Media;
 using AvaloniaHex;
@@ -91,6 +93,12 @@ public partial class HexDocumentViewModel : FileDocument
             Editor.HexView.BytesPerLine = value;
     }
 
+    partial void OnBinaryDocumentChanged(IBinaryDocument? value)
+    {
+        if (value is not null)
+            value.Changed += (_, _) => IsDirty = true;
+    }
+
     /// <summary>
     ///     Jumps the caret to the given byte offset in the HexEditor and brings it into view.
     /// </summary>
@@ -134,6 +142,17 @@ public partial class HexDocumentViewModel : FileDocument
 
         BinaryDocument.ReadBytes(start, buffer);
         return buffer;
+    }
+
+    public override async Task SaveAsync()
+    {
+        if (BinaryDocument is null || BinaryDocument.Length == 0)
+            return;
+
+        var bytes = new byte[(int)BinaryDocument.Length];
+        BinaryDocument.ReadBytes(0, bytes);
+        await File.WriteAllBytesAsync(FilePath, bytes);
+        IsDirty = false;
     }
 }
 

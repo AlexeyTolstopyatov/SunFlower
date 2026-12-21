@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 // 
 // The WorkspaceHost.cs represents <what?>
 // 
@@ -60,6 +60,28 @@ public sealed class WorkspaceHost : IWorkspaceHost
 
         return Task.CompletedTask;
     }
+
+    public async Task SaveDocumentAsync(string filePath)
+    {
+        var doc = FindDocument(filePath);
+        if (doc is not null)
+            await doc.SaveAsync();
+    }
+
+    public void UpdateDocumentPath(string oldFullPath, string newFullPath)
+    {
+        var doc = FindDocument(oldFullPath);
+        if (doc is null)
+            return;
+
+        doc.FilePath = newFullPath;
+        doc.RefreshTitle(Path.GetFileName(newFullPath));
+    }
+
+    private FileDocument? FindDocument(string filePath) =>
+        _contentDock.VisibleDockables?
+            .OfType<FileDocument>()
+            .FirstOrDefault(d => string.Equals(d.FilePath, filePath, StringComparison.Ordinal));
 
     public Task OpenAsync(string filePath, bool isPermanent)
     {
@@ -143,7 +165,7 @@ public sealed class WorkspaceHost : IWorkspaceHost
             doc.CanDrag = !isPermanent;
 
             var bytes = await File.ReadAllBytesAsync(filePath);
-            doc.BinaryDocument = new MemoryBinaryDocument(bytes);
+            doc.BinaryDocument = new DynamicBinaryDocument(bytes);
         });
 
     private Task OpenMarkdownAsync(string filePath, bool isPermanent = false) =>
@@ -238,9 +260,10 @@ public sealed class WorkspaceHost : IWorkspaceHost
             Id = Guid.NewGuid().ToString(),
             FilePath = filePath,
             CanFloat = false,
-            Title = $"{Path.GetFileName(filePath)} [{suffix}]"
+            TitleSuffix = suffix,
         };
 
+        doc.RefreshTitle(Path.GetFileName(filePath));
         doc.FilePath = filePath;
         //doc.Context = doc;
         doc.CanFloat = false;

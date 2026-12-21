@@ -70,6 +70,7 @@
         <entry key="src/Sunflower.Client/Drawing/DocumentTheme.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/BytesDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/CommandPaletteDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/ConvertBytesDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/DisassemblerDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/ExplorerDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/Graph/SubGraphView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />

@@ -18,7 +18,6 @@ public static class UiConverters
     public static readonly Version? KernelApiVersion = App.PluginService
         .GetVersionInfo()[0] // Sunflower.Kernel.dll metadata
         .Contracts[0].Item2; // Kernel API metadata
-
     /// <summary>
     ///     Executes condition of nullity of view model. Returns true if model is null
     /// </summary>

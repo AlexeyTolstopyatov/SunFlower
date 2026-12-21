@@ -1,4 +1,4 @@
-﻿//
+//
 // CoffeeLake (C) 2026-*
 // 
 // ProjectService manages Sunflower project files.
@@ -276,6 +276,13 @@ public class ProjectService
         };
 
         return CurrentProject;
+    }
+
+    /// <summary>Marks the current project as having unsaved changes.</summary>
+    public void MarkDirty()
+    {
+        if (CurrentProject is not null)
+            CurrentProject.IsDirty = true;
     }
 
     /// <summary>

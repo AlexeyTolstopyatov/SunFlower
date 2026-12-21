@@ -31,7 +31,7 @@
                         <NativeMenuItemSeparator />
                         <NativeMenuItem 
                             Header="Save Project" 
-                            Command="{Binding SaveProjectCommand}" Gesture="Ctrl+S" />
+                            Command="{Binding SaveProjectCommand}" />
                         <NativeMenuItem 
                             Header="Save Project As" 
                             Command="{Binding SaveProjectAsCommand}" Gesture="Ctrl+Shift+S" />
@@ -48,6 +48,10 @@
             <NativeMenuItem Header="File">
                 <NativeMenuItem.Menu>
                     <NativeMenu>
+                        <NativeMenuItem 
+                            Header="Save File" 
+                            Command="{Binding SaveActiveDocumentCommand}" Gesture="Ctrl+S" />
+                        <NativeMenuItemSeparator />
                         <NativeMenuItem 
                             Header="Export Selected File" 
                             Command="{Binding ExportSelectedFileCommand}" />

@@ -1,4 +1,4 @@
-﻿//
+//
 // CoffeeLake (C) 2026-*
 //
 // @local_machine: atvlg
@@ -7,6 +7,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
@@ -239,7 +240,10 @@ public partial class DockWorkspaceViewModel : ObservableObject
         
         if (unresolved.Length > 0)
         {
-            var vm = new PluginInvokeDialogViewModel(flower, unresolved, ThisWindow, Font.SomeOrDefault(_settingsService.Current.TextControl));
+            var known = BuildKnownPaths(path);
+            var vm = new PluginInvokeDialogViewModel(
+                flower, unresolved, ThisWindow,
+                Font.SomeOrDefault(_settingsService.Current.TextControl), known);
             values = await _dialogService.ShowDialogAsync<PluginInvokeDialogViewModel, object[]?>(vm);
             if (values is null)
                 return; // cancelled
@@ -255,6 +259,35 @@ public partial class DockWorkspaceViewModel : ObservableObject
         {
             IsBusy = false;
         }
+    }
+
+    /// <summary>
+    ///     Builds a map of already-known workspace paths (the active image and any
+    ///     attached sources) used to pre-fill the plugin input dialog.
+    /// </summary>
+    private Dictionary<string, string> BuildKnownPaths(string imagePath)
+    {
+        var known = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            ["image"] = imagePath,
+            ["file"] = imagePath,
+            ["filepath"] = imagePath,
+            ["path"] = imagePath,
+            ["input"] = imagePath,
+            ["source"] = imagePath,
+            ["target"] = imagePath,
+            ["binary"] = imagePath,
+            ["data"] = imagePath,
+            ["buffer"] = imagePath,
+        };
+
+        if (_workspaceService.CurrentProject is { } project)
+        {
+            foreach (var (role, fileName) in project.Sources)
+                known[role] = Path.Combine(project.WorkingDirectory, fileName);
+        }
+
+        return known;
     }
 
     private static T? FindDock<T>(IDock? dock, string id) where T : class, IDockable

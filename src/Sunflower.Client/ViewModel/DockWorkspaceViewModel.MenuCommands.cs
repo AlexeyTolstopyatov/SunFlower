@@ -1,4 +1,4 @@
-﻿// CoffeeLake (C) 2026-*
+// CoffeeLake (C) 2026-*
 //
 // Native menu commands — mirror the command palette actions as bindable
 // RelayCommands so the WorkspaceWindow native menu and hotkeys can invoke them.
@@ -9,10 +9,12 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.Input;
+using Dock.Model.Controls;
 using Sunflower.Client.ViewModel.Dock;
 using Sunflower.Kernel.Services;
 
@@ -30,6 +32,24 @@ public partial class DockWorkspaceViewModel
 
     [RelayCommand]
     private async Task SaveProjectAsAsync() => await SaveProjectWithDialogAsync();
+
+    /// <summary>
+    ///     Saves the active editor tab (hex/text/markdown) back to its file.
+    ///     Falls back to saving the project when no file tab is active.
+    /// </summary>
+    [RelayCommand]
+    private async Task SaveActiveDocumentAsync()
+    {
+        var doc = GetActiveFileDocument();
+        if (doc is not null)
+        {
+            await doc.SaveAsync();
+            _workspaceService.ProjectService.MarkDirty();
+            return;
+        }
+
+        await PaletteSaveProjectAsync();
+    }
 
     [RelayCommand]
     private async Task ImportFileAsync() => await PaletteImportFileAsync();
@@ -143,6 +163,14 @@ public partial class DockWorkspaceViewModel
             return null;
 
         return (hex, bytes);
+    }
+
+    private FileDocument? GetActiveFileDocument()
+    {
+        var contentDock = FindDock<IDocumentDock>(Layout, WorkspaceLayoutFactory.DocumentsId);
+        return contentDock?.VisibleDockables?
+            .OfType<FileDocument>()
+            .FirstOrDefault(d => d is { IsActive: true } || contentDock.ActiveDockable == d);
     }
 
     private async Task SaveProjectWithDialogAsync()

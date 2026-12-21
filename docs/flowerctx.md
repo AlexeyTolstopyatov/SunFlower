@@ -1,5 +1,8 @@
 # Plugin Input Arguments & Workspace Context
 
+
+<img src="../assets/sunflower.svg" height="128" width="128" align="right">
+
 This document describes how a flower plugin declares its entry-point input arguments, 
 how the kernel resolves those inputs from the workspace context, and how the client pre-fills
 the clarification dialog with values it already knows.

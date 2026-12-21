@@ -1,4 +1,4 @@
-﻿namespace Sunflower.Kernel.Services
+namespace Sunflower.Kernel.Services
 
 open System
 open System.Collections.Concurrent
@@ -15,6 +15,7 @@ open Sunflower.Abstractions
 open Microsoft.FSharp.Collections
 open Sunflower.Kernel.Writers
 open Sunflower.Abstractions
+open Sunflower.Abstractions.Pointers
 
 //
 // CoffeeLake 2025-*
@@ -193,6 +194,17 @@ module internal FlowerBinding =
         | Some v -> v
         | None -> invalidOp $"No source available for parameter '{p.name}'"
 
+/// <summary>Shared reflection caches for the seed classifier.</summary>
+module internal FlowerReflectionCache =
+    let reflectionType =
+        typeof<FlowerContext>.Assembly.GetType("Sunflower.Abstractions.FlowerReflection")
+
+    let listTableMethod = reflectionType.GetMethod("ListToDataTable")
+    let dictTableMethod = reflectionType.GetMethod("DictionaryDataTable")
+
+    let listTableMethods = ConcurrentDictionary<Type, MethodInfo>()
+    let dictTableMethods = ConcurrentDictionary<Type, MethodInfo>()
+
 type public FlowerData =
     { instance: IFlower
       kind: FlowerTarget
@@ -309,18 +321,15 @@ type public FlowerData =
     /// </summary>
     member me.render() =
         let builder = StringBuilder()
-        let getChildType (t: obj) =
-            let t = t.GetType()
-            if t.IsArray then
-                t.GetElementType()
+        let tryElementType (ty: Type) : Type option =
+            if ty.IsArray then
+                Some (ty.GetElementType())
             else
-                match
-                    t.GetInterfaces()
-                    |> Seq.tryFind (fun i ->
-                        i.IsGenericType && i.GetGenericTypeDefinition() = typedefof<System.Collections.IEnumerable>)
-                with
-                | Some i -> i.GetGenericArguments()[0]
-                | None -> typeof<obj>
+                ty.GetInterfaces()
+                |> Seq.tryFind (fun i ->
+                    i.IsGenericType &&
+                    i.GetGenericTypeDefinition() = typedefof<System.Collections.Generic.IEnumerable<_>>)
+                |> Option.map (fun i -> i.GetGenericArguments()[0])
         /// If "dynamic created" object presents an array, then
         /// me.render() method must know "is this object empty?" because of
         /// empty tables are "shitting?" in the file report
@@ -380,30 +389,63 @@ type public FlowerData =
         ///
         /// That's why I need too much reflection
         let fromEnumerableDynamic(t: obj) =
-            let typ = getChildType(t)
+            let typ = tryElementType (t.GetType()) |> Option.defaultValue typeof<obj>
             let method =
-                Assembly
-                    .LoadFile(Path.Combine(AppContext.BaseDirectory, "Sunflower.Abstractions.dll"))
-                    .GetType("Sunflower.Abstractions.FlowerReflection")
-                    .GetMethod("ListToDataTable")
-                    .MakeGenericMethod([| typ |])
+                FlowerReflectionCache.listTableMethods.GetOrAdd(
+                    typ, fun ty -> FlowerReflectionCache.listTableMethod.MakeGenericMethod([| ty |]))
 
             method.Invoke(null, [| t |]) :?> DataTable
         
         let fromDynamic(t: obj) =
+            let typ = t.GetType()
             let method =
-                Assembly
-                    .LoadFile(Path.Combine(AppContext.BaseDirectory, "Sunflower.Abstractions.dll"))
-                    .GetType("Sunflower.Abstractions.FlowerReflection")
-                    .GetMethod("DictionaryDataTable")
-                    .MakeGenericMethod([| t.GetType() |])
+                FlowerReflectionCache.dictTableMethods.GetOrAdd(
+                    typ, fun ty -> FlowerReflectionCache.dictTableMethod.MakeGenericMethod([| ty |]))
 
             method.Invoke(null, [| t |]) :?> DataTable
-        /// Transforms activated object into filled DataTable instance
-        let asDataTable(t: obj) =
-            match t.GetType().IsArray with
-            | true -> fromEnumerableDynamic t
-            | false -> fromDynamic t
+        /// Formats a scalar value as text (hex for pointers, dates, strings...).
+        let getValueString (value: obj) : string =
+            match value with
+            | null -> String.Empty
+            | :? U8Ptr | :? I8Ptr as b -> $"0x{b:X2}"
+            | :? U16Ptr | :? I16Ptr as w -> $"0x{w:X4}"
+            | :? U32Ptr | :? I32Ptr as dw -> $"0x{dw:X8}"
+            | :? U64Ptr | :? I64Ptr as qw -> $"0x{qw:X16}"
+            | :? DateTime as dt -> dt.ToString("yyyy-MM-dd HH:mm:ss")
+            | :? bool as b -> if b then "true" else "false"
+            | :? array<Char> as sz -> sz |> System.String |> FlowerReport.safeString |> sprintf "`%s`"
+            | :? array<Byte> as ps -> ps |> Encoding.ASCII.GetString |> FlowerReport.safeString |> sprintf "`%s`"
+            | _ -> value.ToString()
+
+        let isScalarType (ty: Type) =
+            ty.IsPrimitive || ty.IsEnum
+            || ty = typeof<string> || ty = typeof<decimal> || ty = typeof<char>
+            || ty = typeof<Guid> || ty = typeof<DateTime> || ty = typeof<DateTimeOffset>
+            || ty.Namespace = "Sunflower.Abstractions.Pointers"
+
+        /// Classifies a seed value and renders it (without the "### name" header).
+        let renderSeedValue (t: obj) : string =
+            match t with
+            | null -> String.Empty
+            | :? SeedNode as node -> FlowerMarkdownWriter.formatSeedNode node
+            | :? array<Byte> as bytes -> FlowerMarkdownWriter.formatHexDump bytes
+            | :? System.ReadOnlyMemory<byte> as rom -> FlowerMarkdownWriter.formatHexDump (rom.ToArray())
+            | :? System.Memory<byte> as mem -> FlowerMarkdownWriter.formatHexDump (mem.ToArray())
+            | :? string as s -> s
+            | _ ->
+                match tryElementType (t.GetType()) with
+                | Some elem when elem = typeof<byte> ->
+                    (t :?> System.Collections.IEnumerable)
+                    |> Seq.cast<byte> |> Seq.toArray |> FlowerMarkdownWriter.formatHexDump
+                | Some elem when elem = typeof<string> ->
+                    t |> FlowerMarkdownWriter.formatStrings
+                | Some elem when isScalarType elem ->
+                    (t :?> System.Collections.IEnumerable)
+                    |> Seq.cast<obj> |> Seq.map getValueString |> String.concat "\n"
+                | Some _ ->
+                    fromEnumerableDynamic t |> FlowerMarkdownWriter.formatTable
+                | None ->
+                    fromDynamic t |> FlowerMarkdownWriter.formatTable
         
         let presentDynamic (name: string, description: string, t: obj) =
             try
@@ -420,15 +462,7 @@ type public FlowerData =
                         |> builder.AppendLine
                         |> ignore
                     
-                    if t.GetType() = typeof<string IEnumerable> then
-                        t
-                        |> FlowerMarkdownWriter.formatStrings
-                        |> builder.AppendLine
-                        |> ignore
-                    else
-                        t
-                        |> asDataTable
-                        |> FlowerMarkdownWriter.formatTable
+                    renderSeedValue t
                         |> builder.AppendLine
                         |> ignore
             with ex ->

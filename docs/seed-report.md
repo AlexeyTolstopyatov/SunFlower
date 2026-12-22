@@ -60,6 +60,12 @@ public SeedNode EntryBundles => Seed.Section("Entry Bundles",
         new[] { new[] { "0x01", "0x02", "0x0003" } }),
     Seed.Lines("entry 1", "entry 2", "entry 3"),
     Seed.Hex(someBytes));
+
+public SeedNode CustomTypeInTable => Seed.Section("File Header",
+        Seed.Text("Some description...")
+        SeedNode.NewDataTable(FlowerReflection.DictionaryToDataTable<FILE_HEADER>(fhdr))
+    );
+);
 ```
 
 ## Byte arrays (`Hex`)

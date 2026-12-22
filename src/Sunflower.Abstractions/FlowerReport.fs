@@ -28,6 +28,7 @@ type FlowerType =
     | PascalStr = 7
     | AnyStr = 9
     | Flag = 10
+    | Void = 11
 
 module FlowerReport =
     /// <summary>

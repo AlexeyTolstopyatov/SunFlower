@@ -3,8 +3,10 @@
 open System
 open System.Collections.Generic
 open System.Data
+open System.Linq
 open System.Reflection
 open System.Text
+open Sunflower.Abstraction
 open Sunflower.Abstractions
 open Sunflower.Abstractions.Pointers
 
@@ -175,15 +177,21 @@ module FlowerReflection =
         | Some _ ->
             let properties =
                 itemType.GetProperties(BindingFlags.Public ||| BindingFlags.Instance)
-                |> Array.filter _.CanRead
+                |> Seq.filter(fun p -> p.GetCustomAttributes<SilentAttribute>().ToArray().Length = 0)
+                |> Seq.filter _.CanRead
+                |> Seq.toArray
 
             let fields = itemType.GetFields(BindingFlags.Public ||| BindingFlags.Instance)
-
+                         |> Seq.filter(fun x -> x.GetCustomAttributes<SilentAttribute>().ToArray().Length = 0)
+                         
+            let propColumns = [| for p in properties -> p.Name, FlowerReport.forColumn(p.Name, p.PropertyType) |] |> dict
+            let fieldColumns = [| for f in fields -> f.Name, FlowerReport.forColumn(f.Name, f.FieldType) |] |> dict
+            
             for prop in properties do
-                dt.Columns.Add(prop.Name) |> ignore
+                dt.Columns.Add(FlowerReport.forColumn(prop.Name, prop.PropertyType)) |> ignore
 
             for field in fields do
-                dt.Columns.Add(field.Name) |> ignore
+                dt.Columns.Add(FlowerReport.forColumn(field.Name, field.FieldType)) |> ignore
 
             dt.Columns.Add("#", typeof<int>) |> ignore
 
@@ -194,17 +202,17 @@ module FlowerReflection =
                 for prop in properties do
                     try
                         let value = prop.GetValue(item)
-                        row[prop.Name] <- getValueString value
+                        row[propColumns[prop.Name]] <- getValueString value
                     with ex ->
-                        row[prop.Name] <- DBNull.Value
+                        row[propColumns[prop.Name]] <- DBNull.Value
                         printfn $"Error reading property %s{prop.Name}: %s{ex.Message}"
 
                 for field in fields do
                     try
                         let value = field.GetValue(item)
-                        row[field.Name] <- getValueString value
+                        row[fieldColumns[field.Name]] <- getValueString value
                     with ex ->
-                        row[field.Name] <- DBNull.Value
+                        row[fieldColumns[field.Name]] <- DBNull.Value
                         printfn $"Error reading field %s{field.Name}: %s{ex.Message}"
 
                 row["#"] <- index

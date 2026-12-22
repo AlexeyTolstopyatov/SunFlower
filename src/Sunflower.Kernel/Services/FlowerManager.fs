@@ -80,7 +80,7 @@ module internal FlowerBinding =
     let getEntryMethodInfo (t: Type) : MethodInfo =
         t.GetMethods(BindingFlags.Public ||| BindingFlags.Instance)
         |> Array.filter (fun m -> m.Name = "CreateAsync" && not m.IsSpecialName)
-        |> Array.sortByDescending (fun m -> m.GetParameters().Length)
+        |> Array.sortByDescending _.GetParameters().Length
         |> Array.tryHead
         |> Option.defaultWith (fun () -> invalidOp $"No 'CreateAsync' entry point on type {t.FullName}")
 
@@ -328,7 +328,7 @@ type public FlowerData =
                 ty.GetInterfaces()
                 |> Seq.tryFind (fun i ->
                     i.IsGenericType &&
-                    i.GetGenericTypeDefinition() = typedefof<System.Collections.Generic.IEnumerable<_>>)
+                    i.GetGenericTypeDefinition() = typedefof<IEnumerable<_>>)
                 |> Option.map (fun i -> i.GetGenericArguments()[0])
         /// If "dynamic created" object presents an array, then
         /// me.render() method must know "is this object empty?" because of
@@ -413,7 +413,7 @@ type public FlowerData =
             | :? U64Ptr | :? I64Ptr as qw -> $"0x{qw:X16}"
             | :? DateTime as dt -> dt.ToString("yyyy-MM-dd HH:mm:ss")
             | :? bool as b -> if b then "true" else "false"
-            | :? array<Char> as sz -> sz |> System.String |> FlowerReport.safeString |> sprintf "`%s`"
+            | :? array<Char> as sz -> sz |> String |> FlowerReport.safeString |> sprintf "`%s`"
             | :? array<Byte> as ps -> ps |> Encoding.ASCII.GetString |> FlowerReport.safeString |> sprintf "`%s`"
             | _ -> value.ToString()
 
@@ -429,8 +429,8 @@ type public FlowerData =
             | null -> String.Empty
             | :? SeedNode as node -> FlowerMarkdownWriter.formatSeedNode node
             | :? array<Byte> as bytes -> FlowerMarkdownWriter.formatHexDump bytes
-            | :? System.ReadOnlyMemory<byte> as rom -> FlowerMarkdownWriter.formatHexDump (rom.ToArray())
-            | :? System.Memory<byte> as mem -> FlowerMarkdownWriter.formatHexDump (mem.ToArray())
+            | :? ReadOnlyMemory<byte> as rom -> FlowerMarkdownWriter.formatHexDump (rom.ToArray())
+            | :? Memory<byte> as mem -> FlowerMarkdownWriter.formatHexDump (mem.ToArray())
             | :? string as s -> s
             | _ ->
                 match tryElementType (t.GetType()) with

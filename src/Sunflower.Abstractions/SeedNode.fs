@@ -1,6 +1,6 @@
 namespace Sunflower.Abstractions
 
-open System
+open System.Data
 
 /// <summary>
 ///     A single typed column declaration for a seed table.
@@ -10,6 +10,8 @@ open System
 type SeedColumn(name: string, flowerType: FlowerType) =
     member _.Name = name
     member _.FlowerType = flowerType
+    
+    new(name: string) = SeedColumn(name, FlowerType.Void)
 
 /// <summary>A key/value pair for a seed report.</summary>
 [<Sealed>]
@@ -49,6 +51,8 @@ type SeedNode =
     | Hex of byte[]
     /// Typed table (columns carry a FlowerType).
     | Table of SeedTable
+    /// Existing Data table instead 
+    | DataTable of DataTable
     /// Key/value pairs rendered as a two-column table.
     | Pairs of (string * string) list
 
@@ -75,8 +79,8 @@ module Seed =
     let hex (bytes: byte[]) : SeedNode = SeedNode.Hex bytes
 
     [<CompiledName "Column">]
-    let column (name: string) (flowerType: FlowerType) : SeedColumn =
-        SeedColumn(name, flowerType)
+    let column (name: string) : SeedColumn =
+        SeedColumn(name)
 
     [<CompiledName "Pair">]
     let pair (key: string) (value: string) : SeedPair = SeedPair(key, value)
@@ -88,3 +92,4 @@ module Seed =
     [<CompiledName "Pairs">]
     let pairs (items: SeedPair seq) : SeedNode =
         SeedNode.Pairs(items |> Seq.map (fun p -> p.Key, p.Value) |> Seq.toList)
+    

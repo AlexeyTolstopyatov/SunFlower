@@ -11,9 +11,10 @@
     <ItemGroup>
         <Compile Include="Pointers.fs" />
         <Compile Include="FlowerAttribute.fs"/>
+        <Compile Include="SilentAttribute.fs" />
         <Compile Include="FlowerReport.fs"/>
-        <Compile Include="SeedNode.fs"/>
         <Compile Include="FlowerReflection.fs"/>
+        <Compile Include="SeedNode.fs"/>
         <Compile Include="FlowerVersionContractAttribute.fs" />
         <Compile Include="IFlower.fs" />
         <Compile Include="SeedAttribute.fs" />

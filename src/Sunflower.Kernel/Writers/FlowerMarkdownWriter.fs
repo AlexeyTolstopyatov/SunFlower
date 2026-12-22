@@ -115,10 +115,15 @@ let formatHexDump (bytes: byte[]) : string =
             off <- off + n
         sb.ToString()
 
+/// <summary>
+/// Works for shortened form table constructions (if datatable is large object)
+/// </summary>
+/// <param name="table"></param>
 let private seedTableToDataTable (table: SeedTable) : DataTable =
     let dt = new DataTable()
     for c in table.Columns do
-        dt.Columns.Add(FlowerReport.forColumnFl(c.Name, c.FlowerType)) |> ignore
+        let cn = if c.FlowerType = FlowerType.Void then c.Name else FlowerReport.forColumnFl(c.Name, c.FlowerType)
+        dt.Columns.Add() |> ignore
     for row in table.Rows do
         dt.Rows.Add(row |> Array.map box) |> ignore
     dt
@@ -135,11 +140,12 @@ let rec formatSeedNode (node: SeedNode) : string =
         for c in children do
             sb.AppendLine(formatSeedNode c) |> ignore
         sb.ToString()
-    | SeedNode.Text s -> s
-    | SeedNode.Lines items -> items |> Seq.map (fun i -> $"- {i}") |> String.concat "\n"
+    | SeedNode.Text s -> s + "\n"
+    | SeedNode.Lines items -> items |> Seq.map (fun i -> $" - {i}") |> String.concat "\n"
     | SeedNode.Scalars items -> String.concat "\n" items
     | SeedNode.Hex bytes -> formatHexDump bytes
-    | SeedNode.Table table -> formatTable (seedTableToDataTable table)
+    | SeedNode.Table table -> formatTable (seedTableToDataTable table) + "\n"
+    | SeedNode.DataTable dt -> formatTable dt + "\n"
     | SeedNode.Pairs pairs ->
         let table =
             SeedTable(

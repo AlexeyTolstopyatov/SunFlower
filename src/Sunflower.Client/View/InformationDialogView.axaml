@@ -1,0 +1,35 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:viewModel="clr-namespace:Sunflower.Client.ViewModel"
+             mc:Ignorable="d" 
+             x:Class="Sunflower.Client.View.InformationDialogView"
+             x:DataType="{x:Type viewModel:InformationDialogViewModel}"
+             >
+    <Interaction.Behaviors>
+        <KeyTrigger
+            Key="Escape">
+            <InvokeCommandAction
+                Command="{CompiledBinding CloseDialogCommand}"/>
+        </KeyTrigger>
+    </Interaction.Behaviors>
+    <StackPanel
+        Spacing="10">
+        <TextBlock
+            FontSize="15"
+            FontWeight="DemiBold"
+            Text="{CompiledBinding Title, FallbackValue=Title}"
+            TextWrapping="Wrap"/>
+        
+        <SelectableTextBlock
+            TextWrapping="Wrap"
+            Text="{CompiledBinding Message, FallbackValue=What did you to to show this?}"/>
+        
+        <Button 
+            Command="{CompiledBinding CloseDialogCommand}"
+            Width="75">
+            Close
+        </Button>
+    </StackPanel>
+</UserControl>

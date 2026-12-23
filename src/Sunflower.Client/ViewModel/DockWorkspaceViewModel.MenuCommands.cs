@@ -15,6 +15,8 @@ using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.Input;
 using Dock.Model.Controls;
+using Microsoft.VisualBasic;
+using Sunflower.Client.Model;
 using Sunflower.Client.ViewModel.Dock;
 using Sunflower.Kernel.Services;
 
@@ -58,7 +60,7 @@ public partial class DockWorkspaceViewModel
     private async Task AttachSourceAsync() => await PaletteAttachSourceAsync();
 
     [RelayCommand]
-    private void OpenWorkingDirectory()
+    private async Task OpenWorkingDirectory()
     {
         var dir = _workspaceService.CurrentProject?.WorkingDirectory;
         if (string.IsNullOrEmpty(dir))
@@ -70,7 +72,13 @@ public partial class DockWorkspaceViewModel
         }
         catch (Exception ex)
         {
+            #if DEBUG
+            await _dialogService.ShowMessageDialogAsync("Menu Fail", ex.ToString());
             _ = Console.Error.WriteLineAsync($"[Menu] open working directory failed: {ex}");
+            #else
+            await _dialogService.ShowMessageDialogAsync("Menu Fail", ex.Message);
+
+            #endif
         }
     }
 
@@ -92,6 +100,24 @@ public partial class DockWorkspaceViewModel
     private async Task ShowFileInformationAsync() => await PaletteShowFileInformationAsync();
 
     // ---- Element (Hex) ----
+
+    [RelayCommand]
+    private async Task ConvertPointerAsync()
+    {
+        var converters = _pluginService.FlowerCollection
+            .SelectMany(f => f.Converters.Select(c => new ConverterEntry(f.Instance.Name, c)))
+            .ToList();
+
+        if (converters.Count == 0)
+        {
+            await _dialogService.ShowMessageDialogAsync("Invalid Request", "Sunflower can't find any converter callback.");
+            return;
+        }
+
+        var vm = new ConvertPointerDialogViewModel(
+            converters, ThisWindow, Font.SomeOrDefault(_settingsService.Current.TextControl));
+        await _dialogService.ShowDialogAsync<ConvertPointerDialogViewModel, object?>(vm);
+    }
 
     [RelayCommand]
     private async Task JumpAtAsync()
@@ -203,7 +229,12 @@ public partial class DockWorkspaceViewModel
         }
         catch (Exception ex)
         {
+            #if DEBUG 
             await Console.Error.WriteLineAsync($"[SaveProjectAs] : {ex}");
+            await _dialogService.ShowMessageDialogAsync("Workspace Fail", ex.ToString());
+            #else
+            await _dialogService.ShowMessageDialogAsync("Workspace Fail", ex.Message);
+            #endif
         }
     }
 }

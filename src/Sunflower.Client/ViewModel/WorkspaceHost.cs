@@ -96,7 +96,7 @@ public sealed class WorkspaceHost : IWorkspaceHost
         };
     }
 
-    public async Task ExecuteFlowerAsync(FlowerData flower, string filePath, object[]? values = null)
+    public async Task<string?> ExecuteFlowerAsync(FlowerData flower, string filePath, object[]? values = null)
     {
         PluginContentView result;
         try
@@ -107,20 +107,25 @@ public sealed class WorkspaceHost : IWorkspaceHost
         {
             await Console.Error.WriteLineAsync(
                 $"[{nameof(ExecuteFlowerAsync)}] {flower.Instance.Name} failed: {ex}");
-            return;
+
+            return ex.ToString();
         }
 
         if (result.HasError)
             await Console.Error.WriteLineAsync(
                 $"[{nameof(ExecuteFlowerAsync)}] {flower.Instance.Name}: {result.ErrorMessage}");
-
+        
         // Open the produced result file (e.g. <target>_<plugin>.asm),
         // not the original target that was analyzed.
         // The view is chosen automatically by file extension/content type,
         // exactly like opening a file from Explorer.
 
         var resultPath = result.FilePath;
-        await OpenAsync(resultPath, isPermanent: false);
+        
+        if (!result.HasError)
+            await OpenAsync(resultPath, isPermanent: false);
+        
+        return result.ErrorMessage;
     }
 
     /// <summary> Opens a TextEditor tab in the document dock </summary>

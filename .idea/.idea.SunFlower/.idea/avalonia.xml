@@ -71,6 +71,7 @@
         <entry key="src/Sunflower.Client/View/BytesDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/CommandPaletteDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/ConvertBytesDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/ConvertPointerDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/DisassemblerDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/ExplorerDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/Graph/SubGraphView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
@@ -80,6 +81,7 @@
         <entry key="src/Sunflower.Client/View/ExecuteDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/FixedDockWorkspaceView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/FixedWorkspaceWindow.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/InformationDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/JumpAtDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/MainWindow.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/PluginInvokeDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />

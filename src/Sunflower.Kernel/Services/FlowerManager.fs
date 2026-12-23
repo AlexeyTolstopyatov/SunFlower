@@ -69,6 +69,31 @@ type public FlowerParameter =
     member public me.IsOptional = me.isOptional
 
 /// <summary>
+/// Descriptor of one converter method exposed by a plugin. Built at activation.
+/// The converter is invoked on the already-activated plugin instance, so its parsed
+/// state (pages, object tables...) is reused without re-initialization.
+/// </summary>
+type public ConverterDescriptor =
+    { name: string
+      description: string
+      returnType: Type
+      inputs: FlowerParameter[]
+      method: MethodInfo
+      instance: IFlower }
+
+    member public me.Name = me.name
+    member public me.Description = me.description
+    member public me.ReturnType = me.returnType
+    member public me.Inputs = me.inputs
+
+    /// <summary>Invokes the converter off the UI thread and returns its boxed result.</summary>
+    member public me.InvokeAsync(values: obj[]) : Task<obj> =
+        Task.Run<obj>(fun () ->
+            let task = me.method.Invoke(me.instance, values) :?> Task
+            task.GetAwaiter().GetResult()
+            task.GetType().GetProperty("Result").GetValue(task))
+
+/// <summary>
 /// Internal reflection helpers: entry-point discovery and context-based argument binding.
 /// </summary>
 module internal FlowerBinding =
@@ -142,6 +167,30 @@ module internal FlowerBinding =
               sourceKey = sourceKey
               isOptional = isOptional })
 
+    /// <summary>Finds all converter methods on a plugin type (marked with [FlowerConvert]).</summary>
+    let getConvertMethods (t: Type) : MethodInfo[] =
+        t.GetMethods(BindingFlags.Public ||| BindingFlags.Instance)
+        |> Array.filter (fun m ->
+            not m.IsSpecialName && not (isNull (m.GetCustomAttribute<FlowerConvertAttribute>())))
+
+    /// <summary>Builds converter descriptors from all [FlowerConvert] methods.</summary>
+    let buildConverters (instance: IFlower) : ConverterDescriptor[] =
+        getConvertMethods (instance.GetType())
+        |> Array.map (fun m ->
+            let attr = m.GetCustomAttribute<FlowerConvertAttribute>()
+            let ret = m.ReturnType
+            let returnType =
+                if ret.IsGenericType && ret.GetGenericTypeDefinition() = typedefof<Task<_>> then
+                    ret.GetGenericArguments()[0]
+                else
+                    ret
+            { name = attr.Name
+              description = attr.Description
+              returnType = returnType
+              inputs = buildParameters m
+              method = m
+              instance = instance })
+
     /// <summary>
     /// Adapts a bound source value to the parameter type. Currently supports the
     /// file-path to bytes coercion; every other mismatch is an explicit error.
@@ -211,13 +260,15 @@ type public FlowerData =
       version: Version
       extension: string
       onRenderError: string -> unit
-      parameters: FlowerParameter[] }
+      parameters: FlowerParameter[]
+      converters: ConverterDescriptor[] }
 
     member public me.Instance = me.instance
     member public me.Kind = me.kind
     member public me.Version = me.version
     member public me.Extension = me.extension
     member public me.Parameters = me.parameters
+    member public me.Converters = me.converters
     /// <summary>
     /// Returns the parameters that have no concrete value in the given context:
     /// required ones (must be collected) and optional ones (may be left blank).
@@ -581,6 +632,7 @@ type FlowerManager() =
                                   version = version
                                   extension = kindAttr.Extension
                                   parameters = parameters
+                                  converters = FlowerBinding.buildConverters instance
                                   onRenderError = send }
                         with ex ->
                             send $"Activation Error: {t.Name}: {ex.Message}"

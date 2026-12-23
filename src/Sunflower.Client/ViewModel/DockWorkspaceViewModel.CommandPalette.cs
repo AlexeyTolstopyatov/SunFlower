@@ -124,7 +124,12 @@ public partial class DockWorkspaceViewModel
         }
         catch (Exception ex)
         {
+            #if DEBUG
+            await _dialogService.ShowMessageDialogAsync("Attach Fail", ex.ToString());
             await Console.Error.WriteLineAsync($"[Palette] Attach source failed: {ex}");
+            #else
+            await _dialogService.ShowMessageDialogAsync("Attach Fail", ex.Message);
+            #endif
         }
     }
 

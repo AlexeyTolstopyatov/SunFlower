@@ -1,4 +1,4 @@
-﻿namespace Sunflower.Abstractions
+namespace Sunflower.Abstractions
 
 open System
 open System.Runtime.InteropServices
@@ -75,3 +75,22 @@ type FlowerInputAttribute(
 
     member _.Source = source
     member _.Description = description
+
+/// <summary>
+/// Marks a plugin method as an address/offset converter. The kernel reflects
+/// these methods at activation and exposes them to the "Convert Pointer" dialog.
+///
+/// The method returns Task&lt;T&gt; where T is the strictly-typed conversion result;
+/// ref/out/in parameters are not supported (async methods cannot declare them).
+/// Method names are irrelevant - only the attribute matters.
+/// </summary>
+[<AllowNullLiteral>]
+[<Sealed>]
+[<AttributeUsage(AttributeTargets.Method, AllowMultiple = false)>]
+type FlowerConvertAttribute(
+    name: string,
+    [<Optional; DefaultParameterValue(null: string)>] description: string) =
+    inherit Attribute()
+
+    member val Name = name with get, set
+    member val Description = description with get, set

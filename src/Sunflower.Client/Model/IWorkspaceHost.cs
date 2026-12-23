@@ -23,7 +23,7 @@ public interface IWorkspaceHost
     /// <summary>
     ///     Executes flower plugin for a target file
     /// </summary>
-    Task ExecuteFlowerAsync(FlowerData flower, string filePath, object[]? values = null);
+    Task<string?> ExecuteFlowerAsync(FlowerData flower, string filePath, object[]? values = null);
 
     /// <summary> that working set is changed </summary>
     event EventHandler? OpenedDocumentsChanged;

@@ -9,6 +9,7 @@
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
+using Sunflower.Client.Model;
 using Sunflower.Client.View;
 using Sunflower.Client.ViewModel;
 
@@ -61,6 +62,12 @@ public class DialogService(Window mainWindow)
         return result is TResult typedResult
             ? typedResult
             : default;
+    }
+
+    public async Task ShowMessageDialogAsync(string title, string text)
+    {
+        var messageVm = new InformationDialogViewModel(Font.SystemFont(), title, text);
+        _ = await ShowDialogAsync<InformationDialogViewModel, object?>(messageVm);
     }
 
     /// <summary>

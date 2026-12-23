@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Sunflower.Client.ViewModel"
+             mc:Ignorable="d" d:DesignWidth="520" d:DesignHeight="400"
+             x:Class="Sunflower.Client.View.ConvertPointerDialogView"
+             x:DataType="{x:Type vm:ConvertPointerDialogViewModel}">
+    <Interaction.Behaviors>
+        <KeyTrigger
+            Key="Escape">
+            <InvokeCommandAction
+                Command="{CompiledBinding CloseCommand}"/>
+        </KeyTrigger>
+        <KeyTrigger
+            Key="Enter">
+            <InvokeCommandAction
+                Command="{CompiledBinding ConvertCommand}"/>
+        </KeyTrigger>
+    </Interaction.Behaviors>
+    <StackPanel 
+        Spacing="10" 
+        MinWidth="480" 
+        MaxWidth="640">
+        <TextBlock 
+            Text="Convert Pointer" 
+            FontSize="15" 
+            FontWeight="SemiBold" />
+
+        <ComboBox
+            HorizontalAlignment="Stretch"
+            ItemsSource="{Binding Converters}"
+            SelectedItem="{Binding SelectedConverter, Mode=TwoWay}">
+            <ComboBox.ItemTemplate>
+                <DataTemplate 
+                    x:DataType="{x:Type vm:ConverterEntry}">
+                    <StackPanel 
+                        Orientation="Horizontal" 
+                        Spacing="8">
+                        <TextBlock
+                            Text="{Binding Converter.Name}"
+                            FontWeight="DemiBold" />
+                        <TextBlock
+                            Text="{Binding PluginName}"
+                            Foreground="{DynamicResource SecondaryTextBrush}" />
+                    </StackPanel>
+                </DataTemplate>
+            </ComboBox.ItemTemplate>
+        </ComboBox>
+
+        <TextBlock
+            Text="{Binding SelectedConverter.Converter.Description, FallbackValue=''}"
+            TextWrapping="Wrap"
+            Foreground="{DynamicResource SecondaryTextBrush}" />
+
+        <ScrollViewer MaxHeight="220">
+            <ItemsControl ItemsSource="{Binding Rows}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="{x:Type vm:PluginInputRowViewModel}">
+                        <StackPanel Spacing="4" Margin="0,0,0,10">
+                            <TextBlock
+                                Text="{Binding Description, FallbackValue='(no description provided)'}"
+                                Foreground="{DynamicResource SecondaryTextBrush}" />
+                            <Grid 
+                                ColumnSpacing="10" 
+                                ColumnDefinitions="Auto,*,Auto,Auto">
+                                <TextBlock Text="{Binding Label}" FontWeight="DemiBold" />
+                                <TextBox
+                                    Grid.Column="1"
+                                    Text="{Binding Value, Mode=TwoWay}"
+                                    Watermark="{Binding Label}" />
+                                <Button
+                                    Grid.Column="2"
+                                    IsVisible="{Binding CanBrowse}"
+                                    Command="{Binding BrowseCommand}"
+                                    Content="Browse" />
+                                <TextBlock
+                                    Grid.Column="3"
+                                    Text="(optional)"
+                                    IsVisible="{Binding IsOptional}"
+                                    Foreground="{DynamicResource SecondaryTextBrush}" />
+                            </Grid>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <TextBlock Text="{Binding ErrorMessage}" Foreground="Red" TextWrapping="Wrap" />
+        <Border
+            Background="{DynamicResource RegionBrush}"
+            BorderBrush="{DynamicResource BorderBrush}"
+            BorderThickness="1"
+            CornerRadius="4"
+            Padding="8">
+            <SelectableTextBlock
+                Text="{Binding Result, FallbackValue='Select a converter and press Convert'}"
+                FontFamily="{Binding FontBlock.Family}"
+                FontSize="{Binding FontBlock.Size}"
+                TextWrapping="Wrap" />
+        </Border>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button 
+                MinWidth="80" 
+                Command="{Binding ConvertCommand}">Convert</Button>
+            <Button 
+                MinWidth="80" 
+                Command="{Binding CloseCommand}">Close</Button>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

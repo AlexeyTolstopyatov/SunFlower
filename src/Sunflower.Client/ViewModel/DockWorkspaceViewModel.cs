@@ -160,6 +160,17 @@ public partial class DockWorkspaceViewModel : ObservableObject
             });
         }
 
+        if (_pluginService.FlowerCollection.Any(f => f.Converters.Length > 0))
+        {
+            items.Add(new CommandPaletteItem
+            {
+                Parameter = "Convert",
+                Name = "Convert Pointer",
+                Description = "Convert an address or offset using a plugin converter",
+                Action = ConvertPointerAsync
+            });
+        }
+
         var hexDoc = GetActiveHexDocument();
         if (hexDoc is not null)
         {
@@ -204,6 +215,14 @@ public partial class DockWorkspaceViewModel : ObservableObject
                     Name = "Convert Byte Selection",
                     Description = $"Convert [{selectedBytes.Length} selected bytes] to text/integers",
                     Action = async () => await PaletteBytesConverterAsync(hexDoc, selectedBytes)
+                });
+                
+                items.Add(new CommandPaletteItem
+                {
+                    Parameter = "FlowerConvert",
+                    Name = "Convert Pointer",
+                    Description = "Convert addresses through loaded Sunflower plugins using FlowerConvert method callback",
+                    Action = async () => await ConvertPointerAsync()
                 });
             }
         }
@@ -251,14 +270,14 @@ public partial class DockWorkspaceViewModel : ObservableObject
 
         IsBusy = true;
         BusyText = $"Sun is rising for {flower.Instance.Name}";
-        try
-        {
-            await Host.ExecuteFlowerAsync(flower, path, values);
-        }
-        finally
+        
+        var err = await Host.ExecuteFlowerAsync(flower, path, values);
+        if (err is {})
         {
             IsBusy = false;
+            await _dialogService.ShowMessageDialogAsync("Flower didn't rise", err);
         }
+        IsBusy = false;
     }
 
     /// <summary>
@@ -281,11 +300,11 @@ public partial class DockWorkspaceViewModel : ObservableObject
             ["buffer"] = imagePath,
         };
 
-        if (_workspaceService.CurrentProject is { } project)
-        {
-            foreach (var (role, fileName) in project.Sources)
-                known[role] = Path.Combine(project.WorkingDirectory, fileName);
-        }
+        if (_workspaceService.CurrentProject is not {} project) 
+            return known;
+        
+        foreach (var (role, fileName) in project.Sources)
+            known[role] = Path.Combine(project.WorkingDirectory, fileName);
 
         return known;
     }

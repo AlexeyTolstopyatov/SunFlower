@@ -1,4 +1,4 @@
-﻿//
+//
 // CoffeeLake (C) 2026-*
 //
 // PluginAnalysisService runs a specific plugin on the opened file,
@@ -133,6 +133,17 @@ public class PluginAnalysisService(WorkspaceService workspaceService, PluginServ
                 Console.WriteLine($"[{nameof(AnalyzeAndSaveAsync)}]: Highlight render failed, falling back...");
             }
         }
+        // A converter-only plugin (no [Seed] output) produces no report; skip the file.
+        if (exc is null && !flowerData.EnumerateFlowerSeeds().Any())
+        {
+            return new PluginContentView
+            {
+                FilePath = string.Empty,
+                HasError = false,
+                ErrorMessage = null
+            };
+        }
+
         // If graph isn't handled correct, the next chain handle it safe
         string renderResult;
         try

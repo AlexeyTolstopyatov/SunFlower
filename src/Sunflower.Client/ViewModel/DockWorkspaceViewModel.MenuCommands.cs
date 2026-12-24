@@ -45,7 +45,15 @@ public partial class DockWorkspaceViewModel
         var doc = GetActiveFileDocument();
         if (doc is not null)
         {
-            await doc.SaveAsync();
+            try
+            {
+                await doc.SaveAsync();
+            }
+            catch (Exception e)
+            {
+                await _dialogService.ShowMessageDialogAsync($"Unable to save {doc.Title}", e.Message);
+            }
+
             _workspaceService.ProjectService.MarkDirty();
             return;
         }

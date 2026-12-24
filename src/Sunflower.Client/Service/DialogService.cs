@@ -6,6 +6,7 @@
 // @creator: atolstopyatov2017@vk.com
 // 
 
+using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
@@ -26,10 +27,10 @@ public class DialogService(Window mainWindow)
 
         var view = new ViewLocator().Build(viewModel);
 
-        if (view is not Control dialogContent)
+        if (view is not {})
             return default;
 
-        dialogContent.DataContext = viewModel;
+        view.DataContext = viewModel;
         
         // Inject DialogService into the ViewModel if it has the property
         if (viewModel is DialogViewModel { DialogService: null } dialogVm) dialogVm.DialogService = this;
@@ -42,15 +43,16 @@ public class DialogService(Window mainWindow)
             return default;
 
         // Set content to the FlyoutPresenter
-        flyoutPresenter.Content = dialogContent;
+        flyoutPresenter.Content = view;
 
-        // Show the dialog – the window itself decides whether to animate (see
+        // Show the dialog
+        // the window itself decides whether to animate (see
         // WorkspaceWindow.DialogContainerOpened / DialogContainerClosed).
         dialogLayer.IsVisible = true;
         popup.IsOpen = true;
 
         var result = await _tcs.Task;
-
+        
         // Clean up
         flyoutPresenter.Content = null;
         dialogLayer.IsVisible = false;
@@ -68,6 +70,12 @@ public class DialogService(Window mainWindow)
     {
         var messageVm = new InformationDialogViewModel(Font.SystemFont(), title, text);
         _ = await ShowDialogAsync<InformationDialogViewModel, object?>(messageVm);
+    }
+
+    public async Task<T?> ShowInputDialogAsync<T>(string title, string text, string defaultVault = "")
+    {
+        var inputVm = new InputDialogViewModel(Font.SystemFont(), title, text, defaultVault);
+        return await ShowDialogAsync<InputDialogViewModel, T?>(inputVm);
     }
 
     /// <summary>

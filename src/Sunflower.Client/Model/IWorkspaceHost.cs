@@ -29,7 +29,7 @@ public interface IWorkspaceHost
     event EventHandler? OpenedDocumentsChanged;
 
     Task JumpToOffsetAsync(ulong offset);
-
+    Task SelectBytesAsync(ulong count);
     /// <summary>Writes the open tab's in-memory content to disk for the given file path.</summary>
     Task SaveDocumentAsync(string filePath);
 

@@ -27,5 +27,25 @@
             <hexr:AsciiColumn 
                 IsVisible="{CompiledBinding ShowAsciiColumn}"/>
         </hex:HexEditor.Columns>
+        
+        <hex:HexEditor.ContextFlyout>
+            <Flyout>
+                <TextBlock>
+                    <Run
+                        Foreground="{DynamicResource SecondaryTextBrush}"
+                        Text="Size (bytes): "/>
+                    <Run 
+                        Text="{Binding Editor.Selection.Range.ByteLength, FallbackValue=0}"/>
+                    
+                    <LineBreak/>
+                    
+                    <Run
+                        Foreground="{DynamicResource SecondaryTextBrush}"
+                        Text="Size (bits):"/>
+                    <Run 
+                        Text="{Binding Editor.Selection.Range.BitLength, FallbackValue=0}"/>
+                </TextBlock>
+            </Flyout>
+        </hex:HexEditor.ContextFlyout>
     </hex:HexEditor>
 </UserControl>

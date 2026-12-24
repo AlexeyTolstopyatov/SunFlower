@@ -160,17 +160,6 @@ public partial class DockWorkspaceViewModel : ObservableObject
             });
         }
 
-        if (_pluginService.FlowerCollection.Any(f => f.Converters.Length > 0))
-        {
-            items.Add(new CommandPaletteItem
-            {
-                Parameter = "Convert",
-                Name = "Convert Pointer",
-                Description = "Convert an address or offset using a plugin converter",
-                Action = ConvertPointerAsync
-            });
-        }
-
         var hexDoc = GetActiveHexDocument();
         if (hexDoc is not null)
         {
@@ -196,7 +185,7 @@ public partial class DockWorkspaceViewModel : ObservableObject
                 items.Add(new CommandPaletteItem
                 {
                     Parameter = "$Hex",
-                    Name = "Struct Layout...",
+                    Name = "Struct Layout",
                     Description = $"Reinterpret [{selectedBytes.Length} bytes] as a packed struct",
                     Action = async () => await PaletteStructLayoutAsync(hexDoc, selectedBytes)
                 });
@@ -222,7 +211,16 @@ public partial class DockWorkspaceViewModel : ObservableObject
                     Parameter = "FlowerConvert",
                     Name = "Convert Pointer",
                     Description = "Convert addresses through loaded Sunflower plugins using FlowerConvert method callback",
-                    Action = async () => await ConvertPointerAsync()
+                    Action = ConvertPointerAsync
+                });
+                
+                items.Add(new CommandPaletteItem
+                {
+                    Parameter = "$Hex",
+                    Name = "Select Fixed",
+                    Description = "Set bytes count to capture",
+                    Hotkey = "Shift+/",
+                    Action = SetByteSelectionCount
                 });
             }
         }
@@ -249,7 +247,15 @@ public partial class DockWorkspaceViewModel : ObservableObject
         vm.Prepare();
         await _dialogService.ShowDialogAsync<CommandPaletteDialogViewModel, object?>(vm);
     }
-    
+
+    [RelayCommand]
+    private async Task SetByteSelectionCount()
+    {
+        var result = await _dialogService.ShowInputDialogAsync<string>("Set Slice Length", "How many BYTEs will be captured");
+        Console.WriteLine(result);
+        await Host.SelectBytesAsync(ulong.Parse(result ?? "0"));
+    }
+
     private async Task RunFlowerAsync(FlowerData flower, string path)
     {
         var context = _workspaceService.BuildContext(path);

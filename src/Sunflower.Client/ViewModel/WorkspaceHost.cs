@@ -61,6 +61,24 @@ public sealed class WorkspaceHost : IWorkspaceHost
         return Task.CompletedTask;
     }
 
+    public Task SelectBytesAsync(ulong count)
+    {
+        var doc = _contentDock
+            .VisibleDockables?
+            .OfType<HexDocumentViewModel>()
+            .FirstOrDefault(vm => vm is { IsActive: true });
+
+        var start = doc.Editor.Caret.Location.ByteIndex;
+        var end = start + count;
+        
+        // [SelectBytesAsync] 81 -> 81
+
+        doc.Editor.Selection.Range = new BitRange(start, end);
+        //doc?.Editor?.Selection.Range.ExtendTo(new BitLocation(doc.Editor.Caret.Location.ByteIndex + count));
+        
+        return Task.CompletedTask;
+    }
+
     public async Task SaveDocumentAsync(string filePath)
     {
         var doc = FindDocument(filePath);

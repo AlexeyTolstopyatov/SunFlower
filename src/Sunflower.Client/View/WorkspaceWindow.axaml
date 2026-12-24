@@ -34,7 +34,8 @@
                             Command="{Binding SaveProjectCommand}" />
                         <NativeMenuItem 
                             Header="Save Project As" 
-                            Command="{Binding SaveProjectAsCommand}" Gesture="Ctrl+Shift+S" />
+                            Command="{Binding SaveProjectAsCommand}" 
+                            Gesture="Ctrl+Shift+S" />
                         <NativeMenuItemSeparator />
                         <NativeMenuItem 
                             Header="Import File" 
@@ -50,7 +51,8 @@
                     <NativeMenu>
                         <NativeMenuItem 
                             Header="Save File" 
-                            Command="{Binding SaveActiveDocumentCommand}" Gesture="Ctrl+S" />
+                            Command="{Binding SaveActiveDocumentCommand}" 
+                            Gesture="Ctrl+S" />
                         <NativeMenuItemSeparator />
                         <NativeMenuItem 
                             Header="Export Selected File" 
@@ -69,8 +71,12 @@
                 <NativeMenuItem.Menu>
                     <NativeMenu>
                         <NativeMenuItem
+                            Header="Convert Bytes" 
+                            Command="{Binding BytesConverterCommand}" />
+                        <NativeMenuItem
                             Header="Convert Pointer" 
                             Command="{Binding ConvertPointerCommand}" />
+                        <NativeMenuItemSeparator/>
                         <NativeMenuItem
                             Header="Jump At" 
                             Command="{Binding JumpAtCommand}" />
@@ -81,12 +87,15 @@
                         <NativeMenuItem 
                             Header="Struct Layout" 
                             Command="{Binding StructLayoutCommand}" />
-                        <NativeMenuItem 
-                            Header="Bytes Converter" 
-                            Command="{Binding BytesConverterCommand}" />
                         <NativeMenuItemSeparator />
+                        <NativeMenuItem
+                            Gesture="Ctrl+Alt+OemQuestion"
+                            Header="Specify Selection Range"
+                            Command="{CompiledBinding SetByteSelectionCountCommand}">
+                        </NativeMenuItem>
                         <NativeMenuItem 
-                            Header="Save Selection" 
+                            Header="Save Selection"
+                            Gesture="Ctrl+Alt+S"
                             Command="{Binding SaveSelectionCommand}" />
                     </NativeMenu>
                 </NativeMenuItem.Menu>
@@ -123,7 +132,6 @@
         <!-- </Grid> -->
         
         <Grid x:Name="RootGrid">
-        
             <view:DockWorkspaceView
                 Margin="4,2"
                 x:Name="DockingWorkspace"

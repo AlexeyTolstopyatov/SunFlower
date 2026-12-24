@@ -22,8 +22,6 @@ This repository includes following parts of my work:
 > Sources of plugins contains in [SunFlower.Plugins](https://github.com/AlexeyTolstopyatov/SunFlower.Plugins/) repository
 > and not depend on this reporsitory life
 
-![Sunflower client](assets/sunflower_windows.png)
-
 ### User Interface
 
 User interface inherits completely not only Avalonia Fluent Theme.
@@ -31,13 +29,18 @@ This project was migrated from WPF where main UI decorations were in a HandyCont
 The experimental `HandyControls.Avalonia` assembly was included. The controls design concept
 mostly bases on handy controls, ~~In any case, I tried to follow this UI concept~~
 
+
+| Test Platform           | Dark                         | Light                          |
+|-------------------------|------------------------------|--------------------------------|
+| Microsoft Windows 11    | ![dark](assets/dark-5.0.png) | ![light](assets/light-5.0.png) |
+| Pop_ OS 26 (COSMIC DE)  | ![dark](assets/pop-26-5.0-dark.png) | ![light](assets/pop-26-5.0-light.png) |
+| Debian 13 (Niri WM)     | ![dark](assets/debian-13-5.0-dark.png) | ![light](assets/debian-13-5.0-light.png) |
+
 ### User Experience Concept
 
 The second idea was a friendly user interface and the _most minimal_ user experience concept.
-That's why you can't see a system/user control menu here. To operate with any project entry/user control
-you should to use a command palette. 
-
-![Command Palette](assets/command_palette.png)
+The experiment with command palette only wasn't good idea and native menu with all toolkit
+are present in the workspace window. 
 
 First `[ ]`-rounded arguments tell what UI components or input are needed to execute a command. 
 Shorten command arguments are means: 
@@ -75,8 +78,6 @@ For making new sunflower plugin:
 5) Build and Drop .DLL into `%Application%/Plugins`
 6) Run SunFlower and see what you can!
 
-![Sunflower at the archVM](assets/sunflower_linux.png)
-
 ### An architecture problems that seriously bother me, but I can't fix them
 
  - Versions incompatibility - Unfortunately Sunflower plugins which are differ the foundation are **incompatible**.
@@ -108,3 +109,4 @@ All frameworks and toolkits
  - [Flower Context](docs/flowerctx.md) - see what the client think about workspace and your flowers;
  - [Complex Data Types Beautiful Packing](docs/seed-report.md) - Make your report awesome; 
 Other files which weren't add here are located in `docs` subdirectory
+ - [Converter API](docs/seed-convert.md) - Develop and use plugin converters from the client side 

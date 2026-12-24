@@ -76,6 +76,7 @@
         <entry key="src/Sunflower.Client/View/Dock/ExplorerDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/Graph/SubGraphView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/GraphDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
+        <entry key="src/Sunflower.Client/View/Dock/HexDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/Dock/TextDocumentView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/DockWorkspaceView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />
         <entry key="src/Sunflower.Client/View/ExecuteDialogView.axaml" value="src/Sunflower.Client/Sunflower.Client.csproj" />

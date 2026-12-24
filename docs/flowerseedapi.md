@@ -1,6 +1,6 @@
 # Plugins development | usage of `SunFlower.Abstractions` 1.x-4.x
 
-<img src="assets/sunflower.svg" align="right" width="128" height="128">
+<img src="../assets/sunflower.svg" align="right" width="128" height="128">
 
 All plugins what connects with SunFlower client are uses basic definitions
 what declared in the `SunFlower.Abstractions` namespace

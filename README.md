@@ -6,7 +6,8 @@ Sunflower is an open-source, user-friendly, crossplatform disassembler and
 plugin-driven system designed for binary analysis.
 
 Was inspired _by IDA, ReDasm, Binary Ninja, Ghidra, PEAnathomist, 
-CFFExplrer, Semi VB Decompiler_, and other various toolkits.
+CFFExplrer, Semi VB Decompiler_, and other various toolkits. 
+But Sunflower doesn't pretend at the any disassembler/SRE replacement! 
 
 Main idea was "Make a hybrid architecture and avoid any embedded functional".
 
@@ -52,12 +53,32 @@ Shorten command arguments are means:
 > Command "`[$Hex]` Struct Layout" accepts an active Hex tab
 > and selection of bytes in this active tab.  
 
+Clear sunflower use cases (i.e. without any plugin) are presented next
+
+| Scope                    | Func                         | Description                      |
+|--------------------------|------------------------------|----------------------------------|
+| Hexadecimal Editor       | Select Fixed                 | Specify byte count and select them |
+| Hexadecimal Editor       | Save Selection               | Write captured byte in new file  |
+| Hexadecimal Editor       | Disassemble Selection        | Apply Sunflower.Dasm at the selected byte range |
+| Hexadecimal Editor       | Struct Layout                | Reinterpret selected bytes as a type using JSON |
+| Hexadecimal Editor       | Fast Range                   | Size and bit size of selected bytes |
+| Hexadecimal Editor       | Jump At                      | Relative/Absolute jump by address |
+| Hexadecimal Editor       | Convert Bytes                | Convert selected bytes into integers/strings |
+| File                     | Convert Pointer              | Call plugin converter callback to convert pointers |
+| File                     | File Information             | Fast file info dialog           |
+| File                     | Run Flower                   | Call plugin entry point then emit result in new file |
+| File/Hexadecimal Editor  | Highlight Bytes              | Apply `.FHL` file at the opened hex tab |
+| File                     | Export                       | Emit file out of project capsule |
+| Workspace                | Import                       | Add new file in project         |
+| Workspace                | Attach Source                | Add context to the selected file |
+| Workspace                | Attach Graph                 | Open rendered `.FGR` graph in new tab |
+
 ### Out-of-box Sunflower Plugins
 
 Every release of Sunflower here contains not only four core components.
 In releases always will be represented plugins for definition
  - `MZ` Executables (real-mode x86 applications);
- - `NE` segmented Executables (first protected-mode x86 applications);
+ - `NE` Segmented Executables (first protected-mode x86 applications);
  - `LE` OS/2-Windows386 executables; 
  - `LX` OS/2-ArcaOS standard executables;
  - `PE` Windows NT stndard applications;
@@ -105,7 +126,7 @@ All frameworks and toolkits
  - [Plugins develoment notes (1.x-4.x)](docs/flowerseedapi.md) - stages & abstractions application;
  - [Versioning notes](VERSIONING.md) - Which plugins/extensions are be accepted by Sunflower kernel;
  - [Highlight Flower Target (5.x)](docs/highlight-plugin.md) - see how to make a Highlight plugin type;
- - [Code Flower Target (5.x)](docs/) - see how to make a code plugin type and bind with Disassember core; 
+ - [Code Flower Target (5.x)](docs/code-plugin.md) - see how to make a code plugin type and bind with Disassember core; 
  - [Flower Context](docs/flowerctx.md) - see what the client think about workspace and your flowers;
  - [Complex Data Types Beautiful Packing](docs/seed-report.md) - Make your report awesome; 
 Other files which weren't add here are located in `docs` subdirectory

@@ -30,15 +30,17 @@ open Sunflower.Abstractions
 [<Seed(Name = "Entry Bundles", Description = "manual page text about...")>]
 member _.EntryBundles : SeedNode =
     SeedNode.Section("Entry Bundles",
-        [
-            SeedNode.Table(SeedTable(
-                [| SeedColumn("bundleType", FlowerType.U1)
-                   SeedColumn("count", FlowerType.U2)
-                   SeedColumn("objectNumber", FlowerType.U4) |],
-                [| [| "0x01"; "0x02"; "0x0003" |] |]))
-            SeedNode.Lines([ "entry 1"; "entry 2"; "entry 3" ])
-            SeedNode.Hex(someBytes)
-        ])
+        [ SeedNode.Table(SeedTable(
+            [| SeedColumn("bundleType", FlowerType.U1)
+                SeedColumn("count", FlowerType.U2)
+                SeedColumn("objectNumber", FlowerType.U4) |],
+            [| [| "0x01"; "0x02"; "0x0003" |] |]))
+          SeedNode.Lines([ "entry 1"; "entry 2"; "entry 3" ])
+          SeedNode.Hex(someBytes) ])
+
+member _.Resources : SeedNode = 
+    SeedNode.Section("Resource Table", 
+    [ [| for rsrc in _.dump.Resources -> SeedNode.DataTable( FlowerReflection.DictionaryToDataTable (rsrc) ) |] ])
 ```
 
 ## API Usage: C#/VB
@@ -84,7 +86,7 @@ given seed content will be
 
 `SeedColumn(name, flowerType)` renders as `` `name:type` `` in the table header,
 using the same `FlowerType` vocabulary as `FlowerReport.forColumnFl`
-(`:1`, `:2`, `:4`, `:8`, `:sz`, `:ps`, `:f`, `:s`…).
+(`:1`, `:2`, `:4`, `:8`, `:sz`, `:ps`, `:f`, `:s`).
 
 ## Rules of thumb
 

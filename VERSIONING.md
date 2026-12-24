@@ -1,13 +1,13 @@
 ## Versioning Plugins (must read and know)
 
-<img src="/assets/sunflower.svg" align="right" width="128" height="128">
+<img src="assets/sunflower.svg" align="right" width="128" height="128">
 
 In Sunflower package exists two critical important
-parts. They are `SunFlower.Abstractions.IFlowerSeed` interface 
-and `SunFlower.Abstractions.Attributes.FlowerSeedContract` atteibute entity
+parts. They are `SunFlower.Abstractions.IFlower` interface 
+and `SunFlower.Abstractions.Attributes.FlowerVersionContract` attribute entity.
 
 Sunflower loader kernel checks 
-`FlowerSeedContract` versions and unload plugins which not satisfied
+`FlowerVersionContract` versions and unload plugins which not satisfied
 current version of Abstractions. 
 
 ### Major version
@@ -19,6 +19,7 @@ plugins with different Major Version.
 Means big compatible changes mostly in private
 API or private software regions which improve
 functional and backwards compatibility. 
+Kernel not guarantee correct execution of plugin.
 
 ### Build version (or Fixup increment)
 Not means actually build ordinal, but means

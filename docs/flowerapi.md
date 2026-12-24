@@ -1,6 +1,6 @@
 # Plugins development | usage of `SunFlower.Abstractions` 5.0
 
-<img src="assets/sunflower.svg" align="right" width="128" height="128">
+<img src="../assets/sunflower256.png" align="right" width="128" height="128">
 
 ### Abstract
 
@@ -61,6 +61,11 @@ public class PeWithDebugFlower : IFlower
 }
 ```
 
+> [!WARNING]
+> The `[Seed]` properties have a high pririty than `[Seed]` fields!
+> The report blocks order equals the properties then fields declaration
+order. Don't be sure that runtime migration not breaks the report blocks order.
+
 - **`IFlower` is a marker** — it only requires `Name`. The entry point is
   discovered by reflection as any public instance method named `CreateAsync` that
   returns a `Task`; its signature is free-form (no stub methods).
@@ -69,6 +74,14 @@ public class PeWithDebugFlower : IFlower
 - **`[FlowerVersionContract(5, 0, 0)]`** — must match the kernel major version.
 - **`[Seed(name, description)]`** — marks an output property/field.
 - **`[FlowerInput(source, optional, description)]`** — declares an input binding.
+
+> [!TIP]
+> I've made a solution to give a minimal way to catch runtime errors - 
+> removed previous `Status` field. 
+> 
+> If plugin fails (i.e. throws exception) the client side
+> doesn't emit resulting file. Client will show message dialog with plugin
+> fail details. No more. 
 
 ## Entry-point parameters
 

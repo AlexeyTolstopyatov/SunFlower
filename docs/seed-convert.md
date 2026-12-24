@@ -22,9 +22,9 @@ Application of it presented next on the listing
 ```csharp
 [Flower(FlowerTarget.Data)]
 [FlowerVersionContract(5, 0, 0)]
-public class NE : IFlower {
-    [Seed("Alignment Shift", "some text about it.")]
-    public ushort Shift { get; set; }
+public class LE : IFlower {
+    [Seed("Offset to the First data page", "some text about it.")]
+    public uint DataPage { get; set; }
 
     [Seed(
         "Segment Table", 
@@ -33,15 +33,15 @@ public class NE : IFlower {
     public Segment[] Segments { get; private set; }
 
     [FlowerConverter(
-        "Module FAR -> File Offset",
-        "Compute file offset using loaded segment table dump"
+        "FAR -> File Offset",
+        "Convert module far pointers into raw file offsets"
     )]
-    public Task<long> GetFileOffset(ushort segmentNumber, long offset) => 
-        Task.FromResult(segmentOffset > 0 ? (Segments[segmentNumber - 1].FileOffset << Shift) + offset : 0);
+    public Task<long> GetFileOffset(uint objectNumber, long offset) => 
+        Task.FromResult(objectNumber > 0 ? (Segments[objectNumber - 1].PageIndex << DataPage) + offset : 0); // Example of math
 
     // CreateAsync(...) is following
 
-    public string Name => "Win16 Executable Dump"
+    public string Name => "LE Generate MDBook"
 }
 
 ```
@@ -49,3 +49,12 @@ public class NE : IFlower {
 One warning what the listing is trying to focus on: 
 "If segment table isn't filled the `GetFileOffset` converter call returns 0". 
 In other words, this plugin must be initialized correct.
+
+After calling "LE Generate MDBook" plugin the table will be initialized
+and next requests to the Converter callback will be handled right.
+
+To use converter dialog click menu `Element` then `Convert Pointer`
+or call command palette and print "Convert Pointer". 
+
+![converter call](/assets/flower_convert-call.png)
+

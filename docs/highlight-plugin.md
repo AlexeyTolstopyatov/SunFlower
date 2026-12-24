@@ -79,4 +79,9 @@ then put into binary (i.e. MessagePack) file which will be produced by client in
 To see highlighted bytes of program opcode after calling, stay open the tab with
 file for whom the `CodeHighlightFlower` calls. 
 
+![highlight](/assets/pop-26-5.0-dark.png)
+
+AvaloniaHex control at the moment of 11.3 release doesn't support a variant brush
+to highlight bytes.
+
 This was an example of application `*.FHL` files. 

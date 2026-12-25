@@ -3,13 +3,13 @@
 open System
 open System.Collections.Generic
 open System.Data
+open System.Globalization
 open System.Linq
+open System.Numerics
 open System.Reflection
 open System.Text
 open Sunflower.Abstraction
 open Sunflower.Abstractions
-open Sunflower.Abstractions.Pointers
-
 
 module FlowerReflection =
     // CoffeeLake 2025-*
@@ -35,9 +35,59 @@ module FlowerReflection =
     //
     // Column (type) declaration:
     //      FlowerReport.ForColumn("lpExternalTable", typeof(int)) -> "lpExternalTable:4"
+
+    /// <summary>
+    /// My integer numbers wizard
+    /// Tries return a string of formatter number in any base given
+    /// Based bases (:D) are writing in the prefix form, the custom (e.g. base := 3)
+    /// are will be written in the postfix form:
+    ///
+    /// <code>
+    /// (B)N : (3)010, (20)C00JAC etc.
+    /// </code>
+    /// </summary>
+    let private formatArbitraryBase<'I when 'I :> IBinaryInteger<'I>> (value: 'I) (numberBase: uint) =
+        if numberBase < 2u || numberBase > 36u then
+            invalidArg (nameof numberBase) "Base must be between 2 and 36."
+
+        let alphabet = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        let radix = 'I.CreateChecked(numberBase)
+
+        if 'I.IsZero value then
+            "0"
+        else
+            let isNegative = 'I.IsNegative value
+            let mutable current = if isNegative then -value else value
+            let mutable chars = []
+
+            while not ('I.IsZero current) do
+                let pack = 'I.DivRem(current, radix)
+                let quotient, remainder = pack.ToTuple()
+
+                chars <- alphabet[Convert.ToInt32(remainder)] :: chars
+                current <- quotient
+
+            let digits = $"({numberBase})" + String(List.toArray chars)
+
+            if isNegative then "-" + digits else digits
+
+    let private formatBinaryInteger<'I when 'I :> IBinaryInteger<'I>> (numberBase: uint) (anyNumber: 'I) =
+        let hexWidth = anyNumber.GetByteCount() * 2
+
+        match numberBase with
+        | 2u ->
+            let binWidth = hexWidth * 4
+            "0b" + anyNumber.ToString($"B{binWidth}", CultureInfo.InvariantCulture)
+        | 10u -> anyNumber.ToString("D", CultureInfo.InvariantCulture)
+        | 16u -> "0x" + anyNumber.ToString($"X{hexWidth}", CultureInfo.InvariantCulture)
+        | 8u -> "0o" + formatArbitraryBase anyNumber 8u
+        | other -> formatArbitraryBase anyNumber other
+
     /// <summary>
     /// Accepts only types by value. Throws exceptions.
     /// Uses standard .NET reflection for types deserialization.
+    ///
+    /// <exception cref="InvalidArgumentException"> Object requests numeric base out of [2; 36] bounds </exception>
     /// </summary>
     [<CompiledName "DictionaryDataTable">]
     let dictionaryDataTable<'TSafe> (inst: 'TSafe) : DataTable =
@@ -47,9 +97,13 @@ module FlowerReflection =
 
         let typ = typeof<'TSafe>
 
-        let properties = typ.GetProperties(BindingFlags.Public ||| BindingFlags.Instance)
+        let properties =
+            typ.GetProperties(BindingFlags.Public ||| BindingFlags.Instance)
+            |> Seq.filter (fun e -> e.GetCustomAttributes<SilentAttribute>().Count() = 0)
 
-        let fields = typ.GetFields(BindingFlags.Public ||| BindingFlags.Instance)
+        let fields =
+            typ.GetFields(BindingFlags.Public ||| BindingFlags.Instance)
+            |> Seq.filter (fun f -> f.GetCustomAttributes<SilentAttribute>().Count() = 0)
 
         let getTypeEnum (t: Type) =
             match t with // guards and generics
@@ -69,35 +123,33 @@ module FlowerReflection =
             | _ when t = typeof<DateTime> -> FlowerType.AnyStr
             | _ -> FlowerType.AnyStr
 
-        let getValueString (value: obj) =
+        let getValueString (value: obj) (metadata: MemberInfo) =
+            let numberBase =
+                metadata.GetCustomAttribute<IntegerBaseAttribute>() // redirect metadata
+                |> Option.ofObj
+                |> Option.map _.Base
+                |> Option.defaultValue 16u
+
             match value with
-            | null -> String.Empty
-            // | :? int8
-            // | :? int16
-            // | :? int32
-            // | :? int64
-            // | :? uint8
-            // | :? uint16
-            // | :? uint32
-            // | :? uint64 -> $"{value}" --> type redefinition doesn't work right :D!!!
-            | :? U8Ptr
-            | :? I8Ptr as b -> $"0x{b:X2}"
-            | :? U16Ptr
-            | :? I16Ptr as w -> $"0x{w:X4}"
-            | :? U32Ptr
-            | :? I32Ptr as dw -> $"0x{dw:X8}"
-            | :? U64Ptr
-            | :? I64Ptr as qw -> $"0x{qw:X16}"
+            | :? byte as v -> formatBinaryInteger numberBase v
+            | :? sbyte as v -> formatBinaryInteger numberBase v
+            | :? int16 as v -> formatBinaryInteger numberBase v
+            | :? uint16 as v -> formatBinaryInteger numberBase v
+            | :? int as v -> formatBinaryInteger numberBase v
+            | :? uint32 as v -> formatBinaryInteger numberBase v
+            | :? int64 as v -> formatBinaryInteger numberBase v
+            | :? uint64 as v -> formatBinaryInteger numberBase v
+            | :? Int128 as v -> formatBinaryInteger numberBase v
+            | :? UInt128 as v -> formatBinaryInteger numberBase v
+            | :? nativeint as v -> formatBinaryInteger numberBase v
+            | :? unativeint as v -> formatBinaryInteger numberBase v
+            | :? BigInteger as v -> formatBinaryInteger numberBase v
             | :? DateTime as dt -> dt.ToString("yyyy-MM-dd HH:mm:ss")
             | :? array<Char> as sz ->
-                  let str = sz
-                          |> String
-                          |> FlowerReport.safeString
-                  $"`{str}`"                        
+                let str = sz |> String |> FlowerReport.safeString
+                $"`{str}`"
             | :? array<Byte> as ps ->
-                let str = ps
-                          |> Encoding.ASCII.GetString
-                          |> FlowerReport.safeString
+                let str = ps |> Encoding.ASCII.GetString |> FlowerReport.safeString
                 $"`{str}`"
             | _ -> value.ToString()
 
@@ -107,7 +159,7 @@ module FlowerReflection =
                     let value = prop.GetValue(inst)
                     let flt = getTypeEnum prop.PropertyType
                     let typeStr = FlowerReport.forColumnFl (prop.Name, flt)
-                    dt.Rows.Add(typeStr, getValueString value) |> ignore
+                    dt.Rows.Add(typeStr, getValueString value prop) |> ignore
                 with ex ->
                     dt.Rows.Add(prop.Name, $"Error: {ex.Message}") |> ignore
 
@@ -116,7 +168,7 @@ module FlowerReflection =
                 let value = field.GetValue(inst)
                 let flt = getTypeEnum field.FieldType
                 let typeStr = FlowerReport.forColumnFl (field.Name, flt)
-                dt.Rows.Add(typeStr, getValueString value) |> ignore
+                dt.Rows.Add(typeStr, getValueString value field) |> ignore
             with ex ->
                 dt.Rows.Add(field.Name, $"Error: {ex.Message}") |> ignore
 
@@ -134,26 +186,33 @@ module FlowerReflection =
     [<CompiledName "ListToDataTable">]
     let listToDataTable<'T> (items: IEnumerable<'T>) : DataTable =
         let getValueString (value: obj) =
+            let numberBase =
+                value.GetType().GetCustomAttribute<IntegerBaseAttribute>()
+                |> Option.ofObj
+                |> Option.map _.Base
+                |> Option.defaultValue 16u
+
             match value with
-            | :? U8Ptr
-            | :? I8Ptr as b -> $"0x{b:X2}"
-            | :? U16Ptr
-            | :? I16Ptr as w -> $"0x{w:X4}"
-            | :? U32Ptr
-            | :? I32Ptr as dw -> $"0x{dw:X8}"
-            | :? U64Ptr
-            | :? I64Ptr as qw   -> $"0x{qw:X16}"
+            | :? byte as v -> formatBinaryInteger numberBase v
+            | :? sbyte as v -> formatBinaryInteger numberBase v
+            | :? int16 as v -> formatBinaryInteger numberBase v
+            | :? uint16 as v -> formatBinaryInteger numberBase v
+            | :? int as v -> formatBinaryInteger numberBase v
+            | :? uint32 as v -> formatBinaryInteger numberBase v
+            | :? int64 as v -> formatBinaryInteger numberBase v
+            | :? uint64 as v -> formatBinaryInteger numberBase v
+            | :? Int128 as v -> formatBinaryInteger numberBase v
+            | :? UInt128 as v -> formatBinaryInteger numberBase v
+            | :? nativeint as v -> formatBinaryInteger numberBase v
+            | :? unativeint as v -> formatBinaryInteger numberBase v
+            | :? BigInteger as v -> formatBinaryInteger numberBase v
             | :? DateTime as dt -> dt.ToString("yyyy-MM-dd HH:mm:ss")
-            | :? String as str  -> str |> FlowerReport.safeString
+            | :? String as str -> str |> FlowerReport.safeString
             | :? array<Char> as sz ->
-                let str = sz
-                          |> String
-                          |> FlowerReport.safeString
+                let str = sz |> String |> FlowerReport.safeString
                 $"`{str}`"
             | :? array<Byte> as ps ->
-                let str = ps
-                          |> Encoding.ASCII.GetString
-                          |> FlowerReport.safeString
+                let str = ps |> Encoding.ASCII.GetString |> FlowerReport.safeString
                 $"`{str}`"
             | _ -> $"{value}"
 
@@ -165,7 +224,7 @@ module FlowerReflection =
                 t.GetGenericArguments()[0]
             else
                 t
-        
+
         // First item columns construct
         let firstItem =
             if items <> null then
@@ -177,21 +236,27 @@ module FlowerReflection =
         | Some _ ->
             let properties =
                 itemType.GetProperties(BindingFlags.Public ||| BindingFlags.Instance)
-                |> Seq.filter(fun p -> p.GetCustomAttributes<SilentAttribute>().ToArray().Length = 0)
+                |> Seq.filter (fun p -> p.GetCustomAttributes<SilentAttribute>().ToArray().Length = 0)
                 |> Seq.filter _.CanRead
                 |> Seq.toArray
 
-            let fields = itemType.GetFields(BindingFlags.Public ||| BindingFlags.Instance)
-                         |> Seq.filter(fun x -> x.GetCustomAttributes<SilentAttribute>().ToArray().Length = 0)
-                         
-            let propColumns = [| for p in properties -> p.Name, FlowerReport.forColumn(p.Name, p.PropertyType) |] |> dict
-            let fieldColumns = [| for f in fields -> f.Name, FlowerReport.forColumn(f.Name, f.FieldType) |] |> dict
-            
+            let fields =
+                itemType.GetFields(BindingFlags.Public ||| BindingFlags.Instance)
+                |> Seq.filter (fun x -> x.GetCustomAttributes<SilentAttribute>().ToArray().Length = 0)
+
+            let propColumns =
+                [| for p in properties -> p.Name, FlowerReport.forColumn (p.Name, p.PropertyType) |]
+                |> dict
+
+            let fieldColumns =
+                [| for f in fields -> f.Name, FlowerReport.forColumn (f.Name, f.FieldType) |]
+                |> dict
+
             for prop in properties do
-                dt.Columns.Add(FlowerReport.forColumn(prop.Name, prop.PropertyType)) |> ignore
+                dt.Columns.Add(FlowerReport.forColumn (prop.Name, prop.PropertyType)) |> ignore
 
             for field in fields do
-                dt.Columns.Add(FlowerReport.forColumn(field.Name, field.FieldType)) |> ignore
+                dt.Columns.Add(FlowerReport.forColumn (field.Name, field.FieldType)) |> ignore
 
             dt.Columns.Add("#", typeof<int>) |> ignore
 

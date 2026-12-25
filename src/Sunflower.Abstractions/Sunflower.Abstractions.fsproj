@@ -9,9 +9,9 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Include="Pointers.fs" />
         <Compile Include="FlowerAttribute.fs"/>
         <Compile Include="SilentAttribute.fs" />
+        <Compile Include="IntegerBaseAttribute.fs" />
         <Compile Include="FlowerReport.fs"/>
         <Compile Include="FlowerReflection.fs"/>
         <Compile Include="SeedNode.fs"/>

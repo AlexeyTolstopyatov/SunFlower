@@ -1,8 +1,5 @@
 ﻿namespace Sunflower.Dasm.Managed
 
-open System
-open Sunflower.Dasm
-
 [<AbstractClass>]
 type ManagedOperand(bytesOffset: int, bytesLength: int) =
     member _.BytesOffset = bytesOffset

@@ -1,7 +1,5 @@
 ﻿namespace Sunflower.Abstractions
 
-open System
-open System.Text
 open MessagePack
 
 ///

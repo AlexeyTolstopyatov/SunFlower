@@ -6,7 +6,6 @@ open System.Collections.Generic
 open System.Data
 open System.Diagnostics
 open System.IO
-open System.Linq
 open System.Reflection
 open System.Text
 open System.Threading.Tasks
@@ -14,8 +13,6 @@ open Sunflower.Kernel
 open Sunflower.Abstractions
 open Microsoft.FSharp.Collections
 open Sunflower.Kernel.Writers
-open Sunflower.Abstractions
-open Sunflower.Abstractions.Pointers
 
 //
 // CoffeeLake 2025-*
@@ -401,12 +398,17 @@ type public FlowerData =
             // I hope is works correct, because of two val/ref types comparison
             // is a strange process. All whole types are inherits Object implicitly
             // but Generic methods have less methods than default object type
+            //
+            // yo, coffelake made a stupid way to escape F# types :D
             let ty = t.GetType()
-            let ctor = ty.GetConstructor(Type.EmptyTypes)
-            if isNull ctor then
-                false
-            else
-                Object.Equals(ctor.Invoke([| |]), t)
+            try
+                // Once thing: If object really contain zeroes or has a default filled form
+                // The first script is needed to catch and skip (set "Zero Filled" marker)
+                // The second is needed to be just skipped then render as it is. 
+                let empty = Activator.CreateInstance ty :?> 'T // No parameterless constructor found
+                
+                Object.Equals(empty, t)
+            with | _ -> false
                 
         let presentText (_, _, instance: obj) = 
             try
@@ -424,13 +426,13 @@ type public FlowerData =
                         |> ignore 
             with ex ->
                 me.onRenderError "### Render Error (text)"
-                me.onRenderError $"**{ex.GetType().Name}:** {ex.Message}"
-                "### Render Error (text)"
-                    |> builder.AppendLine
-                    |> ignore
-                $"**{ex.GetType().Name}:** {ex.Message}"
-                    |> builder.AppendLine
-                    |> ignore
+                me.onRenderError $"**{ex.GetType().Name}:** {ex}"
+                // "### Render Error (text)"
+                //     |> builder.AppendLine
+                //     |> ignore
+                // $"**{ex.GetType().Name}:** {ex}"
+                //     |> builder.AppendLine
+                //     |> ignore
         /// Given by <c>GetType().GetValue()</c> Object instance holds
         /// constraints and type metadata, but this is not used unfortunately in this code scope
         ///
@@ -458,10 +460,10 @@ type public FlowerData =
         let getValueString (value: obj) : string =
             match value with
             | null -> String.Empty
-            | :? U8Ptr | :? I8Ptr as b -> $"0x{b:X2}"
-            | :? U16Ptr | :? I16Ptr as w -> $"0x{w:X4}"
-            | :? U32Ptr | :? I32Ptr as dw -> $"0x{dw:X8}"
-            | :? U64Ptr | :? I64Ptr as qw -> $"0x{qw:X16}"
+            | :? uint8 | :? int8 as b -> $"0x{b:X2}"
+            | :? uint16 | :? int16 as w -> $"0x{w:X4}"
+            | :? uint32 | :? int32 as dw -> $"0x{dw:X8}"
+            | :? uint64 | :? int64 as qw -> $"0x{qw:X16}"
             | :? DateTime as dt -> dt.ToString("yyyy-MM-dd HH:mm:ss")
             | :? bool as b -> if b then "true" else "false"
             | :? array<Char> as sz -> sz |> String |> FlowerReport.safeString |> sprintf "`%s`"
@@ -487,16 +489,23 @@ type public FlowerData =
                 match tryElementType (t.GetType()) with
                 | Some elem when elem = typeof<byte> ->
                     (t :?> System.Collections.IEnumerable)
-                    |> Seq.cast<byte> |> Seq.toArray |> FlowerMarkdownWriter.formatHexDump
+                    |> Seq.cast<byte>
+                    |> Seq.toArray
+                    |> FlowerMarkdownWriter.formatHexDump
                 | Some elem when elem = typeof<string> ->
-                    t |> FlowerMarkdownWriter.formatStrings
+                    t
+                    |> FlowerMarkdownWriter.formatStrings
                 | Some elem when isScalarType elem ->
                     (t :?> System.Collections.IEnumerable)
-                    |> Seq.cast<obj> |> Seq.map getValueString |> String.concat "\n"
+                    |> Seq.cast<obj>
+                    |> Seq.map getValueString
+                    |> String.concat "\n"
                 | Some _ ->
-                    fromEnumerableDynamic t |> FlowerMarkdownWriter.formatTable
+                    fromEnumerableDynamic t
+                    |> FlowerMarkdownWriter.formatTable
                 | None ->
-                    fromDynamic t |> FlowerMarkdownWriter.formatTable
+                    fromDynamic t
+                    |> FlowerMarkdownWriter.formatTable
         
         let presentDynamic (name: string, description: string, t: obj) =
             try

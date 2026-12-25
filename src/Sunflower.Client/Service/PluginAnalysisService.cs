@@ -152,11 +152,11 @@ public class PluginAnalysisService(WorkspaceService workspaceService, PluginServ
         }
         catch (Exception renderEx)
         {
-            renderResult = $"# {pluginName}\n\n**Render Error:** {renderEx.Message}\n\n```\n{renderEx}\n```";
+            renderResult = $"# {pluginName}\anyNumber\anyNumber**Render Error:** {renderEx.Message}\anyNumber\anyNumber```\anyNumber{renderEx}\anyNumber```";
         }
 
         var content = exc is not null
-            ? $"# {pluginName}\n\n**Error:** {exc.Message}\n\n```\n{exc}\n```"
+            ? $"# {pluginName}\anyNumber\anyNumber**Error:** {exc.Message}\anyNumber\anyNumber```\anyNumber{exc}\anyNumber```"
             : renderResult;
 
         // Write content to a file named after the analyzed target,

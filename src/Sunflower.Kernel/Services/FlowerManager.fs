@@ -57,13 +57,15 @@ type public FlowerParameter =
       description: string
       valueType: Type
       sourceKey: string option
-      isOptional: bool }
+      isOptional: bool
+      position: int }
 
     member public me.Name = me.name
     member public me.Description = me.description
     member public me.ValueType = me.valueType
     member public me.SourceKey = me.sourceKey
     member public me.IsOptional = me.isOptional
+    member public me.Position = me.position
 
 /// <summary>
 /// Descriptor of one converter method exposed by a plugin. Built at activation.
@@ -139,20 +141,17 @@ module internal FlowerBinding =
     /// </summary>
     let buildParameters (method: MethodInfo) : FlowerParameter[] =
         method.GetParameters()
-        |> Array.map (fun p ->
+        |> Array.mapi (fun index p ->
             let input = p.GetCustomAttribute<FlowerInputAttribute>()
             let sourceKey =
                 if isNull input || String.IsNullOrWhiteSpace input.Source then None
                 else Some input.Source
-            // Optional = nullable (int?/byte[]?/string?). No meaning of explicit optional flag here.
-            // If object has nullable context -> kernel needs to know two possible scripts:
-            //   -> object is presented then success
-            //   -> object isn't presented then success too
+            // Optionality comes from the nullable context only (int?/byte[]?/string?).
+            // A plain [FlowerInput] marker does NOT make a parameter optional.
             let isOptional =
                 p.IsOptional
                 || p.HasDefaultValue
                 || isNullableParameter p
-                || (not (isNull input))
             
             let description =
                 if not (isNull input) && not (isNull input.Description) then input.Description
@@ -162,7 +161,8 @@ module internal FlowerBinding =
               description = description
               valueType = p.ParameterType
               sourceKey = sourceKey
-              isOptional = isOptional })
+              isOptional = isOptional
+              position = index })
 
     /// <summary>Finds all converter methods on a plugin type (marked with [FlowerConvert]).</summary>
     let getConvertMethods (t: Type) : MethodInfo[] =
@@ -200,37 +200,49 @@ module internal FlowerBinding =
             invalidOp $"Cannot bind source '{src.Key}' ({src.Kind}) to parameter '{p.name}' of type {p.valueType.FullName}"
 
     /// <summary>
+    /// True when a source's payload can be adapted to the parameter type
+    /// (the runtime value already matches, or a File source coerces to byte[]).
+    /// </summary>
+    let private canAdapt (p: FlowerParameter) (src: FlowerSource) : bool =
+        (not (isNull src.Value) && p.valueType.IsInstanceOfType src.Value)
+        || (p.valueType = typeof<byte[]> && src.Kind = FlowerSourceKind.File)
+
+    /// <summary>
     /// Tries to bind one parameter to a value. Returns None when no source matches
     /// and the parameter is not optional. Priority: explicit override,
-    /// then [FlowerInput(source=...)] slot, then active source, then a unique
-    /// type match, then the optional default.
+    /// then [FlowerInput(source=...)] slot, then (for the primary parameter) the
+    /// active source, then a unique type match among the auxiliary sources,
+    /// then the optional default.
     /// </summary>
     let tryResolve (ctx: FlowerContext) (overrides: Map<string, obj>) (p: FlowerParameter) : obj option =
         match overrides.TryFind p.name with
         | Some v -> Some v
         | None ->
-            let preferred =
+            let byKey =
                 match p.sourceKey with
                 | Some key -> ctx.Sources.TryFind key
-                | None ->
-                    match ctx.ActiveSource with
-                    | Some key -> ctx.Sources.TryFind key
-                    | None -> None
+                | None -> None
 
-            match preferred with
+            match byKey with
             | Some src -> Some(adapt p src)
             | None ->
-                let byType =
-                    ctx.Sources
-                    |> Map.toSeq
-                    |> Seq.map snd
-                    |> Seq.filter (fun s -> p.valueType.IsAssignableFrom s.ValueType)
-                    |> Seq.toList
+                if p.position = 0 then
+                    // primary parameter -> the active source (the image)
+                    match ctx.ActiveSource with
+                    | Some key -> ctx.Sources.TryFind key |> Option.map (adapt p)
+                    | None -> if p.isOptional then Some null else None
+                else
+                    // auxiliary parameter -> unique type match among non-active sources
+                    let matches =
+                        ctx.Sources
+                        |> Map.toSeq
+                        |> Seq.filter (fun (key, src) -> ctx.ActiveSource <> Some key && canAdapt p src)
+                        |> Seq.map snd
+                        |> Seq.toList
 
-                match byType with
-                | [ s ] -> Some s.Value
-                | [] when p.isOptional -> Some null
-                | _ -> None
+                    match matches with
+                    | [ s ] -> Some(adapt p s)
+                    | _ -> if p.isOptional then Some null else None
 
     /// <summary>
     /// Resolves a parameter or throws with a descriptive message. Used at invoke time.
@@ -238,13 +250,13 @@ module internal FlowerBinding =
     let resolve (ctx: FlowerContext) (overrides: Map<string, obj>) (p: FlowerParameter) : obj =
         match tryResolve ctx overrides p with
         | Some v -> v
-        | None -> invalidOp $"No source available for parameter '{p.name}'"
+        | None -> invalidOp $"No source available for parameter \"{p.name}\""
 
 /// <summary>Shared reflection caches for the seed classifier.</summary>
 module internal FlowerReflectionCache =
     let reflectionType =
         typeof<FlowerContext>.Assembly.GetType("Sunflower.Abstractions.FlowerReflection")
-
+    
     let listTableMethod = reflectionType.GetMethod("ListToDataTable")
     let dictTableMethod = reflectionType.GetMethod("DictionaryDataTable")
 
@@ -277,7 +289,7 @@ type public FlowerData =
         |> Array.filter (fun p ->
             match FlowerBinding.tryResolve ctx Map.empty p with
             | None -> true            // required, no source
-            | Some v -> isNull v)     // optional, resolved to null
+            | Some v -> isNull v) // optional, resolved to null
     /// <summary>
     /// Enumerate all properties/fields of [Flower] object which have a [Seed] metadata.
     /// If given language entry is a public field or property instance, which has a [Seed]
@@ -474,8 +486,7 @@ type public FlowerData =
             ty.IsPrimitive || ty.IsEnum
             || ty = typeof<string> || ty = typeof<decimal> || ty = typeof<char>
             || ty = typeof<Guid> || ty = typeof<DateTime> || ty = typeof<DateTimeOffset>
-            || ty.Namespace = "Sunflower.Abstractions.Pointers"
-
+            
         /// Classifies a seed value and renders it (without the "### name" header).
         let renderSeedValue (t: obj) : string =
             match t with
